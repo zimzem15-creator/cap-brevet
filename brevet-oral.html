@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cap Brevet 3ème — Oral du Brevet</title>
+<meta name="theme-color" content="#7c3aed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --primary: #7c3aed; --primary-soft: #ede9fe;
+    /* Code couleur sémantique fixe */
+    --c-date: #1d4ed8; --c-date-bg: #eff6ff;
+    --c-def: #15803d; --c-def-bg: #f0fdf4;
+    --c-act: #b45309; --c-act-bg: #fffbeb;
+    --c-trap: #b91c1c; --c-trap-bg: #fef2f2;
+    --c-star: #92400e; --c-star-bg: #fef3c7;
+    --shadow: 0 2px 10px rgba(15,23,42,.06);
+  }
+  body.dark {
+    --bg: #0b1220; --surface: #1e293b; --surface-2: #111a2e;
+    --text: #f8fafc; --muted: #94a3b8; --border: #334155;
+    --primary: #a78bfa; --primary-soft: rgba(139,92,246,.22);
+    --c-date: #93c5fd; --c-date-bg: rgba(37,99,235,.22);
+    --c-def: #86efac; --c-def-bg: rgba(22,163,74,.22);
+    --c-act: #fcd34d; --c-act-bg: rgba(217,119,6,.22);
+    --c-trap: #fca5a5; --c-trap-bg: rgba(220,38,38,.22);
+    --c-star: #fde68a; --c-star-bg: rgba(217,119,6,.28);
+    --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 56px;
+  }
+  #errBanner { display: none; background: #dc2626; color: #fff; padding: 10px 14px; font-size: 13px; }
+  header {
+    position: sticky; top: 0; z-index: 30; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 10px 14px;
+  }
+  .h-inner { max-width: 640px; margin: 0 auto; }
+  .h-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .crumb {
+    display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .crumb a, .crumb button {
+    text-decoration: none; color: var(--muted); background: none; border: none;
+    padding: 4px 6px; border-radius: 8px; font: inherit; cursor: pointer;
+  }
+  .crumb .cur { color: var(--primary); font-weight: 800; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    width: 38px; height: 38px; border-radius: 11px; font-size: 16px; cursor: pointer;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 9px 13px; border-radius: 11px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.ok { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .btn.warn { background: #d97706; color: #fff; border-color: #d97706; }
+  .btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .btn.express-on { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+  .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+
+  main { max-width: 640px; margin: 14px auto; padding: 0 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .prog-track {
+    width: 100%; height: 9px; border-radius: 999px; background: var(--surface-2);
+    overflow: hidden; border: 1px solid var(--border); margin: 8px 0 4px;
+  }
+  .prog-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .3s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+  .t-date { background: var(--c-date-bg); color: var(--c-date); }
+  .t-def { background: var(--c-def-bg); color: var(--c-def); }
+  .t-act { background: var(--c-act-bg); color: var(--c-act); }
+  .t-trap { background: var(--c-trap-bg); color: var(--c-trap); }
+  .t-star { background: var(--c-star-bg); color: var(--c-star); }
+
+  .theme-title {
+    margin: 18px 2px 8px; font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--primary);
+  }
+  .chap-list { display: flex; flex-direction: column; gap: 11px; }
+  .chap-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--primary);
+    border-radius: 15px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    box-shadow: var(--shadow);
+  }
+  .chap-card.soon { opacity: .65; border-left-color: var(--border); }
+  .chap-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted);
+  }
+
+  /* Chapter tabs (thumb-friendly horizontal bar) */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    white-space: nowrap; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Essentiel Brevet Box */
+  .essentiel-box {
+    background: var(--c-star-bg); border: 1.5px solid var(--c-act); border-radius: 15px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .essentiel-box h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--c-star); }
+  .essentiel-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .essentiel-box li { margin-bottom: 4px; }
+
+  /* Section & Accordions */
+  .sec-block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+    padding: 13px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .masked-title {
+    display: inline-block; background: var(--surface-2); border: 1px dashed var(--primary);
+    color: var(--primary); padding: 5px 10px; border-radius: 9px; cursor: pointer;
+    font-weight: 800; font-size: 13.5px;
+  }
+  .mini-acc {
+    border: 1px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 12px; background: var(--surface-2); margin-top: 10px; overflow: hidden;
+  }
+  .mini-acc.star-acc { border-left-color: #d97706; }
+  .mini-head {
+    padding: 11px 12px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; cursor: pointer; user-select: none;
+  }
+  .mini-body { padding: 0 12px 12px; display: none; }
+  .mini-acc.open .mini-body { display: block; }
+  .mini-chev { font-size: 12px; color: var(--muted); transition: transform .15s; }
+  .mini-acc.open .mini-chev { transform: rotate(180deg); }
+
+  .memo-box {
+    background: var(--c-act-bg); border-left: 4px solid var(--c-act);
+    padding: 9px 11px; border-radius: 9px; margin-top: 8px; font-size: 13px;
+  }
+  .trap-box {
+    background: var(--c-trap-bg); border-left: 4px solid var(--c-trap);
+    padding: 9px 11px; border-radius: 9px; margin-top: 8px; font-size: 13px;
+  }
+  .mini-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tool-panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px; margin-top: 8px; font-size: 13.5px;
+  }
+  .tool-panel.open { display: block; }
+
+  /* Express mode hides prose and exercise buttons */
+  body.express-mode .prose-text,
+  body.express-mode .mini-tools,
+  body.express-mode .tool-panel { display: none !important; }
+  body.express-mode .mini-body { display: block !important; }
+
+  .blank {
+    display: inline-block; min-width: 68px; padding: 1px 7px; margin: 0 2px;
+    border-bottom: 2px solid var(--primary); font-weight: 700; color: var(--primary);
+    cursor: pointer; text-align: center;
+  }
+  .blank.filled { background: var(--c-def-bg); color: var(--c-def); border-color: var(--c-def); border-radius: 6px; }
+  .chip {
+    display: inline-block; padding: 6px 11px; margin: 5px 5px 0 0; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .chip.used { opacity: .35; pointer-events: none; }
+
+  /* Soft dark-mode friendly SVG wrapper + click-to-zoom */
+  .svg-wrap {
+    margin-top: 10px; padding: 8px; background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 12px; overflow-x: auto; text-align: center; cursor: zoom-in;
+  }
+  body.dark .svg-wrap { background: #e2e8f0; filter: brightness(0.92) contrast(1.03); }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .svg-hint { font-size: 11px; color: #475569; margin-top: 4px; text-align: right; font-weight: 600; }
+
+  #svgModal {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(11, 18, 32, 0.94); padding: 14px;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #svgModal.open { display: flex; }
+  #svgModalBox {
+    background: #f8fafc; border-radius: 14px; padding: 12px;
+    width: 100%; max-width: 960px; max-height: 82vh; overflow: auto;
+  }
+  #svgModalBox svg { width: 100%; height: auto; min-width: 560px; display: block; }
+
+  textarea {
+    width: 100%; min-height: 74px; padding: 9px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px;
+  }
+  .fc-card {
+    min-height: 195px; border-radius: 18px; border: 1.5px solid var(--border);
+    background: var(--surface-2); padding: 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; cursor: pointer;
+    margin: 12px 0;
+  }
+  .qcm-opt {
+    display: block; width: 100%; text-align: left; padding: 11px 13px; margin: 7px 0;
+    border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: 14px; cursor: pointer;
+  }
+  .qcm-opt.good { background: var(--c-def-bg); border-color: var(--c-def); color: var(--c-def); font-weight: 700; }
+  .qcm-opt.bad { background: var(--c-trap-bg); border-color: var(--c-trap); color: var(--c-trap); }
+  .order-item {
+    padding: 10px 12px; margin: 7px 0; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface-2); cursor: pointer; font-weight: 600; font-size: 13.5px;
+  }
+  .order-item.picked { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .tl-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date { min-width: 108px; font-weight: 800; color: var(--c-date); font-size: 12.5px; }
+  .bottom-nav {
+    display: flex; justify-content: space-between; gap: 10px; margin-top: 18px;
+  }
+  .bottom-nav button { flex: 1; }
+  select, input[type="range"] {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 13.5px;
+  }
+  .fiche-ul { margin: 4px 0 8px; padding-left: 18px; }
+  .fiche-ul li { margin-bottom: 5px; line-height: 1.45; }
+
+  #xpToast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #0f172a; color: #fde68a; padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; z-index: 1200; opacity: 0; pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .25s ease, opacity .25s ease;
+  }
+  #xpToast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+
+  .filter-bar {
+    display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+  }
+  .search-inp {
+    width: 100%; padding: 10px 13px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 14px; font-family: inherit;
+  }
+  .search-inp:focus { outline: none; border-color: var(--primary); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+
+  /* === NOUVELLE CHARTE GRAPHIQUE UNIFIÉE : LECTURE ZEN & STRUCTURE COLORÉE === */
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    /* Couleurs de structure uniquement (Essentiel / Astuce / Piège) */
+    --st-ess-bg: #eef2ff;
+    --st-ess-border: #6366f1;
+    --st-ess-title: #3730a3;
+    --st-memo-bg: #ecfdf5;
+    --st-memo-border: #10b981;
+    --st-memo-title: #065f46;
+    --st-trap-bg: #fff1f2;
+    --st-trap-border: #f43f5e;
+    --st-trap-title: #9f1239;
+    --kw-bg: rgba(71, 85, 105, 0.09);
+    --kw-bg-hover: rgba(99, 102, 241, 0.16);
+  }
+  body.dark {
+    --bg: #0d1320;
+    --surface: #182234;
+    --surface-2: #111927;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #2a364c;
+    --st-ess-bg: rgba(99, 102, 241, 0.14);
+    --st-ess-border: #818cf8;
+    --st-ess-title: #c7d2fe;
+    --st-memo-bg: rgba(16, 185, 129, 0.12);
+    --st-memo-border: #34d399;
+    --st-memo-title: #6ee7b7;
+    --st-trap-bg: rgba(244, 63, 94, 0.12);
+    --st-trap-border: #fb7185;
+    --st-trap-title: #fda4af;
+    --kw-bg: rgba(148, 163, 184, 0.16);
+    --kw-bg-hover: rgba(129, 140, 248, 0.28);
+  }
+
+  body { line-height: 1.62; }
+
+  /* 1. Abandon des codes couleurs multicolores à l'intérieur des phrases du cours */
+  .prose-text .tag,
+  .fiche-ul .tag,
+  .essentiel-box .tag,
+  .memo-box .tag,
+  .trap-box .tag,
+  .notion-sec .tag {
+    display: inline;
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: inherit !important;
+    font-weight: 700;
+  }
+
+  /* 2. Suppression totale des soulignements sur les mots cliquables -> surlignage arrondi discret unifié */
+  .ess-term, .deep-term, .def-term, .bio-term {
+    border-bottom: none !important;
+    background: var(--kw-bg);
+    color: inherit;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-weight: 600;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .ess-term:hover, .ess-term:active,
+  .deep-term:hover, .deep-term:active,
+  .def-term:hover, .def-term:active,
+  .bio-term:hover, .bio-term:active {
+    background: var(--kw-bg-hover);
+  }
+  .hint-pill {
+    display: inline-block;
+    background: var(--kw-bg);
+    border-radius: 5px;
+    padding: 0 5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* 3. Code couleur dédié uniquement à la STRUCTURE de la leçon */
+  .essentiel-box {
+    background: var(--st-ess-bg);
+    border: 1px solid var(--st-ess-border);
+    border-left: 5px solid var(--st-ess-border);
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .essentiel-box h3 {
+    color: var(--st-ess-title);
+    margin: 0 0 8px;
+    font-size: 15px;
+  }
+  .ess-hint {
+    color: var(--muted);
+    opacity: 1;
+    margin: 0 0 10px;
+  }
+  .essentiel-box ul { line-height: 1.62; }
+  .essentiel-box li { margin-bottom: 7px; }
+
+  .sec-block {
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .mini-acc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid #64748b;
+    border-radius: 13px;
+    margin-top: 12px;
+  }
+  .mini-acc.star-acc {
+    border-left-color: var(--primary);
+  }
+  .mini-head {
+    background: var(--surface-2);
+    border-bottom: 1px solid transparent;
+  }
+  .mini-acc.open .mini-head {
+    border-bottom-color: var(--border);
+  }
+  .mini-body {
+    padding: 12px 14px 14px;
+  }
+  .fiche-ul li {
+    margin-bottom: 8px;
+    line-height: 1.62;
+  }
+
+  /* Encadré Astuce / Mémo -> Vert sauge doux */
+  .memo-box {
+    background: var(--st-memo-bg);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-left: 4px solid var(--st-memo-border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .memo-box strong { color: var(--st-memo-title); }
+
+  /* Encadré Piège -> Corail doux */
+  .trap-box {
+    background: var(--st-trap-bg);
+    border: 1px solid rgba(244, 63, 94, 0.22);
+    border-left: 4px solid var(--st-trap-border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+  .trap-box strong { color: var(--st-trap-title); }
+
+  /* Légende de structure sobre sur l'accueil de chaque matière */
+  .struct-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .st-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .st-pill.ess { background: var(--st-ess-bg); color: var(--st-ess-title); }
+  .st-pill.memo { background: var(--st-memo-bg); color: var(--st-memo-title); }
+  .st-pill.trap { background: var(--st-trap-bg); color: var(--st-trap-title); }
+  .st-pill.kw { background: var(--kw-bg); color: var(--text); }
+
+
+  /* === CALIBRATION TABLETTE ANDROID (marges réduites + texte agrandi) === */
+  @media (min-width: 768px) {
+    body { font-size: 17.5px; line-height: 1.62; }
+    header { padding: 12px 24px; }
+    .h-inner, main { max-width: 960px; width: 94%; }
+    main { margin: 18px auto; padding: 0 10px; }
+    .crumb { font-size: 15px; }
+    .btn { padding: 10px 16px; font-size: 15px; }
+    .btn.sm { padding: 8px 13px; font-size: 13.5px; }
+    .tab { padding: 11px 16px; font-size: 14.5px; }
+    .card, .sec-block, .essentiel-box, .yt-box { padding: 20px 24px; }
+    .chap-card { padding: 18px 20px; }
+    .essentiel-box h3 { font-size: 17.5px; }
+    .essentiel-box ul { font-size: 16.5px; line-height: 1.65; }
+    .essentiel-box li { margin-bottom: 8px; }
+    .ess-hint { font-size: 13.5px; }
+    .mini-head { padding: 14px 16px; }
+    .mini-head strong { font-size: 16.5px !important; }
+    .mini-body { padding: 0 16px 16px; }
+    .prose-text { font-size: 17px !important; line-height: 1.68; }
+    .fiche-ul li { margin-bottom: 9px; line-height: 1.65; }
+    .memo-box, .trap-box { padding: 13px 16px; font-size: 15.5px; line-height: 1.58; }
+    .tool-panel, .qcm-opt, .order-item { font-size: 16px; }
+    .qcm-opt { padding: 14px 16px; }
+    .fc-card { min-height: 230px; padding: 28px; font-size: 18px; }
+    .tl-date { min-width: 135px; font-size: 14.5px; }
+    .notion-card { max-width: 680px; padding: 22px 26px; }
+    .notion-title { font-size: 18.5px; }
+    .notion-sec, .notion-ex, .notion-exo, .notion-rep { font-size: 16px; }
+    .yt-title { font-size: 15.5px; }
+    .yt-meta { font-size: 13.5px; }
+  }
+  @media (min-width: 1100px) {
+    .h-inner, main { max-width: 1040px; }
+  }
+
+
+  /* === V33 : RÉGLAGE TAILLE TEXTE (A-/A+) & BOUTON HAUT DE PAGE === */
+  .h-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .font-btn {
+    width: 34px !important;
+    height: 36px !important;
+    font-size: 12.5px !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .font-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  main {
+    zoom: var(--font-scale, 1);
+  }
+  .notion-card {
+    zoom: var(--font-scale, 1);
+  }
+  #scrollTopBtn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+  }
+  body.dark #scrollTopBtn {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
+  }
+  #scrollTopBtn.show {
+    opacity: 0.94;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #scrollTopBtn:active {
+    transform: scale(0.92);
+  }
+  @media (min-width: 768px) {
+    .font-btn { width: 38px !important; height: 38px !important; font-size: 13.5px !important; }
+    #scrollTopBtn { right: 26px; bottom: 26px; width: 48px; height: 48px; font-size: 22px; }
+  }
+
+
+  
+  /* === FENÊTRE MODALE NOTIONS CLIQUABLES (ORAL) === */
+  .ess-hint { font-size: 11.5px; color: var(--muted); margin: 0 0 10px; font-weight: 600; line-height: 1.4; }
+  #notionModal {
+    display: none; position: fixed; inset: 0; z-index: 1150;
+    background: rgba(11, 18, 32, 0.84); padding: 16px;
+    align-items: center; justify-content: center; cursor: pointer;
+  }
+  #notionModal.open { display: flex; }
+  .notion-card {
+    width: 100%; max-width: 530px; max-height: 85vh; overflow-y: auto;
+    background: var(--surface); color: var(--text);
+    border: 1.5px solid var(--border); border-top: 4px solid var(--primary);
+    border-radius: 18px; padding: 16px 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.48); text-align: left; cursor: default;
+  }
+  .notion-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border);
+  }
+  .notion-title { font-size: 15.5px; font-weight: 800; color: var(--primary); flex: 1; }
+  .notion-back {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .notion-close {
+    border: none; background: var(--surface-2); color: var(--muted);
+    width: 28px; height: 28px; border-radius: 8px; font-size: 14px; font-weight: 800;
+    cursor: pointer; flex-shrink: 0; display: grid; place-items: center;
+  }
+  .notion-sec { margin-top: 10px; font-size: 13.5px; line-height: 1.55; }
+  .notion-ex { margin-top: 10px; padding: 9px 11px; border-radius: 10px; font-size: 13px; }
+  .notion-exo {
+    margin-top: 10px; padding: 10px 11px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border); font-size: 13px;
+  }
+  .notion-rep { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 8px; font-size: 13px; }
+  .notion-rep.show { display: block; }
+  .notion-wiki-row { margin-top: 10px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .notion-foot { margin-top: 12px; text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+  /* === V34 : UNIFICATION TOTALE DES ZONES CLIQUABLES, MODALES & BADGES === */
+
+  /* 1. Toutes les 9 classes de mots cliquables (cours + cascade dans les modales, clair & sombre) */
+  .ess-term, .deep-term, .def-term, .bio-term,
+  .loi-term, .lit-term, .lieu-term, .math-term, .sci-term,
+  body.dark .ess-term, body.dark .deep-term, body.dark .def-term, body.dark .bio-term,
+  body.dark .loi-term, body.dark .lit-term, body.dark .lieu-term, body.dark .math-term, body.dark .sci-term {
+    border-bottom: none !important;
+    border-bottom-color: transparent !important;
+    background: var(--kw-bg) !important;
+    color: inherit !important;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-weight: 600;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .ess-term:hover, .ess-term:active,
+  .deep-term:hover, .deep-term:active,
+  .def-term:hover, .def-term:active,
+  .bio-term:hover, .bio-term:active,
+  .loi-term:hover, .loi-term:active,
+  .lit-term:hover, .lit-term:active,
+  .lieu-term:hover, .lieu-term:active,
+  .math-term:hover, .math-term:active,
+  .sci-term:hover, .sci-term:active {
+    background: var(--kw-bg-hover) !important;
+  }
+  /* Contraste doux pour les mots cliquables imbriqués dans un encadré Exemple */
+  .notion-ex .ess-term, .notion-ex .deep-term, .notion-ex .def-term, .notion-ex .bio-term,
+  .notion-ex .loi-term, .notion-ex .lit-term, .notion-ex .lieu-term, .notion-ex .math-term, .notion-ex .sci-term {
+    background: rgba(99, 102, 241, 0.15) !important;
+  }
+  body.dark .notion-ex .ess-term, body.dark .notion-ex .deep-term, body.dark .notion-ex .def-term, body.dark .notion-ex .bio-term,
+  body.dark .notion-ex .loi-term, body.dark .notion-ex .lit-term, body.dark .notion-ex .lieu-term, body.dark .notion-ex .math-term, body.dark .notion-ex .sci-term {
+    background: rgba(129, 140, 248, 0.25) !important;
+  }
+
+  /* 2. Fenêtres de définition (.notion-card) harmonisées sur la charte de structure */
+  .notion-card,
+  .notion-card.is-deep, .notion-card.is-def, .notion-card.is-bio,
+  .notion-card.is-loi, .notion-card.is-lit, .notion-card.is-lieu,
+  .notion-card.is-math, .notion-card.is-sci,
+  body.dark .notion-card,
+  body.dark .notion-card.is-deep, body.dark .notion-card.is-def, body.dark .notion-card.is-bio,
+  body.dark .notion-card.is-loi, body.dark .notion-card.is-lit, body.dark .notion-card.is-lieu,
+  body.dark .notion-card.is-math, body.dark .notion-card.is-sci {
+    border: 1.5px solid var(--border) !important;
+    border-top: 4px solid var(--primary) !important;
+  }
+  .notion-card .notion-title,
+  .notion-card.is-deep .notion-title, .notion-card.is-def .notion-title, .notion-card.is-bio .notion-title,
+  .notion-card.is-loi .notion-title, .notion-card.is-lit .notion-title, .notion-card.is-lieu .notion-title,
+  .notion-card.is-math .notion-title, .notion-card.is-sci .notion-title,
+  body.dark .notion-card .notion-title,
+  body.dark .notion-card.is-deep .notion-title, body.dark .notion-card.is-def .notion-title, body.dark .notion-card.is-bio .notion-title,
+  body.dark .notion-card.is-loi .notion-title, body.dark .notion-card.is-lit .notion-title, body.dark .notion-card.is-lieu .notion-title,
+  body.dark .notion-card.is-math .notion-title, body.dark .notion-card.is-sci .notion-title {
+    color: var(--primary) !important;
+  }
+  .notion-ex {
+    background: var(--st-ess-bg) !important;
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-left: 4px solid var(--st-ess-border) !important;
+    color: var(--text);
+  }
+  .notion-ex strong { color: var(--st-ess-title); }
+  .notion-rep {
+    background: var(--st-memo-bg) !important;
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-left: 3.5px solid var(--st-memo-border);
+    color: var(--st-memo-title) !important;
+  }
+
+  /* 3. Neutralisation des .tag résiduels dans les modales, flashcards, QCM, frises et exercices */
+  .notion-card .tag,
+  .fc-card .tag:not(.t-star),
+  .qcm-opt .tag,
+  .tl-item .tag,
+  .tool-panel .tag {
+    display: inline;
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: inherit !important;
+    font-weight: 700;
+  }
+
+  /* 4. Frise chronologique & badges d'interface (score, chapitre, incontournable) sur la teinte de la matière */
+  .tl-date {
+    color: var(--primary) !important;
+  }
+  .tag.t-date, .tag.t-act, .tag.t-star {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+</style>
+</head>
+<body>
+<div id="errBanner"></div>
+<header>
+  <div class="h-inner">
+    <div class="h-top">
+      <div class="crumb" id="crumbBar"></div>
+      <div class="h-actions"><button id="fontDecBtn" class="icon-btn font-btn" aria-label="Réduire le texte" title="Réduire le texte">A-</button><button id="fontIncBtn" class="icon-btn font-btn" aria-label="Agrandir le texte" title="Agrandir le texte">A+</button><button id="themeBtn" class="icon-btn" aria-label="Thème">🌙</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div id="svgModal" onclick="if(event.target===this)closeSvgZoom()">
+  <div style="width:100%;max-width:960px;display:flex;justify-content:flex-end;margin-bottom:8px;">
+    <button class="btn primary" onclick="closeSvgZoom()">✕ Fermer</button>
+  </div>
+  <div id="svgModalBox"></div>
+</div>
+
+<div id="notionModal" onclick="if(event.target===this)closeNotionModal()">
+  <div class="notion-card" id="notionCard" onclick="event.stopPropagation()"></div>
+</div>
+
+<script>
+window.onerror = function(msg) {
+  const b = document.getElementById('errBanner');
+  if (b) { b.style.display = 'block'; b.textContent = 'Erreur : ' + msg; }
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+const safeStorage = {
+  mem: {},
+  get(k) { try { return localStorage.getItem(k); } catch { return this.mem[k] || null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { this.mem[k] = v; } }
+};
+
+const SUBJ_TITLE = 'Oral du Brevet';
+const SUBJ_ICON = '🎤';
+const STORE_KEY = 'cap_brevet_oral_v1';
+const TAB5_LABEL = '⏱️ Chrono & Jury';
+const TAB5_MODE = 'frise';
+const LEGEND = ['Bleu = Barème & Temps', 'Vert = Méthodes', 'Ambre = Outils / Posture', 'Rouge = Pièges Jury'];
+
+function loadState() {
+  try { return Object.assign({ seen: {}, srs: {}, quiz: {}, activeSrs: {} }, JSON.parse(safeStorage.get(STORE_KEY) || '{}')); }
+  catch { return { seen: {}, srs: {}, quiz: {} }; }
+}
+let STATE = loadState();
+function saveState() { safeStorage.set(STORE_KEY, JSON.stringify(STATE)); }
+
+function addXP(pts, label) {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const d = Object.assign({ xp: 0, streak: 0, lastDay: '' }, JSON.parse(safeStorage.get('cap_brevet_xp_v1') || '{}'));
+    d.xp = (d.xp || 0) + pts;
+    if (d.lastDay !== today) {
+      const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      d.streak = (d.lastDay === yest) ? (d.streak || 0) + 1 : 1;
+      d.lastDay = today;
+    }
+    safeStorage.set('cap_brevet_xp_v1', JSON.stringify(d));
+    let t = document.getElementById('xpToast');
+    if (!t) { t = document.createElement('div'); t.id = 'xpToast'; document.body.appendChild(t); }
+    t.textContent = `+${pts} XP • ${label || 'Bien joué !'} 🔥`;
+    t.classList.add('show');
+    clearTimeout(window._xpTimer);
+    window._xpTimer = setTimeout(() => t.classList.remove('show'), 1900);
+  } catch {}
+}
+
+
+function getGlobalSettings() {
+  try { return Object.assign({ rate: 1.0, useLocalAI: false, aiUrl: 'http://localhost:8880/v1/audio/speech', aiVoice: 'ff_siwis' }, JSON.parse(safeStorage.get('cap_brevet_settings_v1') || '{}')); }
+  catch { return { rate: 1.0, useLocalAI: false, aiUrl: 'http://localhost:8880/v1/audio/speech', aiVoice: 'ff_siwis' }; }
+}
+
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+  safeStorage.set('cap_brevet_theme', dark ? 'dark' : 'light');
+}
+applyTheme(safeStorage.get('cap_brevet_theme') === 'dark');
+themeBtn.onclick = () => applyTheme(!document.body.classList.contains('dark'));
+
+window.openSvgZoom = function(el) {
+  const m = document.getElementById('svgModal'), b = document.getElementById('svgModalBox');
+  const svg = el.querySelector('svg');
+  if (!m || !b || !svg) return;
+  b.innerHTML = svg.outerHTML;
+  m.classList.add('open');
+};
+window.closeSvgZoom = function() { document.getElementById('svgModal').classList.remove('open'); };
+
+const SVGS = {
+  oral_bareme: `<svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <rect width="700" height="185" rx="12" fill="#f8fafc"/>
+    <text x="350" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">L’ORAL DU BREVET : 15 MINUTES POUR 100 POINTS !</text>
+
+    <rect x="16" y="42" width="318" height="126" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+    <text x="175" y="64" text-anchor="middle" font-weight="800" font-size="12.5" fill="#6d28d9">1. EXPOSÉ (5 min) + ENTRETIEN (10 min)</text>
+    <text x="30" y="92" font-size="11.5" fill="#1e293b">• Individuel : <tspan font-weight="800" fill="#1d4ed8">5 min</tspan> d’exposé + <tspan font-weight="800" fill="#1d4ed8">10 min</tspan> de questions</text>
+    <text x="30" y="116" font-size="11.5" fill="#1e293b">• En groupe (2-3) : <tspan font-weight="800" fill="#1d4ed8">10 min</tspan> + <tspan font-weight="800" fill="#1d4ed8">15 min</tspan> (note indiv.)</text>
+    <text x="30" y="144" font-size="11" font-weight="700" fill="#6d28d9">Sujet : EPI, Parcours (Avenir, Citoyen, PEAC, Santé) ou Stage</text>
+
+    <rect x="366" y="42" width="318" height="126" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+    <text x="525" y="64" text-anchor="middle" font-weight="800" font-size="12.5" fill="#15803d">2. BARÈME OFFICIEL (100 POINTS)</text>
+    <text x="380" y="94" font-size="12" font-weight="800" fill="#1d4ed8">• 50 pts : Maîtrise de l’expression orale</text>
+    <text x="390" y="112" font-size="10.5" fill="#475569">Voix, regard, posture, fluidité, vocabulaire</text>
+    <text x="380" y="138" font-size="12" font-weight="800" fill="#15803d">• 50 pts : Maîtrise du sujet présenté</text>
+    <text x="390" y="156" font-size="10.5" fill="#475569">Démarche, connaissances, recul critique</text>
+  </svg>`,
+
+  oral_plan: `<svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs><marker id="or-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+    <rect width="700" height="185" rx="12" fill="#f8fafc"/>
+    <text x="350" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">PLAN TYPE D’UN EXPOSÉ DE 5 MINUTES (MÉMO « I – D – C »)</text>
+
+    <rect x="14" y="42" width="204" height="126" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="116" y="64" text-anchor="middle" font-weight="800" font-size="12" fill="#1d4ed8">1. INTRODUCTION (1 min)</text>
+    <text x="26" y="90" font-size="11" fill="#1e293b">• Saluer le jury</text>
+    <text x="26" y="110" font-size="11" fill="#1e293b">• Présenter le sujet &amp; pourquoi</text>
+    <text x="26" y="130" font-size="11" fill="#1e293b">• Poser la <tspan font-weight="700" fill="#1d4ed8">problématique</tspan></text>
+    <text x="26" y="150" font-size="11" fill="#1e293b">• Annoncer le plan</text>
+    <line x1="218" y1="105" x2="244" y2="105" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#or-arr)"/>
+
+    <rect x="248" y="42" width="204" height="126" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+    <text x="350" y="64" text-anchor="middle" font-weight="800" font-size="12" fill="#6d28d9">2. DÉVELOPPEMENT (3 min)</text>
+    <text x="260" y="90" font-size="11" fill="#1e293b">• 2 ou 3 parties claires</text>
+    <text x="260" y="110" font-size="11" fill="#1e293b">• Expliquer la <tspan font-weight="700" fill="#6d28d9">démarche</tspan></text>
+    <text x="260" y="130" font-size="11" fill="#1e293b">• Exemples concrets / œuvres</text>
+    <text x="260" y="150" font-size="11" fill="#1e293b">• Difficultés &amp; solutions</text>
+    <line x1="452" y1="105" x2="478" y2="105" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#or-arr)"/>
+
+    <rect x="482" y="42" width="204" height="126" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+    <text x="584" y="64" text-anchor="middle" font-weight="800" font-size="12" fill="#15803d">3. CONCLUSION (1 min)</text>
+    <text x="494" y="90" font-size="11" fill="#1e293b">• Répondre à la problématique</text>
+    <text x="494" y="110" font-size="11" fill="#1e293b">• <tspan font-weight="700" fill="#15803d">Bilan personnel</tspan> (apports)</text>
+    <text x="494" y="130" font-size="11" fill="#1e293b">• Ouverture (orientation / lien)</text>
+    <text x="494" y="150" font-size="11" font-weight="700" fill="#15803d">• Remercier le jury</text>
+  </svg>`
+};
+
+const CHAPTERS = [
+  {
+    id: 'or1', num: 1, theme: 'Préparer son Oral du Brevet (100 points)', icon: '🎯', ready: true,
+    shortTitle: 'Règles, Barème & Choix du sujet',
+    title: 'Comprendre l’épreuve orale (100 pts) et choisir un sujet gagnant',
+    summary: 'Barème officiel 50/50, formats individuel/collectif/langue vivante, les 5 pistes de sujets (Stage, EPI, Citoyen, PEAC, Santé) et méthode pour créer une vraie problématique.',
+    essentiel: [
+      '<strong>Poids énorme :</strong> <strong>100 points</strong> (autant que les Maths ou le Français !). C’est l’épreuve la plus rentable pour gagner une mention.',
+      '<strong>Barème 50 / 50 :</strong> <strong>50 points</strong> sur la <strong>maîtrise de l’expression orale</strong> (voix, regard, clarté, aisance) + <strong>50 points</strong> sur la <strong>maîtrise du sujet</strong> (démarche, connaissances, recul critique).',
+      '<strong>Format officiel :</strong> <strong>Individuel</strong> = <strong>5 min d’exposé</strong> (sans interruption) + <strong>10 min d’entretien</strong> (15 min total) • <strong>Groupe (2 ou 3)</strong> = <strong>10 min + 15 min</strong> (note toujours individuelle).',
+      '<strong>Sujet &amp; Problématique :</strong> choisir un <strong>parcours</strong> (Avenir/Stage, Citoyen, PEAC, Santé) ou un <strong>EPI</strong>, et le transformer en une <strong>problématique</strong> (question ouverte) plutôt qu’un simple résumé.',
+      '<strong>💡 Mémo clé :</strong> Oral = « 5 + 10 = 15 min » pour « 50 + 50 = 100 pts » !',
+      '<strong>⚠️ Piège Brevet à éviter :</strong> Le jury n’évalue PAS un exposé Wikipédia récité par cœur : il évalue TA démarche, tes choix, tes difficultés et ce que le projet t’a apporté personnellement.'
+    ],
+    sections: [
+      {
+        title: '1. Barème officiel (100 pts) et formats de passage',
+        svg: 'oral_bareme',
+        minis: [
+          {
+            star: true,
+            title: 'Comment le jury attribue les 100 points (grille officielle)',
+            text: `<ul class="fiche-ul">
+      <li><strong>50 points — Maîtrise de l'expression orale</strong> → voix audible et articulée, débit calme, regard vers les <strong>deux jurés</strong>, posture droite, vocabulaire précis (niveau de langue courant/soutenu), capacité à <strong>parler sans lire ses notes</strong> et à dialoguer en entretien.</li>
+      <li><strong>50 points — Maîtrise du sujet présenté</strong> → clarté de la <strong>problématique</strong> et du plan, précision des connaissances et des exemples, explication de la <strong>démarche personnelle</strong> (recherches, sources, difficultés surmontées) et <strong>recul critique</strong>.</li>
+      <li><strong>Individuel vs Groupe (2 ou 3)</strong> → en individuel : <strong>5 min exposé + 10 min entretien</strong>. En groupe : <strong>10 min exposé + 15 min entretien</strong>, mais attention : la <strong>note reste strictement individuelle</strong> (il faut répartir équitablement le temps de parole).</li>
+      <li><strong>Option langue vivante</strong> → si tu présentes une partie de l'oral dans une langue étrangère étudiée au collège (anglais, espagnol, allemand…), tu montres une aisance valorisée par le jury (vérifie les modalités auprès de ton collège).</li>
+    </ul>`,
+            keywords: ['100 points', '50 expression orale', '50 maîtrise du sujet', '5 min + 10 min', 'Note individuelle'],
+            memo: 'Même si tu as un petit trou sur un détail technique, un oral clair, souriant et structuré assure déjà presque tous les 50 points d’expression !',
+            trap: 'En binôme, ne jamais laisser un camarade parler 8 minutes pendant que l’autre ne parle que 2 minutes : la note est individuelle !',
+            cloze: { template: 'L’oral du Brevet vaut [0] points : 50 pour l’expression orale et 50 pour la maîtrise du [1]. En individuel, l’exposé dure [2] minutes.', answers: ['100', 'sujet', '5'] }
+          }
+        ]
+      },
+      {
+        title: '2. Choisir son sujet parmi les 5 pistes officielles (avec exemples)',
+        minis: [
+          {
+            star: true,
+            title: 'Stage, EPI, PEAC, Citoyen ou Santé : quel sujet te correspond le mieux ?',
+            text: `<ul class="fiche-ul">
+      <li><strong>Parcours Avenir (le plus courant)</strong> → ton <strong>stage d'observation de 3e</strong>, la découverte d'un métier ou d'une entreprise. <em>Exemple gagnant :</em> « Comment une boulangerie artisanale s'organise-t-elle au quotidien et quels savoir-faire demande ce métier ? »</li>
+      <li><strong>EPI (Enseignement Pratique Interdisciplinaire)</strong> → un projet mené dans 2 matières au collège (ex : Techno + SVT sur l'énergie solaire, Histoire + Français sur les lettres de Poilus).</li>
+      <li><strong>PEAC (Parcours d'Éducation Artistique et Culturelle) &amp; Histoire des arts</strong> → étude d'une œuvre engagée (tableau <em>Guernica</em> de Picasso, chanson <em>Né en 17 à Leidenstadt</em>, film, bande dessinée, monument).</li>
+      <li><strong>Parcours Citoyen</strong> → engagement, valeurs de la République, laïcité, lutte contre le harcèlement, médias/fake news, défense ou rôle de délégué / éco-délégué.</li>
+      <li><strong>Parcours Santé</strong> → alimentation, sommeil, écrans, sport et santé, prévention des addictions ou gestes qui sauvent (PSC1).</li>
+    </ul>`,
+            keywords: ['Parcours Avenir stage', 'EPI', 'PEAC Histoire des arts', 'Parcours Citoyen', 'Parcours Santé'],
+            memo: 'Le meilleur sujet n’est pas le plus « compliqué », c’est celui que tu comprends à fond et sur lequel tu as un vrai vécu à raconter.',
+            trap: 'Évite de choisir un sujet imposé qui ne t’intéresse pas du tout : le jury repère en 30 secondes si tu es impliqué ou si tu subis ton exposé.',
+            cloze: { template: 'Présenter son stage de 3e relève du Parcours [0]. Étudier une œuvre engagée comme Guernica relève du [1]. Un projet croisant deux matières s’appelle un [2].', answers: ['Avenir', 'PEAC', 'EPI'] }
+          }
+        ]
+      },
+      {
+        title: '3. Formuler une vraie problématique (et éviter le « catalogue »)',
+        minis: [
+          {
+            title: 'Passer d’un thème vague à une problématique qui accroche le jury',
+            text: `<ul class="fiche-ul">
+      <li><strong>Thème ≠ Problématique</strong> → un thème est trop large (ex : « Mon stage chez un vétérinaire » ou « Guernica »). Une <strong>problématique</strong> est une <strong>question ouverte</strong> (qui commence par <em>Comment… ? En quoi… ? Pourquoi… ?</em>) à laquelle tout ton exposé va répondre.</li>
+      <li><strong>Avant / Après (exemples concrets)</strong> →
+        <br>• <em>Trop vague :</em> « Mon stage en pharmacie » → <strong>Problématique :</strong> « En quoi le métier de pharmacien associe-t-il conseil de santé, rigueur scientifique et gestion au quotidien ? »
+        <br>• <em>Trop vague :</em> « La Seconde Guerre mondiale dans l'art » → <strong>Problématique :</strong> « Comment Picasso dénonce-t-il la violence de la guerre totale dans son tableau <em>Guernica</em> ? »</li>
+      <li><strong>Règle d'or</strong> → chaque partie de ton plan doit apporter un élément de réponse direct à ta problématique, et ta conclusion y répond clairement.</li>
+    </ul>`,
+            keywords: ['Problématique', 'Question ouverte', 'Thème vs problématique'],
+            memo: 'Une bonne problématique commence par « Comment… ? », « En quoi… ? » ou « Dans quelle mesure… ? » (jamais une question à laquelle on répond par Oui/Non).',
+            trap: 'Ne pas faire un « catalogue » sans fil conducteur (ex : I. La date, II. Les couleurs, III. L’auteur) : relie toujours tes observations à ta problématique !',
+            cloze: { template: 'Une [0] est une question ouverte (ex : « Comment… ? » ou « En quoi… ? ») qui sert de fil conducteur à tout l’exposé et à laquelle on répond dans la [1].', answers: ['problématique', 'conclusion'] }
+          }
+        ]
+      }
+    ],
+    flashcards: [
+      { id: 'or1f1', star: true, q: 'Combien de points vaut l’Oral du Brevet et comment sont-ils répartis ?', a: '100 points : 50 points pour la maîtrise de l’expression orale et 50 points pour la maîtrise du sujet.' },
+      { id: 'or1f2', star: true, q: 'Quelle est la durée exacte de l’oral en individuel et en groupe ?', a: 'Individuel : 5 min d’exposé + 10 min d’entretien (15 min). Groupe (2 ou 3) : 10 min d’exposé + 15 min d’entretien (25 min).' },
+      { id: 'or1f3', q: 'Si je passe en groupe de 2 ou 3, la note est-elle collective ?', a: 'Non, la note est toujours strictement individuelle (chacun doit avoir un temps de parole équilibré).' },
+      { id: 'or1f4', star: true, q: 'Cite les 4 parcours éducatifs (et l’EPI) parmi lesquels on peut choisir son sujet.', a: 'Parcours Avenir (stage/métiers), Parcours Citoyen, PEAC (arts/culture), Parcours Santé, ou un EPI (projet interdisciplinaire).' },
+      { id: 'or1f5', star: true, q: 'Quelle est la différence entre un thème et une problématique ?', a: 'Le thème est un sujet large (« Mon stage ») ; la problématique est une question ouverte (« Comment… ? / En quoi… ? ») qui guide tout l’exposé.' },
+      { id: 'or1f6', q: 'Pourquoi le jury n’aime-t-il pas un exposé « Wikipédia » récité par cœur ?', a: 'Parce qu’il évalue ta compréhension réelle, ta démarche personnelle, tes choix et ton recul critique, pas une récitation mécanique.' },
+      { id: 'or1f7', q: 'Que vérifie le jury dans les 50 points de « Maîtrise de l’expression orale » ?', a: 'La voix (audible, calme), le regard vers les 2 jurés, la posture, le vocabulaire, la capacité à parler sans lire ses feuilles et à dialoguer.' },
+      { id: 'or1f8', q: 'Qu’est-ce que le « recul critique » apprécié par le jury ?', a: 'Être capable d’expliquer ce qui a été facile ou difficile, ce que le projet t’a appris et ce que tu améliorerais si c’était à refaire.' }
+    ],
+    orderTask: {
+      prompt: 'Remets dans l’ordre les étapes pour choisir et cadrer un sujet gagnant :',
+      steps: [
+        '1. Choisir un parcours ou un projet vécu qui t’intéresse vraiment',
+        '2. Transformer ce thème large en une problématique précise (« Comment… ? »)',
+        '3. Sélectionner 2 ou 3 grands axes + des exemples concrets et sources fiables',
+        '4. Préparer son bilan personnel (difficultés, compétences acquises, orientation)'
+      ]
+    },
+    quiz: [
+      { q: 'Quelle part des 100 points récompense uniquement la qualité de l’expression orale (voix, regard, clarté) ?', opts: ['20 points', '50 points', '80 points', '10 points'], ans: 1, exp: 'La moitié de la note (50/100) porte sur la qualité de ta prise de parole !' },
+      { q: 'Peut-on présenter son stage d’observation de 3e à l’oral du Brevet ?', opts: ['Oui, dans le cadre du Parcours Avenir', 'Non, c’est interdit', 'Uniquement en groupe', 'Seulement si on veut faire ce métier'], ans: 0, exp: 'Le stage de 3e est un classique du Parcours Avenir, même s’il t’a fait découvrir que ce métier n’est pas pour toi !' },
+      { q: 'Parmi ces propositions, laquelle est une VRAIE problématique d’oral ?', opts: ['Mon stage en garage', 'Guernica de Picasso', 'En quoi le tableau Guernica dénonce-t-il la violence de la guerre totale ?', 'Est-ce que j’ai aimé mon stage ?'], ans: 2, exp: 'Une bonne problématique est une question ouverte (« En quoi… ? / Comment… ? ») qui appelle une réponse argumentée.' },
+      { q: 'En passage en binôme, quelle est la durée officielle de l’épreuve ?', opts: ['5 min d’exposé + 10 min d’entretien', '10 min d’exposé + 15 min d’entretien', '15 min d’exposé + 5 min d’entretien', '20 min d’exposé sans questions'], ans: 1, exp: 'En groupe (2 ou 3 élèves) : 10 min de présentation + 15 min d’entretien (note toujours individuelle).' },
+      { q: 'Présenter un projet mené en classe contre le cyberharcèlement ou sur la laïcité relève du :', opts: ['Parcours Avenir', 'Parcours Citoyen', 'PEAC uniquement', 'Aucun parcours'], ans: 1, exp: 'Valeurs républicaines, vivre-ensemble, médias et engagement relèvent du Parcours Citoyen.' },
+      { q: 'Ton stage de 3e t’a finalement montré que tu NE veux PAS faire ce métier. Est-ce un mauvais sujet ?', opts: ['Oui, le jury va enlever des points', 'Non, au contraire : expliquer pourquoi avec recul critique est très valorisé !', 'Il faut mentir et dire qu’on a adoré', 'C’est interdit par le règlement'], ans: 1, exp: 'Le stage sert aussi à tester une piste : montrer ce que tu as compris de toi-même prouve ta maturité.' },
+      { q: 'Que signifie le sigle EPI ?', opts: ['Épreuve Pratique Individuelle', 'Enseignement Pratique Interdisciplinaire', 'Étude Personnelle d’Information', 'Examen de Présentation Interactive'], ans: 1, exp: 'Un EPI est un projet mené conjointement dans plusieurs disciplines au collège.' }
+    ],
+    timeline: [
+      { d: '100 points', t: '50 pts expression orale + 50 pts maîtrise du sujet.' },
+      { d: '5 min + 10 min', t: 'Format individuel (15 min) • Groupe : 10 min + 15 min.' },
+      { d: 'Problématique', t: 'Une question ouverte (« Comment / En quoi… ? ») qui guide tout.' }
+    ],
+    essays: [
+      {
+        title: 'Question jury : « Pourquoi avez-vous choisi ce sujet plutôt qu’un autre ? »',
+        plan: 'Réponse modèle : « J’ai choisi ce sujet dans le cadre du [Parcours / EPI] parce qu’il m’a particulièrement marqué cette année [donner une raison concrète ou personnelle]. Il m’a permis de découvrir [compétence / métier / œuvre] et de me poser la problématique suivante… »'
+      }
+    ]
+  },
+
+  {
+    id: 'or2', num: 2, theme: 'Préparer son Oral du Brevet (100 points)', icon: '🖥️', ready: true,
+    shortTitle: 'Plan, Diaporama & Posture',
+    title: 'Construire un plan minute par minute, un diaporama pro et gérer le stress',
+    summary: 'Plan I-D-C calibré (1 min / 3 min / 1 min) avec formules prêtes à l’emploi, règles d’or du diaporama, fiches bristol, posture R-V-S et techniques anti-stress.',
+    essentiel: [
+      '<strong>Plan 5 minutes (« I – D – C ») :</strong> <strong>1 min</strong> Intro (salutations, sujet, problématique, plan) → <strong>3 min</strong> Développement (2-3 parties, démarche, exemples concrets) → <strong>1 min</strong> Conclusion (réponse, bilan personnel, <strong>ouverture</strong>).',
+      '<strong>Diaporama pro (règle du 3×5) :</strong> <strong>5 à 7 diapositives max</strong>, police ≥ 24 pt, <strong>mots-clés et visuels</strong> (JAMAIS de paragraphes recopiés !) + copie en <strong>PDF de secours</strong> sur clé USB.',
+      '<strong>Fiches bristol :</strong> 2 cartes numérotées avec <strong>uniquement le plan, les mots-clés et chiffres précis</strong> — jamais le texte rédigé mot pour mot.',
+      '<strong>Posture gagnante (« R – V – S ») :</strong> <strong>R</strong>egarder les deux jurés, <strong>V</strong>oix claire et posée, <strong>S</strong>e tenir droit / Sourire (gérer le trac par la respiration).',
+      '<strong>💡 Mémo clé :</strong> Posture « R – V – S » : Regarder le jury • Voix claire et calme • Sourire / Se tenir droit.',
+      '<strong>⚠️ Piège Brevet à éviter :</strong> Ne JAMAIS tourner le dos au jury pour lire le tableau projeté, et ne JAMAIS réciter à toute vitesse les yeux collés sur sa feuille.'
+    ],
+    sections: [
+      {
+        title: '1. Le plan 5 minutes minute par minute (avec phrases prêtes à l’emploi)',
+        svg: 'oral_plan',
+        minis: [
+          {
+            star: true,
+            title: 'Introduction (1 min), Développement (3 min) et Conclusion (1 min)',
+            text: `<ul class="fiche-ul">
+      <li><strong>0:00 → 1:00 | Introduction (4 étapes)</strong> → 1) Saluer : <em>« Bonjour Mesdames / Messieurs, je m'appelle… »</em> • 2) Présenter le sujet et le parcours choisi (pourquoi ce choix) • 3) Annoncer la <strong>problématique</strong> • 4) Annoncer le plan : <em>« Dans un premier temps, je présenterai… puis dans un second temps… »</em>.</li>
+      <li><strong>1:00 → 4:00 | Développement (2 ou 3 parties)</strong> → alterner <strong>explications</strong>, <strong>exemples concrets</strong> (photos, objets, schémas, anecdotes de stage ou analyse précise d'une œuvre) et <strong>démarche personnelle</strong> (comment tu as travaillé). Marquer chaque étape par des <strong>transitions orales</strong> : <em>« Après avoir vu…, intéressons-nous maintenant à… »</em>.</li>
+      <li><strong>4:00 → 5:00 | Conclusion (3 étapes)</strong> → 1) Répondre clairement à la problématique • 2) Faire un <strong>bilan personnel</strong> (ce que tu as appris, compétences, impact sur ton orientation) • 3) Proposer une <strong>ouverture</strong> (lien avec l'actualité, une autre œuvre ou ton futur projet) et terminer par : <em>« Je vous remercie de votre attention, je suis prêt à répondre à vos questions. »</em></li>
+    </ul>`,
+            keywords: ['Plan I-D-C', 'Transitions orales', 'Bilan personnel', 'Ouverture'],
+            memo: 'Vise 4 min 30 à 4 min 50 en répétition : avec le stress du jour J, on parle parfois un peu plus vite ou un peu plus lentement, ça te garde pile dans les 5 min !',
+            trap: 'Ne jamais terminer par un « Voilà, c’est fini… » gêné ! Prépare ta dernière phrase par cœur (« Je vous remercie de votre attention… »).',
+            cloze: { template: 'Dans un exposé de 5 minutes, l’introduction dure [0] minute, le développement 3 minutes et la conclusion 1 minute. Pour passer d’une partie à l’autre, on utilise des [1] orales, et on termine par une [2].', answers: ['1', 'transitions', 'ouverture'] }
+          }
+        ]
+      },
+      {
+        title: '2. Construire un diaporama pro et des fiches bristol efficaces',
+        minis: [
+          {
+            star: true,
+            title: 'Règle du 3×5, PDF de secours et cartes mots-clés',
+            text: `<ul class="fiche-ul">
+      <li><strong>Diaporama épuré (5 à 7 diapos max)</strong> → 1 diapo titre (sujet + problématique + nom) + 1 diapo par grande idée + 1 diapo conclusion/sources. Appliquer la <strong>règle du 3×5</strong> : pas plus de 3 à 5 lignes courtes par diapo, police grande (≥ 24 pt), fond clair ou sobre, fort contraste.</li>
+      <li><strong>Visuels commentés</strong> → privilégier <strong>photos, schémas, frises, cartes ou chiffres clés</strong> que tu commentes à l'oral (un diaporama est un <em>support visuel</em>, pas un prompteur !).</li>
+      <li><strong>PDF de secours obligatoire</strong> → enregistrer sa présentation en format classique (.pptx / .odp) <strong>ET en PDF</strong> sur sa clé USB (et sur l'ENT/mail en secours) : un PDF ne déforme jamais les polices ni les images.</li>
+      <li><strong>Fiches bristol (mots-clés uniquement)</strong> → 2 petites fiches cartonnées numérotées (recto seul) avec le plan en gros, les transitions, 3 dates/chiffres exacts et la phrase de conclusion.</li>
+    </ul>`,
+            keywords: ['Diaporama mots-clés', 'Règle du 3×5', 'PDF de secours', 'Fiches bristol'],
+            memo: 'Si le jury lit ta diapo au lieu de t’écouter, c’est qu’il y a trop de texte dessus !',
+            trap: 'Évite les animations gadgets qui tournent dans tous les sens et les polices fantaisies illisibles au fond de la salle.',
+            cloze: { template: 'Un bon diaporama contient des images et des [0] (jamais de longs paragraphes). On exporte toujours une version [1] de secours. Sur ses fiches [2], on n’écrit jamais tout son texte rédigé.', answers: ['mots-clés', 'PDF', 'bristol'] }
+          }
+        ]
+      },
+      {
+        title: '3. Posture (R-V-S), voix et techniques anti-stress',
+        minis: [
+          {
+            title: 'Maîtriser son corps, sa voix et réagir à un trou de mémoire',
+            text: `<ul class="fiche-ul">
+      <li><strong>Posture « R – V – S »</strong> → <strong>R</strong>egarder alternativement les <strong>deux membres du jury</strong> (pas uniquement le prof qu'on connaît !) • <strong>V</strong>oix posée, articulée, en faisant de vraies pauses d'1 seconde entre les parties • <strong>S</strong>e tenir droit (assis ou debout selon le choix, mains posées ou gestes naturels, sans jouer avec un stylo).</li>
+      <li><strong>Gérer le stress avant d'entrer</strong> → le trac est normal et disparaît au bout de 30 secondes. Avant d'entrer, faire <strong>3 respirations lentes</strong> (inspirer 4 s, expirer 6 s) et relâcher les épaules.</li>
+      <li><strong>En cas de trou de mémoire</strong> → ne jamais paniquer ni dire « j'ai oublié » : marquer une pause calme de 2 secondes (le jury pense que tu réfléchis), jeter un œil discret à ta fiche bristol et enchaîner naturellement.</li>
+    </ul>`,
+            keywords: ['Posture R-V-S', 'Regard vers les deux jurés', 'Respiration anti-stress', 'Trou de mémoire'],
+            memo: 'Posture « R – V – S » : Regarder le jury • Voix claire et calme • Sourire / Se tenir droit.',
+            trap: 'Ne JAMAIS tourner le dos au jury pour lire l’écran projeté derrière toi : regarde ton diaporama sur l’écran d’ordinateur devant toi ou pointe brièvement puis reviens vers le jury.',
+            cloze: { template: 'Face au jury, on applique R-V-S : Regard vers les deux jurés, [0] claire et calme, Sourire / Se tenir droit. En cas de trou de mémoire, on respire calmement et on consulte sa fiche [1].', answers: ['Voix', 'bristol'] }
+          }
+        ]
+      }
+    ],
+    flashcards: [
+      { id: 'or2f1', star: true, q: 'Comment répartir les 5 minutes de son exposé (plan I-D-C) ?', a: '1 min d’introduction (salutations, sujet, problématique, plan) + 3 min de développement + 1 min de conclusion (réponse, bilan personnel, ouverture).' },
+      { id: 'or2f2', star: true, q: 'Quelle est la règle d’or pour le texte sur un diaporama d’oral ?', a: '5 à 7 diapos max, police ≥ 24 pt, uniquement des mots-clés courts (règle du 3×5) et des visuels commentés — jamais de paragraphes.' },
+      { id: 'or2f3', star: true, q: 'Pourquoi exporter son diaporama en PDF en plus du format PowerPoint/LibreOffice ?', a: 'Pour éviter tout bug de mise en page, de police manquante ou d’incompatibilité sur l’ordinateur du collège le jour J.' },
+      { id: 'or2f4', q: 'Que doit-on écrire sur ses fiches bristol ?', a: 'Uniquement le plan, les mots-clés, quelques chiffres/dates précis et les transitions (recto seul, fiches numérotées) — jamais le texte intégral.' },
+      { id: 'or2f5', star: true, q: 'Que signifie le mémo « R – V – S » pour la posture à l’oral ?', a: 'Regarder les deux jurés • Voix claire, audible et posée • Sourire et Se tenir droit.' },
+      { id: 'or2f6', q: 'À quoi sert une « ouverture » à la fin de la conclusion ?', a: 'À élargir le sujet vers une autre œuvre, un enjeu d’actualité ou ton projet d’orientation, ce qui tend aussi une perche au jury pour l’entretien !' },
+      { id: 'or2f7', q: 'Que faire si tu as un trou de mémoire de 3 secondes pendant l’exposé ?', a: 'Respirer calmement 2 secondes (sans dire « j’ai oublié »), regarder un mot-clé sur sa fiche bristol et reprendre posément.' },
+      { id: 'or2f8', q: 'Comment conclure proprement son exposé de 5 minutes ?', a: 'Répondre à la problématique, faire un bilan personnel, proposer une ouverture et dire : « Je vous remercie de votre attention, je suis prêt à répondre à vos questions. »' }
+    ],
+    orderTask: {
+      prompt: 'Remets dans l’ordre les 4 éléments de l’introduction (1 minute) :',
+      steps: [
+        '1. Saluer le jury et se présenter brièvement',
+        '2. Annoncer le sujet et le parcours choisi (et pourquoi)',
+        '3. Formuler la problématique (question centrale)',
+        '4. Annoncer les 2 ou 3 grandes parties du plan'
+      ]
+    },
+    quiz: [
+      { q: 'Que dois-tu écrire sur tes fiches bristol pour le jour de l’oral ?', opts: ['Tout ton texte mot pour mot', 'Uniquement le plan, les mots-clés, dates ou chiffres précis', 'Rien du tout même si tu stresses', 'Le texte du diaporama en tout petit'], ans: 1, exp: 'Des mots-clés te guident en un coup d’œil sans te couper du regard du jury.' },
+      { q: 'Que faire si tu as un trou de mémoire de 3 secondes pendant l’exposé ?', opts: ['T’arrêter et dire « j’ai oublié »', 'Respirer calmement, jeter un œil à ta fiche mots-clés et reprendre', 'Parler deux fois plus vite', 'Lire le diaporama dos au jury'], ans: 1, exp: 'Une courte pause paraît naturelle et montre que tu gardes ton sang-froid.' },
+      { q: 'Combien de diapositives est-il conseillé de préparer pour un exposé individuel de 5 minutes ?', opts: ['1 seule diapo remplie de texte', '5 à 7 diapositives aérées (mots-clés + visuels)', '25 diapositives avec effets sonores', 'Aucune diapo et aucune note'], ans: 1, exp: '5 à 7 diapositives (environ 1 par minute) assurent un rythme fluide sans surcharger le jury.' },
+      { q: 'Pourquoi faut-il toujours regarder les DEUX membres du jury (même si tu connais l’un des deux professeurs) ?', opts: ['C’est interdit de regarder un prof connu', 'Parce que les deux jurés évaluent ensemble : ignorer l’un des deux nuit à la communication', 'Pour vérifier l’heure', 'Pour lire sur leurs feuilles'], ans: 1, exp: 'Balayer du regard les deux jurés implique tout le jury dans ton exposé.' },
+      { q: 'Quelle phrase est la meilleure pour conclure ton exposé de 5 minutes ?', opts: ['« Bon ben voilà, j’ai fini. »', '« C’est tout ce que j’avais à dire. »', '« Je vous remercie de votre attention, je suis maintenant prêt à répondre à vos questions. »', 'Rester silencieux en regardant ses chaussures'], ans: 2, exp: 'Une formule finale polie et claire marque professionnellement le passage à l’entretien.' },
+      { q: 'Quel est l’intérêt de glisser une « ouverture » en fin de conclusion ?', opts: ['Faire perdre du temps au jury', 'Montrer sa curiosité et orienter positivement les premières questions de l’entretien', 'Remplacer l’introduction', 'Répéter le titre'], ans: 1, exp: 'Le jury rebondit très souvent sur l’ouverture : c’est une perche que tu lui tends sur un point que tu maîtrises !' },
+      { q: 'Quelle erreur technique peut gâcher ton diaporama le jour J si tu n’as pas prévu de PDF de secours ?', opts: ['Un écran trop grand', 'Des polices remplacées ou des images décalées entre deux versions de logiciels', 'Un texte trop court', 'Une clé USB vide'], ans: 1, exp: 'Le format PDF fige définitivement la mise en page quel que soit l’ordinateur de la salle.' }
+    ],
+    timeline: [
+      { d: '0:00 → 1:00', t: 'Introduction : salutations, sujet, problématique, plan.' },
+      { d: '1:00 → 4:00', t: 'Développement : 2 ou 3 parties, démarche, exemples concrets.' },
+      { d: '4:00 → 5:00', t: 'Conclusion : réponse à la problématique, bilan personnel, ouverture.' }
+    ],
+    essays: [
+      {
+        title: 'Question jury : « Si c’était à refaire, que changeriez-vous dans votre projet ? »',
+        plan: 'Réponse modèle (recul critique = bonus !) : « Avec le recul, j’aurais mieux réparti mon temps de recherche au début [ou : j’aurais interrogé un autre professionnel / approfondi tel aspect], mais cette difficulté m’a appris à mieux m’organiser et à anticiper. »'
+      }
+    ]
+  },
+
+  {
+    id: 'or3', num: 3, theme: 'Préparer son Oral du Brevet (100 points)', icon: '🏆', ready: true,
+    shortTitle: 'Entretien (10 min), Questions & Jour J',
+    title: 'Réussir les 10 minutes d’entretien, anticiper les questions et gérer le Jour J',
+    summary: 'Transformer l’entretien en vrai dialogue, top 8 des questions du jury avec modèles de réponses, plan d’entraînement J-7 à Jour J et chrono 5 min intégré.',
+    essentiel: [
+      '<strong>L’entretien (10 min) n’est PAS un piège :</strong> le jury cherche à t’aider à gagner des points en te faisant préciser un détail, défendre ton avis ou relier ton sujet à un cours.',
+      '<strong>Règle de la réponse développée :</strong> jamais de « Oui » ou « Non » sec → toujours <strong>« Oui / Non, parce que… + 1 exemple concret »</strong>.',
+      '<strong>Si tu ne connais pas une réponse :</strong> ne jamais inventer ! Dire honnêtement : « <em>Je n’ai pas approfondi ce point précis, mais en lien avec mon sujet je peux vous expliquer que…</em> ».',
+      '<strong>Entraînement réel :</strong> répéter <strong>au moins 3 fois à voix haute avec le chrono 5 min</strong> (dans l’onglet <strong>⏱️ Chrono &amp; Jury</strong> !) et préparer sa <strong>checklist Jour J</strong> (convocation, pièce d’identité, clé USB + PDF, fiches bristol).',
+      '<strong>💡 Mémo clé :</strong> Jamais de « Oui / Non » sec → toujours « Idée + Justification + Exemple » !',
+      '<strong>⚠️ Piège Brevet à éviter :</strong> Dire « J’ai trouvé ça sur Google / Wikipédia » sans préciser : cite toujours des <strong>sources fiables</strong> et précises (CDI, livre, site institutionnel, interview, visite).'
+    ],
+    sections: [
+      {
+        title: '1. Transformer les 10 minutes d’entretien en vrai dialogue',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Écoute active, réponses développées et gestion des questions pièges',
+            text: `<ul class="fiche-ul">
+      <li><strong>Écouter jusqu'au bout</strong> → ne jamais couper la parole à un juré. Si tu n'as pas compris la question, demande calmement : <em>« Pourriez-vous reformuler votre question s'il vous plaît ? »</em> (ce n'est jamais pénalisé !).</li>
+      <li><strong>Développer en 3 temps</strong> → éviter les réponses en 2 mots. Construire : <strong>1) Réponse directe</strong> + <strong>2) Explication (« parce que… »)</strong> + <strong>3) Exemple concret</strong>.</li>
+      <li><strong>Rester honnête si on bloque</strong> → si tu ne sais pas, n'invente rien ! Reconnais-le avec naturel et rebondis : <em>« Je ne connais pas ce chiffre exact, mais je sais que… »</em>.</li>
+      <li><strong>Citer des sources fiables</strong> → ne jamais répondre « sur Internet / Google ». Nomme précisément : livre ou revue du CDI, site officiel (<em>Lumni, Onisep, musée…</em>), entretien avec un professionnel, cours de 3e.</li>
+    </ul>`,
+            keywords: ['Entretien', 'Dialogue bienveillant', 'Réponse développée', 'Honnêteté si on ne sait pas', 'Sources fiables'],
+            memo: 'L’entretien dure 2 fois plus longtemps que l’exposé (10 min vs 5 min) : c’est là qu’on passe de 70/100 à 95/100 !',
+            trap: 'Dire « J’ai trouvé ça sur Google / Wikipédia » sans préciser : cite toujours des sources précises (CDI, livre, site officiel, interview, visite).',
+            cloze: { template: 'Pendant les 10 minutes d’[0], il faut éviter les réponses trop courtes et toujours [1] avec un exemple. Si on ne sait pas, on reste [2] sans inventer.', answers: ['entretien', 'justifier', 'honnête'] }
+          }
+        ]
+      },
+      {
+        title: '2. Top 8 des questions quasi garanties du jury (et comment répondre)',
+        minis: [
+          {
+            star: true,
+            title: 'Les 8 questions incontournables à préparer avant le jour J',
+            text: `<ul class="fiche-ul">
+      <li><strong>1. « Pourquoi avoir choisi ce sujet ? »</strong> → donner une raison personnelle et sincère (curiosité, lien avec un projet d'avenir, émotion face à une œuvre).</li>
+      <li><strong>2. « Quelles difficultés avez-vous rencontrées ? »</strong> → citer une vraie difficulté (tri des sources, synthèse en 5 min, trac, prise de contact) et surtout <strong>comment tu l'as résolue</strong>.</li>
+      <li><strong>3. « Quelles sources avez-vous utilisées et comment les avez-vous vérifiées ? »</strong> → citer 2 ou 3 sources précises et expliquer que tu as croisé les informations (esprit critique / EMC).</li>
+      <li><strong>4. « Pouvez-vous définir tel mot ou préciser tel exemple de votre diaporama ? »</strong> → connaître la définition exacte de <strong>CHAQUE mot écrit sur tes diapos</strong> !</li>
+      <li><strong>5. « Quel lien pouvez-vous faire avec un cours de 3e ? »</strong> → préparer au moins 1 passerelle concrète (Histoire, Français, EMC, Sciences, Arts).</li>
+      <li><strong>6. « Si vous aviez eu plus de temps, qu'auriez-vous approfondi ? »</strong> → montrer une piste d'ouverture pertinente.</li>
+      <li><strong>7. « Qu'est-ce que ce projet / stage vous a appris pour votre orientation ? »</strong> → compétences acquises (autonomie, rigueur, travail d'équipe) + confirmation ou élimination d'une piste de métier.</li>
+      <li><strong>8. « Si vous passiez seul / en groupe, comment avez-vous organisé le travail ? »</strong> → expliquer la répartition des tâches et l'entraide.</li>
+    </ul>`,
+            keywords: ['Questions du jury', 'Recul critique', 'Passerelle disciplinaire', 'Définir chaque mot du diaporama'],
+            memo: 'Piège classique : ne JAMAIS écrire un mot savant sur ton diaporama si tu n’es pas capable de l’expliquer simplement au jury !',
+            trap: 'Répondre « Aucune difficulté, tout était facile » : cela paraît peu crédible. Expliquer comment on a surmonté un obstacle rapporte toujours des points.',
+            cloze: { template: 'Il faut être capable de définir chaque [0] écrit sur son diaporama. Préparer un lien avec une [1] étudiée en 3e et expliquer comment on a surmonté une [2] impressionne toujours le jury.', answers: ['mot', 'matière', 'difficulté'] }
+          }
+        ]
+      },
+      {
+        title: '3. Plan d’entraînement (J-7 à Jour J) et checklist matérielle',
+        minis: [
+          {
+            title: 'De la répétition chronométrée jusqu’à la sortie de la salle',
+            text: `<ul class="fiche-ul">
+      <li><strong>J - 7 | Finaliser</strong> → terminer le plan, le diaporama (sauvegardé en <strong>PDF de secours</strong>) et les 2 fiches bristol numérotées.</li>
+      <li><strong>J - 3 | Répéter 3 fois à voix haute</strong> → utiliser l'onglet <strong>⏱️ Chrono &amp; Jury</strong> : 1re fois seul devant un miroir, 2e fois devant un parent ou un ami qui pose 5 questions, 3e fois en conditions réelles (debout ou assis, sans s'arrêter). Ajuster pour tomber entre <strong>4 min 30 et 5 min</strong>.</li>
+      <li><strong>La veille | Préparer son sac (checklist)</strong> → <strong>convocation</strong> + <strong>pièce d'identité</strong> + <strong>clé USB</strong> (avec version normale + PDF) + <strong>fiches bristol</strong> + tenue propre et confortable + bonne nuit de sommeil.</li>
+      <li><strong>Jour J | Entrée et sortie</strong> → arriver 15 min en avance, entrer avec le sourire, saluer, brancher calmement son support, dérouler son exposé puis dialoguer, et remercier avant de quitter la salle.</li>
+    </ul>`,
+            keywords: ['Chrono 5 minutes', 'Répétitions à voix haute', 'Checklist Jour J', 'Convocation et pièce d’identité'],
+            memo: 'Répéter dans sa tête ne suffit pas : seul le passage à VOIX HAUTE révèle la vraie durée et les phrases trop longues !',
+            trap: 'Oublier sa convocation ou sa pièce d’identité le jour de l’épreuve officielle crée un stress inutile dès l’entrée : prépare tout la veille au soir.',
+            cloze: { template: 'Il faut répéter son exposé au moins [0] fois à voix haute avec un chronomètre pour viser entre 4 min 30 et 5 min. Le jour J, ne pas oublier sa [1] et sa pièce d’[2].', answers: ['3', 'convocation', 'identité'] }
+          }
+        ]
+      }
+    ],
+    flashcards: [
+      { id: 'or3f1', star: true, q: 'Que faire si le jury pose une question dont tu ne connais pas la réponse ?', a: 'Ne pas inventer : reconnaître honnêtement ne pas avoir étudié ce point précis, puis rebondir sur un aspect proche que tu maîtrises.' },
+      { id: 'or3f2', star: true, q: 'Cite 4 questions presque toujours posées par le jury à l’oral du Brevet.', a: '1) Pourquoi ce sujet ? 2) Quelles difficultés as-tu rencontrées ? 3) Quelles sources as-tu utilisées ? 4) Quel lien avec un cours de 3e ou ton orientation ?' },
+      { id: 'or3f3', star: true, q: 'Comment répondre à une question fermée du jury (au lieu d’un simple « Oui » ou « Non ») ?', a: 'Toujours développer en 3 temps : Réponse directe + Justification (« parce que… ») + 1 exemple concret.' },
+      { id: 'or3f4', q: 'Que dire si tu n’as pas bien compris une question posée par le jury ?', a: 'Demander poliment : « Pourriez-vous reformuler votre question s’il vous plaît ? » (jamais pénalisé).' },
+      { id: 'or3f5', star: true, q: 'Pourquoi ne faut-il jamais répondre « J’ai trouvé ça sur Google » à la question sur les sources ?', a: 'Google est un moteur de recherche, pas une source ! Il faut citer des sources précises et fiables (CDI, livre, site officiel, interview, visite).' },
+      { id: 'or3f6', q: 'Quelle règle absolue respecter concernant le vocabulaire écrit sur son diaporama ?', a: 'Savoir définir clairement chaque mot ou terme technique présent sur ses diapositives (le jury adore interroger dessus).' },
+      { id: 'or3f7', star: true, q: 'Combien de fois faut-il répéter son exposé à voix haute avec un chronomètre avant le jour J ?', a: 'Au moins 3 fois à voix haute pour caler naturellement son rythme entre 4 min 30 et 5 min.' },
+      { id: 'or3f8', q: 'Quels sont les 4 indispensables de la checklist matérielle du Jour J ?', a: '1) Convocation • 2) Pièce d’identité • 3) Clé USB (avec copie PDF de secours) • 4) Fiches bristol mots-clés.' }
+    ],
+    orderTask: {
+      prompt: 'Remets dans l’ordre la bonne attitude face à une question difficile du jury :',
+      steps: [
+        '1. Écouter la question jusqu’au bout sans couper la parole',
+        '2. Prendre 2 secondes pour réfléchir calmement',
+        '3. Répondre en structurant son idée avec un exemple (ou rebondir honnêtement)',
+        '4. Regarder les deux membres du jury en souriant'
+      ]
+    },
+    quiz: [
+      { q: 'Quelle est la meilleure réponse si le jury demande « Quelles sources avez-vous utilisées ? »', opts: ['« Google »', '« Des livres du CDI, un site institutionnel fiable et mes notes de cours / d’entretien »', '« Je ne sais plus »', '« Une vidéo TikTok »'], ans: 1, exp: 'Citer des sources fiables et variées montre ton esprit critique (et fait le lien avec l’EMC !).' },
+      { q: 'Ton exposé dure 2 minutes 30 au lieu de 5 minutes lors de ta répétition. Que faut-il faire avant le jour J ?', opts: ['Parler encore plus vite', 'Ajouter un exemple concret, approfondir la démarche et le bilan personnel', 'Ne rien changer', 'Lire une page Wikipédia en plus'], ans: 1, exp: 'Un exposé trop court manque d’exemples ou d’analyse personnelle : enrichis le développement et le bilan.' },
+      { q: 'Le jury te pose une question dont tu ignores totalement la réponse. Quelle est la meilleure réaction ?', opts: ['Inventer une réponse au hasard', 'Rester muet pendant 1 minute', 'Dire honnêtement ne pas avoir étudié ce point et rebondir sur une notion proche maîtrisée', 'Dire que ce n’était pas dans ton sujet sur un ton sec'], ans: 2, exp: 'L’honnêteté intellectuelle et la capacité à rebondir sont très bien évaluées par le jury.' },
+      { q: 'Que faire si tu n’as pas compris le sens d’une question du jury ?', opts: ['Répondre à côté en espérant que ça passe', 'Demander poliment au jury de reformuler la question', 'Dire « passez à la suivante »', 'Recommencer tout l’exposé'], ans: 1, exp: 'Demander une reformulation montre que tu écoutes attentivement et que tu veux répondre avec précision.' },
+      { q: 'Pourquoi est-il important de répéter son oral À VOIX HAUTE et pas seulement dans sa tête ?', opts: ['Pour réveiller les voisins', 'Parce qu’à voix haute le temps réel est différent et on repère les phrases difficiles à prononcer', 'Parce que c’est interdit de relire en silence', 'Pour mémoriser le numéro de salle'], ans: 1, exp: 'Lire dans sa tête va toujours beaucoup plus vite que parler distinctement devant un jury.' },
+      { q: 'Le jury te demande : « Avez-vous rencontré des difficultés pendant ce projet ? ». Quelle est la meilleure réponse ?', opts: ['« Non, tout était super facile »', 'Citer une vraie difficulté rencontrée et expliquer comment tu l’as surmontée', 'Dire que c’était la faute de ton binôme', 'Dire que tu n’as pas vraiment travaillé dessus'], ans: 1, exp: 'Expliquer comment tu as résolu un obstacle prouve ton autonomie et ton recul critique.' },
+      { q: 'Quel duo de documents officiels dois-tu absolument avoir dans ton sac le Jour J ?', opts: ['Ton carnet de santé et une calculatrice', 'Ta convocation et ta pièce d’identité', 'Ton manuel de Maths et un compas', 'Un dictionnaire et un stabilo'], ans: 1, exp: 'Convocation + pièce d’identité sont obligatoires pour toute épreuve officielle du Brevet.' }
+    ],
+    timeline: [
+      { d: 'J - 7', t: 'Terminer le plan, le diaporama (exporté en PDF) et les fiches mots-clés.' },
+      { d: 'J - 3', t: 'Faire 3 répétitions à voix haute avec le chrono 5 min + questions d’un proche.' },
+      { d: 'Veille', t: 'Préparer convocation, pièce d’identité, clé USB (+ PDF) et fiches bristol.' },
+      { d: 'Jour J', t: 'Arriver 15 min avant, respirer, sourire et dialoguer !' }
+    ],
+    essays: [
+      {
+        title: 'Question jury 1 : « Qu’est-ce que ce projet (ou ce stage) vous a appris sur vous-même ? »',
+        plan: 'Réponse modèle : « Il m’a appris à travailler de façon plus autonome, à vérifier mes sources et à prendre la parole de façon structurée. Pour mon orientation, cela m’a aussi aidé à confirmer (ou écarter) une piste de métier grâce à une expérience concrète. »'
+      },
+      {
+        title: 'Question jury 2 : « Pouvez-vous faire un lien entre votre sujet et une matière étudiée en 3e ? »',
+        plan: 'Réponse modèle : Toujours préparer 1 lien concret avant le jour J (ex : lien avec l’Histoire, l’EMC, les Sciences ou le Français) : montrer que tu sais relier tes connaissances entre matières rapporte de précieux points !'
+      }
+    ]
+  }
+];
+
+let currentView = 'home', currentTab = 'fiche', expressMode = false;
+let homeFilter = 'all', homeQuery = '';
+let fcIndex = 0, fcFlipped = false, fcOnlyStar = false;
+let audioVoiceURI = '', audioRate = getGlobalSettings().rate || 1.0;
+let quizAnswers = {};
+
+function renderCrumb() {
+  const c = document.getElementById('crumbBar');
+  if (currentView === 'home') {
+    c.innerHTML = `<a href="./index.html">🏠 Accueil</a><span>›</span><span class="cur">${SUBJ_ICON} ${SUBJ_TITLE}</span>`;
+  } else {
+    const ch = CHAPTERS.find(x => x.id === currentView);
+    c.innerHTML = `<a href="./index.html">🏠</a><span>›</span><button onclick="goHome()">${SUBJ_TITLE}</button><span>›</span><span class="cur">Ch. ${ch.num}</span>`;
+  }
+}
+
+window.goHome = function() {
+  stopAudio();
+  expressMode = false;
+  document.body.classList.remove('express-mode');
+  currentView = 'home';
+  
+
+
+renderCrumb();
+  renderHome();
+  window.scrollTo(0, 0);
+};
+
+window.openChapter = function(id, tab) {
+  stopAudio();
+  const ch = CHAPTERS.find(x => x.id === id);
+  if (!ch) return;
+  if (ch.ready === false) {
+    alert(`Chapitre ${ch.num} (« ${ch.shortTitle} ») : fiche bientôt prête. Tu peux déjà cocher « Vu en classe » !`);
+    return;
+  }
+  currentView = id;
+  currentTab = tab || 'fiche';
+  fcIndex = 0; fcFlipped = false; quizAnswers = {};
+  renderCrumb();
+  renderChapter();
+  window.scrollTo(0, 0);
+};
+
+window.toggleExpress = function() {
+  expressMode = !expressMode;
+  document.body.classList.toggle('express-mode', expressMode);
+  const btn = document.getElementById('expressBtn');
+  if (btn) {
+    btn.classList.toggle('express-on', expressMode);
+    btn.textContent = expressMode ? '⚡ Express ACTIF' : '⚡ Mode Express';
+  }
+};
+
+function countDue(ch) {
+  if (!ch.flashcards) return 0;
+  const now = Date.now();
+  return ch.flashcards.filter(f => !STATE.srs[f.id] || !STATE.srs[f.id].nextReview || STATE.srs[f.id].nextReview <= now).length;
+}
+
+window.toggleSeen = function(id, val) {
+  STATE.seen[id] = val;
+  saveState();
+  if (currentView === 'home') renderHome();
+};
+
+const ESS_GLOSSARY = {"problématique": {"cat": "ess", "t": "Définition : Problématique d’oral", "exp": "Question <strong>ouverte</strong> et précise qui sert de fil conducteur à tout ton exposé. Elle commence généralement par <strong>« Comment… ? »</strong>, <strong>« En quoi… ? »</strong> ou <strong>« Pourquoi… ? »</strong> (jamais une question fermée Oui/Non).", "ex": "Au lieu de « Mon stage en pharmacie », préfère : « En quoi le métier de pharmacien associe-t-il conseil de santé, rigueur scientifique et gestion ? »", "exo": "La question « Ai-je aimé mon stage de 3e ? » est-elle une bonne problématique ?", "rep": "<strong>Non</strong>, c’est une question fermée (Oui/Non) : il faut une question ouverte qui appelle une analyse."}, "parcours avenir": {"cat": "def", "t": "Parcours Avenir (Stage & Orientation)", "exp": "Parcours éducatif consacré à la <strong>découverte des métiers, des formations et du monde économique</strong>. À l’oral du Brevet, c’est le cadre idéal pour présenter ton <strong>stage d’observation de 3e</strong>, une visite d’entreprise ou un métier étudié.", "ex": "Même si ton stage t’a montré que tu ne veux pas faire ce métier, c’est un excellent sujet si tu expliques pourquoi avec recul !"}, "epi": {"cat": "def", "t": "EPI (Enseignement Pratique Interdisciplinaire)", "exp": "Projet concret réalisé au collège qui croise <strong>au moins deux disciplines</strong> (ex : Histoire + Français, Technologie + SVT, Maths + EPS) pour aboutir à une réalisation (maquette, exposition, vidéo, dossier).", "ex": "À l’oral, montre bien ce que chaque matière t’a apporté dans la réalisation du projet."}, "peac": {"cat": "def", "t": "PEAC & Histoire des arts", "exp": "<strong>Parcours d’Éducation Artistique et Culturelle</strong> : permet de présenter une ou plusieurs <strong>œuvres d’art</strong> (peinture, sculpture, musique, cinéma, littérature, architecture) en analysant le contexte historique, la forme et le message de l’artiste.", "ex": "Classiques très appréciés : <em>Guernica</em> (Picasso), <em>Le Chant des partisans</em>, <em>Les Temps modernes</em> (Chaplin)."}, "parcours citoyen": {"cat": "def", "t": "Parcours Citoyen", "exp": "Parcours lié aux <strong>valeurs de la République</strong> (Liberté, Égalité, Fraternité, Laïcité), à l’engagement (délégué, éco-délégué, association), à l’éducation aux médias (lutte contre les infox) ou à la défense.", "ex": "Un projet contre le cyberharcèlement ou une action écologique au collège s’inscrit parfaitement dans le Parcours Citoyen."}, "parcours santé": {"cat": "def", "t": "Parcours Éducatif de Santé", "exp": "Parcours portant sur la <strong>prévention</strong> et le bien-être : alimentation, sommeil, impact des écrans, activité physique, prévention des addictions ou formation aux <strong>gestes de premiers secours (PSC1)</strong>.", "ex": "Ex : « Comment la formation aux gestes qui sauvent (PSC1) prépare-t-elle un collégien à réagir face à une urgence ? »"}, "recul critique": {"cat": "deep", "t": "Le recul critique (Gagner des points bonus)", "exp": "Capacité à <strong>prendre de la hauteur</strong> sur son propre travail : expliquer ce qui a bien fonctionné, les <strong>difficultés rencontrées</strong>, comment tu les as résolues et ce que tu ferais différemment avec le recul.", "ex": "Dire « J’ai eu du mal à trier mes sources au début, alors j’ai créé un tableau de comparaison » prouve ta maturité au jury !"}, "règle du 3×5": {"cat": "def", "t": "Diaporama : la règle du 3×5", "exp": "Pour un diaporama clair et lisible : pas plus de <strong>3 à 5 lignes courtes</strong> par diapositive (et environ 5 mots par ligne), une police ≥ 24 pt et un <strong>visuel pertinent</strong> (photo, schéma, chiffre clé). Ton diaporama illustre ton propos, il ne le remplace pas !", "ex": "Un bon test : si le jury lit la diapo en moins de 5 secondes puis te regarde, ta diapo est réussie."}, "pdf de secours": {"cat": "def", "t": "Pourquoi un PDF de secours ?", "exp": "Exporter ton diaporama PowerPoint/LibreOffice/Canva au format <strong>PDF</strong> fige définitivement les polices, les images et la mise en page. En cas de problème de version sur le PC du collège, le PDF s’ouvre toujours à l’identique !", "ex": "Garde les deux fichiers sur ta clé USB : <em>oral_brevet.pptx</em> + <em>oral_brevet_SECOURS.pdf</em>."}, "fiches bristol": {"cat": "def", "t": "Fiches bristol (Cartes mots-clés)", "exp": "Petites fiches cartonnées (plus rigides et discrètes qu’une feuille A4 qui tremble !) sur lesquelles tu notes <strong>uniquement le plan, les mots-clés, dates/chiffres précis et transitions</strong>, au recto seul et numérotées.", "ex": "Deux fiches suffisent largement pour 5 minutes : une pour Intro + Partie 1, une pour Partie 2 + Conclusion."}, "transitions orales": {"cat": "def", "t": "Transitions orales (Phrases utiles)", "exp": "Courtes phrases qui annoncent le passage d’une partie à la suivante pour que le jury suive ton plan sans effort :<br>• <em>« Dans un premier temps, nous allons voir… »</em><br>• <em>« Après avoir étudié…, intéressons-nous maintenant à… »</em><br>• <em>« Pour conclure, nous pouvons répondre à notre problématique… »</em>", "ex": "Une transition + une pause d’1 seconde rendent ton exposé immédiatement fluide et professionnel."}, "ouverture": {"cat": "def", "t": "L’ouverture (Fin de conclusion)", "exp": "Dernière idée de la conclusion qui <strong>élargit le sujet</strong> vers une autre œuvre, un enjeu d’actualité ou ton projet d’orientation. C’est aussi une <strong>perche stratégique</strong> : le jury rebondit souvent dessus dès la 1re question de l’entretien !", "ex": "Après un exposé sur <em>Guernica</em> : « Aujourd’hui encore, le street art comme celui de Banksy utilise l’art pour dénoncer les guerres. »"}, "posture r-v-s": {"cat": "ess", "t": "Posture gagnante « R – V – S »", "exp": "• <strong>R — Regard</strong> : balayer les <strong>deux membres du jury</strong> (jamais le sol ni le tableau dos au jury).<br>• <strong>V — Voix</strong> : parler assez fort, articuler, ralentir le débit et marquer des pauses.<br>• <strong>S — Sourire / Se tenir droit</strong> : posture ouverte et dynamique qui met le jury dans de bonnes dispositions.", "ex": "Même avec le trac, sourire en entrant et respirer calmement donne immédiatement une impression d’assurance."}, "entretien": {"cat": "ess", "t": "Réussir les 10 minutes d’entretien", "exp": "L’entretien n’est pas un interrogatoire piège, mais un <strong>dialogue bienveillant</strong> : le jury vérifie que tu maîtrises ton sujet et te tend des perches pour gagner des points. Développe toujours tes réponses (<strong>Idée + Parce que + Exemple</strong>).", "ex": "Si tu ne sais pas, dis-le honnêtement sans inventer, puis rebondis sur un point proche que tu connais bien."}, "sources fiables": {"cat": "def", "t": "Citer des sources fiables", "exp": "Ne jamais dire « sur Google » ou « sur Internet » (ce sont des outils, pas des sources !). Cite précisément : <strong>livre/revue du CDI</strong>, <strong>site institutionnel</strong> (Lumni, Onisep, musée, gouvernement), <strong>interview d’un professionnel</strong> ou <strong>visite de terrain</strong>.", "ex": "Expliquer que tu as croisé 2 sources différentes prouve ton esprit critique !"}};
+const ESS_ALIASES = {"problématique": "problématique", "parcours": "parcours avenir", "epi": "epi", "ouverture": "ouverture", "pdf de secours": "pdf de secours", "fiches bristol": "fiches bristol", "posture gagnante (« r – v – s »)": "posture r-v-s", "l’entretien (10 min) n’est pas un piège": "entretien", "sources fiables": "sources fiables"};
+const COURS_TERMS = [["Posture « R – V – S »", "posture r-v-s", "ess-term"], ["transitions orales", "transitions orales", "def-term"], ["Parcours Citoyen", "parcours citoyen", "def-term"], ["Parcours Avenir", "parcours avenir", "def-term"], ["sources fiables", "sources fiables", "def-term"], ["Parcours Santé", "parcours santé", "def-term"], ["recul critique", "recul critique", "deep-term"], ["PDF de secours", "pdf de secours", "def-term"], ["fiches bristol", "fiches bristol", "def-term"], ["problématique", "problématique", "ess-term"], ["règle du 3×5", "règle du 3×5", "def-term"], ["ouverture", "ouverture", "def-term"], ["entretien", "entretien", "ess-term"], ["PEAC", "peac", "def-term"], ["EPI", "epi", "def-term"]];
+const POPUP_TERMS = [["Posture « R – V – S »", "posture r-v-s", "ess-term"], ["transitions orales", "transitions orales", "def-term"], ["Parcours Citoyen", "parcours citoyen", "def-term"], ["Parcours Avenir", "parcours avenir", "def-term"], ["sources fiables", "sources fiables", "def-term"], ["Parcours Santé", "parcours santé", "def-term"], ["recul critique", "recul critique", "deep-term"], ["PDF de secours", "pdf de secours", "def-term"], ["fiches bristol", "fiches bristol", "def-term"], ["problématique", "problématique", "ess-term"], ["règle du 3×5", "règle du 3×5", "def-term"], ["ouverture", "ouverture", "def-term"], ["entretien", "entretien", "ess-term"], ["PEAC", "peac", "def-term"], ["EPI", "epi", "def-term"]];
+let _notionStack = [];
+
+function escReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function isWordChar(ch) { return !!ch && /[A-Za-z0-9À-ÖØ-öø-ÿ]/.test(ch); }
+
+function enrichHtmlTerms(htmlStr, termList, skipKey) {
+  const parts = htmlStr.split(/(<[^>]+>)/g);
+  let insideSkip = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    if (!p) continue;
+    if (p.startsWith('<')) {
+      if (/^<(?:span[^>]+class="[^"]*\b(?:ess|deep|def|bio|loi|lit|lieu|math|sci)-term\b[^"]*"|button\b)/i.test(p)) insideSkip++;
+      else if (/^<\/(?:span|button)>/i.test(p) && insideSkip > 0) insideSkip--;
+      continue;
+    }
+    if (insideSkip > 0) continue;
+    let txt = p;
+    for (let t = 0; t < termList.length; t++) {
+      const [pat, key, cls] = termList[t];
+      if (key === skipKey || !ESS_GLOSSARY[key]) continue;
+      const flexPat = escReg(pat).replace(/'|’/g, "['’]");
+      const re = new RegExp(flexPat, 'i');
+      const m = re.exec(txt);
+      if (!m) continue;
+      const before = m.index > 0 ? txt[m.index - 1] : '';
+      const after = (m.index + m[0].length < txt.length) ? txt[m.index + m[0].length] : '';
+      if (isWordChar(before) || isWordChar(after)) continue;
+      const safeKey = key.replace(/'/g, "\\'");
+      const wrapped = `<span class="${cls}" onclick="event.stopPropagation();openNotionModal('${safeKey}')">${m[0]}</span>`;
+      txt = txt.slice(0, m.index) + wrapped + txt.slice(m.index + m[0].length);
+      parts.splice(i, 1, ...txt.split(/(<[^>]+>)/g));
+      break;
+    }
+  }
+  return parts.join('');
+}
+
+function enrichEssentiel(str) {
+  return str.replace(/(<strong>|<span class="tag t-date">)([^<]+)(<\/strong>|<\/span>)/g, (full, openT, inner, closeT) => {
+    const norm = inner.trim().toLowerCase().replace(/\s*:\s*$/, '').replace(/\s+/g, ' ');
+    const key = ESS_ALIASES[norm];
+    if (!key || !ESS_GLOSSARY[key]) return full;
+    const safeKey = key.replace(/'/g, "\\'");
+    return `<span class="ess-term" onclick="event.stopPropagation();openNotionModal('${safeKey}')">${openT}${inner}${closeT}</span>`;
+  });
+}
+
+function enrichCours(str) {
+  return enrichHtmlTerms(str, COURS_TERMS, '');
+}
+
+function renderNotionCard(key) {
+  const item = ESS_GLOSSARY[key];
+  const m = document.getElementById('notionModal');
+  const card = document.getElementById('notionCard');
+  if (!item || !m || !card) return;
+  card.className = 'notion-card' + (item.cat === 'deep' ? ' is-deep' : (item.cat === 'def' ? ' is-def' : (item.cat === 'sci' ? '' : '')));
+  const ico = item.cat === 'deep' ? '🔍' : (item.cat === 'def' ? '📖' : (item.cat === 'sci' ? '🎤' : '📌'));
+  const backBtn = _notionStack.length > 1
+    ? `<button type="button" class="notion-back" onclick="popNotionModal()">← Retour</button>`
+    : '';
+  const expHtml = enrichHtmlTerms(item.exp, POPUP_TERMS, key);
+  const exHtml = item.ex ? enrichHtmlTerms(item.ex, POPUP_TERMS, key) : '';
+  let html = `<div class="notion-head">
+    ${backBtn}
+    <div class="notion-title">${ico} ${item.t}</div>
+    <button type="button" class="notion-close" onclick="closeNotionModal()" aria-label="Fermer">✕</button>
+  </div>`;
+  html += `<div class="notion-sec">${expHtml}</div>`;
+  if (exHtml) {
+    html += `<div class="notion-ex"><strong>💡 Repère / Exemple :</strong> ${exHtml}</div>`;
+  }
+  if (item.exo) {
+    html += `<div class="notion-exo">
+      <div style="font-weight:700;margin-bottom:6px;">✏️ Mini-test : ${item.exo}</div>
+      <button type="button" class="btn sm primary" onclick="document.getElementById('notionRep').classList.toggle('show')">👁️ Voir la réponse</button>
+      <div id="notionRep" class="notion-rep">${item.rep}</div>
+    </div>`;
+  }
+  if (navigator.onLine !== false) {
+    const cleanQ = item.t.replace(/^(?:Définition|Unité|Formule|Pour aller plus loin)\s*:\s*/i, '').replace(/\s*\([^)]*\)/g, '').trim();
+    const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(cleanQ + ' oral brevet 3eme');
+    html += `<div class="notion-wiki-row"><a class="btn sm" href="${gUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🔎 Chercher sur Google ↗</a></div>`;
+  }
+  html += `<div class="notion-foot">👆 Touche à l’extérieur (ou ✕) pour fermer • Les mots mis en relief ici sont aussi cliquables</div>`;
+  card.innerHTML = html;
+  card.scrollTop = 0;
+  m.classList.add('open');
+}
+
+window.openNotionModal = function(key) {
+  if (!ESS_GLOSSARY[key]) return;
+  if (!_notionStack.length || _notionStack[_notionStack.length - 1] !== key) {
+    _notionStack.push(key);
+  }
+  renderNotionCard(key);
+};
+
+window.popNotionModal = function() {
+  if (_notionStack.length > 1) {
+    _notionStack.pop();
+    renderNotionCard(_notionStack[_notionStack.length - 1]);
+  } else {
+    closeNotionModal();
+  }
+};
+
+window.closeNotionModal = function() {
+  _notionStack = [];
+  const m = document.getElementById('notionModal');
+  if (m) m.classList.remove('open');
+};
+
+function renderHome() {
+  const app = document.getElementById('app');
+  const seenCount = CHAPTERS.filter(c => STATE.seen[c.id]).length;
+  const pct = Math.round((seenCount / CHAPTERS.length) * 100);
+  const totalDue = CHAPTERS.reduce((acc, c) => acc + countDue(c), 0);
+
+  let html = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;">${SUBJ_ICON} ${SUBJ_TITLE} — 3ème</h2>
+        <span style="font-size:12.5px;font-weight:700;color:var(--primary);">${seenCount}/${CHAPTERS.length} vus (${pct}%)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">
+        ${totalDue > 0 ? '🔁 <strong>' + totalDue + '</strong> flashcards à réviser aujourd’hui' : '✨ Toutes tes flashcards sont à jour'}
+      </div>
+      <div class="struct-legend">
+        <span class="st-pill ess">⭐ Essentiel</span>
+        <span class="st-pill memo">💡 Astuce</span>
+        <span class="st-pill trap">⚠️ Piège</span>
+        <span class="st-pill kw">Mot en relief = cliquable</span>
+      </div>
+    </div>
+  `;
+
+  html += `
+    <div class="filter-bar">
+      <input type="search" class="search-inp" id="chapSearch" placeholder="🔍 Chercher un chapitre, une notion, une formule…" value="${homeQuery.replace(/"/g,'&quot;')}" oninput="homeQuery=this.value;renderHome();const i=document.getElementById('chapSearch');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}">
+      <div class="filter-pills">
+        <button class="btn sm ${homeFilter==='all'?'primary':''}" onclick="homeFilter='all';renderHome()">Tous (${CHAPTERS.length})</button>
+        <button class="btn sm ${homeFilter==='todo'?'primary':''}" onclick="homeFilter='todo';renderHome()">À voir (${CHAPTERS.length - seenCount})</button>
+        <button class="btn sm ${homeFilter==='due'?'primary':''}" onclick="homeFilter='due';renderHome()">🔁 À réviser</button>
+      </div>
+    </div>
+  `;
+
+  const qNorm = normStr(homeQuery.trim());
+  const visibleChaps = CHAPTERS.filter(c => {
+    if (homeFilter === 'todo' && STATE.seen[c.id]) return false;
+    if (homeFilter === 'due' && countDue(c) === 0) return false;
+    if (qNorm) {
+      const hay = normStr(c.shortTitle + ' ' + c.title + ' ' + c.summary + ' ' + (c.theme || ''));
+      if (!hay.includes(qNorm)) return false;
+    }
+    return true;
+  });
+
+  if (!visibleChaps.length) {
+    html += `<div class="card" style="text-align:center;color:var(--muted);font-size:13.5px;">Aucun chapitre ne correspond à ce filtre. <br><button class="btn sm primary" style="margin-top:8px;" onclick="homeFilter='all';homeQuery='';renderHome()">Tout afficher</button></div>`;
+  }
+
+  const hasThemes = visibleChaps.some(c => c.theme);
+  const groups = hasThemes ? [...new Set(visibleChaps.map(c => c.theme))] : [null];
+
+  groups.forEach(th => {
+    if (th) html += `<div class="theme-title">${th}</div>`;
+    html += `<div class="chap-list">`;
+    visibleChaps.filter(c => !hasThemes || c.theme === th).forEach(c => {
+      const ready = c.ready !== false;
+      const isSeen = !!STATE.seen[c.id];
+      const due = countDue(c);
+      const qBest = STATE.quiz && STATE.quiz[c.id];
+      html += `
+        <div class="chap-card ${ready?'':'soon'}" onclick="openChapter('${c.id}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:21px;">${c.icon} <strong style="font-size:15px;">Ch. ${c.num} : ${c.shortTitle}</strong></span>
+            <label onclick="event.stopPropagation()" style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;flex-shrink:0;">
+              <input type="checkbox" ${isSeen?'checked':''} onchange="toggleSeen('${c.id}', this.checked)"> Vu
+            </label>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">${c.summary}</p>
+          <div class="chap-foot">
+            <span>${ready ? (qBest ? '🎯 QCM : ' + qBest.best + '/' + qBest.total : c.flashcards.length + ' cartes') : 'Bientôt prêt'}</span>
+            <strong style="color:${ready?'var(--primary)':'var(--muted)'};">${ready ? (due > 0 ? '🔁 ' + due + ' à revoir' : '✅ À jour') : 'À venir'}</strong>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+  app.innerHTML = html;
+}
+
+function renderChapter() {
+  const ch = CHAPTERS.find(c => c.id === currentView);
+  if (!ch) return goHome();
+  const app = document.getElementById('app');
+  const readyChaps = CHAPTERS.filter(c => c.ready !== false);
+  const pos = readyChaps.findIndex(c => c.id === ch.id);
+  const prev = pos > 0 ? readyChaps[pos - 1] : null;
+  const next = pos < readyChaps.length - 1 ? readyChaps[pos + 1] : null;
+
+  app.innerHTML = `
+    <div class="card" style="padding:13px 14px;">
+      <div style="font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;">Chapitre ${ch.num} • ${SUBJ_TITLE}</div>
+      <h2 style="margin:3px 0 10px;font-size:16.5px;">${ch.icon} ${ch.title}</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="expressBtn" class="btn sm ${expressMode?'express-on':''}" onclick="toggleExpress()">${expressMode?'⚡ Express ACTIF':'⚡ Mode Express'}</button>
+        <label style="font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" ${STATE.seen[ch.id]?'checked':''} onchange="toggleSeen('${ch.id}', this.checked)"> Vu en classe
+        </label>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab ${currentTab==='fiche'?'active':''}" onclick="switchTab('fiche')">📖 Fiche</button>
+      <button class="tab ${currentTab==='actif'?'active':''}" onclick="switchTab('actif')">🧠 Actif${countActiveDue(ch)>0?' ('+countActiveDue(ch)+')':''}</button>
+      <button class="tab ${currentTab==='audio'?'active':''}" onclick="switchTab('audio')">🎧 Audio</button>
+      <button class="tab ${currentTab==='flashcards'?'active':''}" onclick="switchTab('flashcards')">🃏 Cartes (${countDue(ch)})</button>
+      <button class="tab ${currentTab==='quiz'?'active':''}" onclick="switchTab('quiz')">✅ Ordre &amp; QCM</button>
+      <button class="tab ${currentTab==='tab5'?'active':''}" onclick="switchTab('tab5')">${TAB5_LABEL}</button>
+    </div>
+
+    <div id="tabBody"></div>
+
+    <div class="bottom-nav">
+      ${prev ? `<button class="btn" onclick="openChapter('${prev.id}')">← Ch. ${prev.num}</button>` : `<button class="btn" onclick="goHome()">🏠 Sommaire</button>`}
+      ${next ? `<button class="btn primary" onclick="openChapter('${next.id}')">Ch. ${next.num} →</button>` : `<button class="btn primary" onclick="goHome()">✅ Sommaire</button>`}
+    </div>
+  `;
+
+  if (currentTab === 'fiche') renderFiche(ch);
+  else if (currentTab === 'actif') renderActif(ch);
+  else if (currentTab === 'audio') renderAudio(ch);
+  else if (currentTab === 'flashcards') renderFlashcards(ch);
+  else if (currentTab === 'quiz') renderQuiz(ch);
+  else if (currentTab === 'tab5') renderTab5(ch);
+}
+
+window.switchTab = function(t) {
+  stopAudio();
+  currentTab = t;
+  renderChapter();
+};
+
+// ================= TAB 1: ESSENTIEL + ACCORDÉONS + CLOZE/RACONTER REPLIÉS =================
+function renderFiche(ch) {
+  const body = document.getElementById('tabBody');
+  let html = '';
+
+  if (ch.essentiel && ch.essentiel.length) {
+    html += `<div class="essentiel-box">
+      <h3>⭐ L'essentiel à maîtriser pour le Brevet</h3>
+      <div class="ess-hint">👆 Touche les mots <span class="hint-pill">mis en relief</span> pour afficher un conseil ou un exemple concret.</div>
+      <ul>${ch.essentiel.map(e => `<li>${enrichCours(enrichEssentiel(e))}</li>`).join('')}</ul>
+    </div>`;
+  }
+
+  html += `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+    <span style="font-size:12px;color:var(--muted);font-weight:600;">Tout le cours est affiché (touche un bloc pour replier)</span>
+    <button class="btn sm" onclick="toggleAllAcc()">↕️ Plier / Déplier</button>
+  </div>`;
+
+  ch.sections.forEach((sec, si) => {
+    html += `<div class="sec-block">
+      <div style="margin-bottom:6px;">
+        <strong style="font-size:14.5px;color:var(--primary);">${sec.title}</strong>
+      </div>`;
+    if (sec.svg && SVGS[sec.svg]) {
+      html += `<div class="svg-wrap" onclick="openSvgZoom(this)">${SVGS[sec.svg]}<div class="svg-hint">🔍 Toucher pour agrandir</div></div>`;
+    }
+    sec.minis.forEach((m, mi) => {
+      const uid = `m_${si}_${mi}`;
+      let clozeHtml = m.cloze.template.replace(/\[(\d+)\]/g, (_, idx) =>
+        `<span class="blank" id="${uid}_b_${idx}" data-ans="${m.cloze.answers[idx]}" onclick="clearBlank('${uid}', ${idx})">_____</span>`
+      );
+      const shuffled = [...m.cloze.answers].sort(() => Math.random() - 0.5);
+      const isStar = !!m.star;
+      html += `
+        <div class="mini-acc ${isStar?'star-acc':''} open" id="acc_${uid}">
+          <div class="mini-head" onclick="toggleAcc('acc_${uid}')">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <strong style="font-size:13.5px;color:var(--text);">${m.title}</strong>
+              ${isStar ? '<span class="tag t-star">⭐ Incontournable</span>' : ''}
+            </div>
+            <span class="mini-chev">▼</span>
+          </div>
+          <div class="mini-body">
+            <div class="prose-text" style="margin:4px 0 8px;font-size:14px;">${enrichCours(m.text)}</div>
+            <div class="memo-box"><strong>💡 Mémo flash :</strong> ${enrichCours(m.memo)}</div>
+            <div class="trap-box"><strong>⚠️ Ne pas confondre :</strong> ${enrichCours(m.trap)}</div>
+
+            <div class="mini-tools">
+              <button class="btn sm" onclick="togglePanel('${uid}_cloze')">🧩 Texte à trous</button>
+              <button class="btn sm" onclick="togglePanel('${uid}_rac')">🗣️ Raconter</button>
+              <button class="btn sm" onclick="speakMini('${ch.id}', ${si}, ${mi})">🔊 Écouter</button>
+            </div>
+
+            <div class="tool-panel" id="${uid}_cloze">
+              <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px;">Touche les mots dans l'ordre :</div>
+              <div style="margin-bottom:8px;">${clozeHtml}</div>
+              <div>
+                ${shuffled.map((w, wi) => `<span class="chip" id="${uid}_c_${wi}" data-word="${w.replace(/"/g,'&quot;')}" onclick="pickChip('${uid}', ${wi}, this)">${w}</span>`).join('')}
+                <button class="btn sm" style="margin-left:6px;" onclick="resetCloze('${uid}')">↺</button>
+              </div>
+              <div id="${uid}_res" style="font-size:12.5px;font-weight:700;margin-top:6px;"></div>
+            </div>
+
+            <div class="tool-panel" id="${uid}_rac">
+              <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Réexplique avec tes mots (${m.keywords.length} notions clés attendues) :</div>
+              <textarea id="${uid}_txt" placeholder="Écris ce que tu as retenu (100 % hors-ligne)..."></textarea>
+              <div style="display:flex;gap:8px;margin-top:7px;flex-wrap:wrap;align-items:center;">
+                <button class="btn primary sm" onclick="checkRaconter('${uid}', ${JSON.stringify(m.keywords).replace(/"/g,'&quot;')})">Vérifier</button>
+                <button class="btn sm" onclick="startDictation('${uid}_txt')">🎤 Dicter <span style="font-size:10.5px;opacity:.75;">(🌐 réseau)</span></button>
+              </div>
+              <div id="${uid}_rres" style="font-size:12.5px;margin-top:7px;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+  body.innerHTML = html;
+}
+
+window.toggleAcc = function(id) { document.getElementById(id).classList.toggle('open'); };
+window.togglePanel = function(id) { document.getElementById(id).classList.toggle('open'); };
+window.revealTitle = function(el) { el.textContent = el.getAttribute('data-real'); el.style.borderStyle = 'solid'; };
+window.toggleAllAcc = function() {
+  const accs = Array.from(document.querySelectorAll('.mini-acc'));
+  const anyClosed = accs.some(a => !a.classList.contains('open'));
+  accs.forEach(a => a.classList.toggle('open', anyClosed));
+};
+window.revealAllAndOpen = function() {
+  document.querySelectorAll('.masked-title').forEach(revealTitle);
+  document.querySelectorAll('.mini-acc').forEach(a => a.classList.add('open'));
+};
+
+window.pickChip = function(uid, chipIdx, el) {
+  const word = el && el.getAttribute ? el.getAttribute('data-word') : String(el || '');
+  const blanks = document.querySelectorAll(`[id^="${uid}_b_"]`);
+  let target = null;
+  for (const b of blanks) { if (!b.classList.contains('filled')) { target = b; break; } }
+  if (!target) return;
+  target.textContent = word; target.classList.add('filled'); target.dataset.chip = chipIdx;
+  const chip = document.getElementById(`${uid}_c_${chipIdx}`);
+  if (chip) chip.classList.add('used');
+  if (Array.from(blanks).every(b => b.classList.contains('filled'))) {
+    const ok = Array.from(blanks).every(b => b.textContent.trim().toLowerCase() === b.dataset.ans.trim().toLowerCase());
+    const res = document.getElementById(`${uid}_res`);
+    res.textContent = ok ? '✅ Parfait ! Tout est juste.' : '❌ Une inversion : touche un mot pour corriger.';
+    if (ok) addXP(10, 'Texte à trous');
+    res.style.color = ok ? 'var(--c-def)' : 'var(--c-trap)';
+  }
+};
+window.clearBlank = function(uid, idx) {
+  const b = document.getElementById(`${uid}_b_${idx}`);
+  if (!b || !b.classList.contains('filled')) return;
+  const chip = document.getElementById(`${uid}_c_${b.dataset.chip}`);
+  if (chip) chip.classList.remove('used');
+  b.textContent = '_____'; b.classList.remove('filled');
+  document.getElementById(`${uid}_res`).textContent = '';
+};
+window.resetCloze = function(uid) {
+  document.querySelectorAll(`[id^="${uid}_b_"]`).forEach(b => { b.textContent = '_____'; b.classList.remove('filled'); });
+  document.querySelectorAll(`[id^="${uid}_c_"]`).forEach(c => c.classList.remove('used'));
+  document.getElementById(`${uid}_res`).textContent = '';
+};
+function normStr(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+window.checkRaconter = function(uid, keywords) {
+  const txt = normStr(document.getElementById(uid + '_txt').value || '');
+  const found = [], missing = [];
+  keywords.forEach(k => {
+    const parts = normStr(k).split(/[^a-z0-9]+/).filter(w => w.length >= 3 || /^\d+$/.test(w));
+    const matched = parts.length ? parts.some(p => txt.includes(p)) : txt.includes(normStr(k));
+    if (matched) found.push(k); else missing.push(k);
+  });
+  if (keywords.length && (found.length / keywords.length) >= 0.7) addXP(10, 'Mode Raconter réussi');
+  document.getElementById(uid + '_rres').innerHTML =
+    `<span style="color:var(--c-def);font-weight:700;">✅ Trouvées (${found.length}/${keywords.length}) :</span> ${found.join(', ') || 'aucune'}<br>` +
+    (missing.length ? `<span style="color:var(--c-trap);font-weight:700;">À ajouter :</span> ${missing.join(', ')}` : '<strong>Bravo, toutes les notions clés y sont !</strong>');
+};
+window.startDictation = function(textareaId) {
+  if (!navigator.onLine) { alert('La dictée vocale nécessite une connexion internet sur smartphone. Tu peux saisir ta réponse au clavier hors-ligne.'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Dictée vocale indisponible sur ce navigateur.'); return; }
+  try {
+    const rec = new SR(); rec.lang = 'fr-FR';
+    rec.onresult = (e) => { const t = document.getElementById(textareaId); if (t) t.value = (t.value ? t.value + ' ' : '') + e.results[0][0].transcript; };
+    rec.start();
+  } catch (e) { alert('Micro bloqué : ' + e.message); }
+};
+
+
+// ================= TAB ACTIF : APPRENDRE ACTIVEMENT (MODE ADAPTÉ + SRS) =================
+const ACTIVE_MODE = 'oral_reflexe';
+let actSteps = [], actIdx = 0, actRevealed = false, actStats = { master: 0, ok: 0, review: 0 };
+
+function buildActiveSteps(ch) {
+  const steps = [];
+  if (ACTIVE_MODE === 'plan_piege') {
+    if (ch.sections.length >= 2) {
+      steps.push({
+        id: `${ch.id}_plan`,
+        badge: '🗂️ Vue d’ensemble',
+        prompt: `Cite les ${ch.sections.length} grandes parties du chapitre « ${ch.shortTitle} » :`,
+        answerHtml: `<ol style="margin:6px 0;padding-left:20px;text-align:left;">${ch.sections.map(s => `<li style="margin-bottom:4px;"><strong>${s.title}</strong></li>`).join('')}</ol>`,
+        label: `Plan : ${ch.shortTitle}`
+      });
+    }
+    ch.sections.forEach((sec, si) => {
+      if (sec.minis.length >= 2) {
+        steps.push({
+          id: `${ch.id}_s${si}`,
+          badge: `📑 Sous-parties • ${sec.title}`,
+          prompt: `Cite les ${sec.minis.length} sous-notions de « ${sec.title} » :`,
+          answerHtml: `<ol style="margin:6px 0;padding-left:20px;text-align:left;">${sec.minis.map(m => `<li style="margin-bottom:4px;"><strong>${m.title}</strong></li>`).join('')}</ol>`,
+          label: `Sous-parties : ${sec.title}`
+        });
+      }
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `⚠️ Points clés & Piège • Notion ${si+1}.${mi+1}`,
+          prompt: `Quels sont les points indispensables de « ${m.title} » et quel piège faut-il éviter ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;">${m.text}<div class="memo-box" style="margin-top:8px;"><strong>💡 Mémo :</strong> ${m.memo}</div><div class="trap-box" style="margin-top:8px;"><strong>⚠️ Piège :</strong> ${m.trap}</div></div>`,
+          label: m.title
+        });
+      });
+    });
+  } else if (ACTIVE_MODE === 'notion_exemple') {
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `🌍 1 Notion → 1 Exemple concret`,
+          prompt: `Pour « ${m.title} », cite les idées clés ET au moins un exemple localisé précis :`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;">${m.text}<div class="memo-box" style="margin-top:8px;"><strong>💡 Mémo :</strong> ${m.memo}</div><div class="trap-box" style="margin-top:8px;"><strong>⚠️ Piège :</strong> ${m.trap}</div></div>`,
+          label: `Exemple : ${m.title}`
+        });
+      });
+    });
+  } else if (ACTIVE_MODE === 'outil_formule') {
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `📐 Quel outil / formule choisir ?`,
+          prompt: `Face à un exercice sur « ${m.title} », quelle est la formule, méthode ou règle clé à dégainer ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;"><div class="memo-box" style="margin-top:0;margin-bottom:8px;"><strong>💡 Réflexe / Formule :</strong> ${m.memo}</div>${m.text}<div class="trap-box" style="margin-top:8px;"><strong>⚠️ Piège Brevet :</strong> ${m.trap}</div></div>`,
+          label: `Outil : ${m.title}`
+        });
+      });
+    });
+  } else if (ACTIVE_MODE === 'chasse_piege') {
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `🎯 Trouve le piège / Ne pas confondre`,
+          prompt: `Sur « ${m.title} », quelle est la règle d’or et quelle confusion classique fait perdre des points au Brevet ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;"><div class="trap-box" style="margin-top:0;margin-bottom:8px;"><strong>⚠️ Piège classique :</strong> ${m.trap}</div><div class="memo-box" style="margin-bottom:8px;"><strong>💡 Astuce :</strong> ${m.memo}</div>${m.text}</div>`,
+          label: `Piège : ${m.title}`
+        });
+      });
+    });
+  } else if (ACTIVE_MODE === 'sciences_mix') {
+    const isPC = ch.num <= 3;
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: isPC ? '⚡ Physique-Chimie • Quel outil / formule ?' : '🧬 SVT & Techno • Trouve le piège',
+          prompt: isPC
+            ? `Sur « ${m.title} », quelle formule, unité ou méthode faut-il appliquer sans se tromper ?`
+            : `Sur « ${m.title} », quelle distinction essentielle faut-il maîtriser et quel piège éviter ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;"><div class="memo-box" style="margin-top:0;margin-bottom:8px;"><strong>💡 Mémo :</strong> ${m.memo}</div><div class="trap-box" style="margin-bottom:8px;"><strong>⚠️ Piège :</strong> ${m.trap}</div>${m.text}</div>`,
+          label: m.title
+        });
+      });
+    });
+  } else {
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `🎤 Réflexe Oral & Jury`,
+          prompt: `Pour réussir « ${m.title} », quels sont les réflexes gagnants et l'erreur à éviter devant le jury ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;"><div class="memo-box" style="margin-top:0;margin-bottom:8px;"><strong>💡 Réflexe :</strong> ${m.memo}</div><div class="trap-box" style="margin-bottom:8px;"><strong>⚠️ À éviter :</strong> ${m.trap}</div>${m.text}</div>`,
+          label: m.title
+        });
+      });
+    });
+  }
+  return steps;
+}
+
+function countActiveDue(ch) {
+  if (!STATE.activeSrs) return 0;
+  const now = Date.now();
+  return buildActiveSteps(ch).filter(st => {
+    const rec = STATE.activeSrs[st.id];
+    return rec && rec.nextReview && rec.nextReview <= now;
+  }).length;
+}
+
+function renderActif(ch) {
+  const body = document.getElementById('tabBody');
+  if (!actSteps.length || actSteps._chId !== ch.id) {
+    actSteps = buildActiveSteps(ch);
+    actSteps._chId = ch.id;
+    actIdx = 0; actRevealed = false; actStats = { master: 0, ok: 0, review: 0 };
+  }
+  if (actIdx >= actSteps.length) {
+    body.innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:6px;">🎉</div>
+        <h3 style="margin:0 0 8px;">Parcours actif terminé !</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px;">
+          🟢 Maîtrisés : <strong>${actStats.master}</strong> • 🟡 Corrects : <strong>${actStats.ok}</strong> • 🔴 À revoir : <strong>${actStats.review}</strong>
+        </p>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
+          Tes prochains rappels sont programmés automatiquement selon la courbe de l'oubli (J+1 / J+3 / J+7+).
+        </p>
+        <button class="btn primary" onclick="actIdx=0;actRevealed=false;actStats={master:0,ok:0,review:0};renderActif(CHAPTERS.find(c=>c.id==='${ch.id}'))">↺ Recommencer le chapitre</button>
+      </div>
+    `;
+    return;
+  }
+
+  const st = actSteps[actIdx];
+  const rec = (STATE.activeSrs && STATE.activeSrs[st.id]) || null;
+  const pct = Math.round(((actIdx) / actSteps.length) * 100);
+  const dueInfo = rec && rec.nextReview > Date.now()
+    ? 'Prochain rappel : ' + new Date(rec.nextReview).toLocaleDateString('fr-FR')
+    : (rec ? '🔔 À revoir aujourd’hui' : 'Nouveau point');
+
+  body.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:6px;">
+        <span><strong>Étape ${actIdx+1} / ${actSteps.length}</strong></span>
+        <span>${dueInfo}</span>
+      </div>
+      <div class="prog-track" style="margin:0 0 12px;"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div style="margin-bottom:8px;"><span class="tag t-date">${st.badge}</span></div>
+      <div style="font-size:15.5px;font-weight:800;margin-bottom:14px;">${st.prompt}</div>
+
+      ${!actRevealed ? `
+        <div style="background:var(--surface-2);border:1.5px dashed var(--border);border-radius:12px;padding:16px;text-align:center;">
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">Cherche d'abord dans ta tête (ou à voix haute), puis vérifie :</p>
+          <button class="btn primary" onclick="actRevealed=true;renderActif(CHAPTERS.find(c=>c.id==='${ch.id}'))">👁️ Vérifier ma réponse</button>
+        </div>
+      ` : `
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+          ${st.answerHtml}
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;text-align:center;">Comment t'évalues-tu sur cette étape ?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
+          <button class="btn danger sm" onclick="rateActive('${ch.id}','${st.id}','review')">🔴 À revoir<br><span style="font-size:10px;font-weight:600;opacity:.9;">(J+1)</span></button>
+          <button class="btn warn sm" onclick="rateActive('${ch.id}','${st.id}','ok')">🟡 Correct<br><span style="font-size:10px;font-weight:600;opacity:.9;">(J+3 / J+7)</span></button>
+          <button class="btn ok sm" onclick="rateActive('${ch.id}','${st.id}','master')">🟢 Je maîtrise<br><span style="font-size:10px;font-weight:600;opacity:.9;">(J+7 / J+21)</span></button>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+window.rateActive = function(chId, stepId, rating) {
+  if (!STATE.activeSrs) STATE.activeSrs = {};
+  const prev = STATE.activeSrs[stepId] || { level: 0 };
+  let days = 1, newLevel = 0;
+  if (rating === 'review') { days = 1; newLevel = 0; actStats.review++; }
+  else if (rating === 'ok') { days = prev.level >= 1 ? 7 : 3; newLevel = Math.min(2, prev.level + 1); actStats.ok++; }
+  else {
+    const seq = [7, 21, 45];
+    days = seq[Math.min(prev.level, seq.length - 1)];
+    newLevel = Math.min(3, prev.level + 1);
+    actStats.master++;
+  }
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const st = actSteps[actIdx];
+  STATE.activeSrs[stepId] = {
+    level: newLevel,
+    rating: rating,
+    nextReview: Date.now() + days * 86400000,
+    chId: chId,
+    chTitle: ch ? ch.shortTitle : '',
+    label: st ? st.label : ''
+  };
+  saveState();
+  addXP(rating === 'master' ? 10 : 5, 'Apprentissage actif');
+  actIdx++;
+  actRevealed = false;
+  if (actIdx >= actSteps.length) addXP(20, 'Chapitre actif terminé');
+  renderActif(ch);
+};
+
+// ================= MIX BREVET (5 QUESTIONS MULTI-CHAPITRES) =================
+let mixPool = [], mixAns = {};
+window.openMixBrevet = function() {
+  stopAudio();
+  const seenChaps = CHAPTERS.filter(c => STATE.seen[c.id] && c.quiz && c.quiz.length);
+  const usedSeenOnly = seenChaps.length > 0;
+  const sourceChaps = usedSeenOnly ? seenChaps : CHAPTERS.filter(c => c.quiz && c.quiz.length);
+  const allQ = [];
+  sourceChaps.forEach(c => {
+    c.quiz.forEach(q => allQ.push({ chNum: c.num, chTitle: c.shortTitle, q: q.q, opts: q.opts, ans: q.ans, exp: q.exp }));
+  });
+  mixPool = allQ.sort(() => Math.random() - 0.5).slice(0, 5);
+  mixAns = {};
+  currentView = 'mix';
+  const c = document.getElementById('crumbBar');
+  if (c) c.innerHTML = `<a href="./index.html">🏠</a><span>›</span><button onclick="goHome()">${SUBJ_TITLE}</button><span>›</span><span class="cur">🎲 Mix Brevet</span>`;
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;">🎲 Mix Brevet — ${SUBJ_TITLE}</h2>
+        <span id="mixScoreBadge" class="tag t-date">0 / ${mixPool.length}</span>
+      </div>
+      <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
+        ${usedSeenOnly
+          ? `Questions mélangées piochées dans tes <strong>${seenChaps.length}</strong> chapitre${seenChaps.length>1?'s':''} cochés « Vu en classe ».`
+          : `Astuce : coche « Vu » sur tes chapitres déjà faits en classe pour un Mix 100 % sur-mesure !`}
+      </p>
+    </div>
+    <div class="card">
+      ${mixPool.map((item, qi) => `
+        <div style="margin-bottom:16px;padding-bottom:12px;border-bottom:1px dashed var(--border);">
+          <div style="margin-bottom:4px;"><span class="tag t-act">Ch. ${item.chNum} • ${item.chTitle}</span></div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${qi+1}. ${item.q}</div>
+          ${item.opts.map((o, oi) => `<button class="qcm-opt" id="mx_${qi}_${oi}" onclick="answerMix(${qi},${oi})">${o}</button>`).join('')}
+          <div id="mxexp_${qi}" style="font-size:12.5px;margin-top:4px;"></div>
+        </div>
+      `).join('')}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn primary" onclick="openMixBrevet()">🎲 Nouveau Mix (5 questions)</button>
+        <button class="btn" onclick="goHome()">← Retour au sommaire</button>
+      </div>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+};
+
+window.answerMix = function(qi, oi) {
+  const item = mixPool[qi];
+  if (!item) return;
+  item.opts.forEach((_, idx) => {
+    const btn = document.getElementById(`mx_${qi}_${idx}`);
+    if (!btn) return;
+    btn.classList.remove('good', 'bad');
+    if (idx === item.ans) btn.classList.add('good');
+    else if (idx === oi) btn.classList.add('bad');
+  });
+  const exp = document.getElementById(`mxexp_${qi}`);
+  if (exp) {
+    exp.textContent = (oi === item.ans ? '✅ Exact ! ' : '❌ Pas tout à fait. ') + item.exp;
+    exp.style.color = oi === item.ans ? 'var(--c-def)' : 'var(--c-trap)';
+  }
+  if (mixAns[qi] === undefined) {
+    mixAns[qi] = (oi === item.ans);
+    if (oi === item.ans) addXP(10, 'Mix Brevet');
+    const score = Object.values(mixAns).filter(Boolean).length;
+    const b = document.getElementById('mixScoreBadge');
+    if (b) b.textContent = `Score : ${score} / ${mixPool.length}`;
+    if (Object.keys(mixAns).length === mixPool.length) addXP(20, 'Mix Brevet terminé !');
+  }
+};
+
+// ================= TAB 2: AUDIO EN 2 TEMPS (RÉGLAGES CENTRALISÉS) =================
+function getFrVoices() {
+  try {
+    if (!('speechSynthesis' in window)) return [];
+    const fr = (window.speechSynthesis.getVoices() || []).filter(v => (v.lang || '').toLowerCase().startsWith('fr'));
+    return fr.sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0));
+  } catch { return []; }
+}
+function stripHtml(s) { const d = document.createElement('div'); d.innerHTML = s.replace(/<\/li>/g, '. '); return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+function buildAudioText(ch, mode) {
+  let parts = [`Chapitre ${ch.num} : ${ch.title}.`];
+  ch.sections.forEach(s => {
+    parts.push(s.title + '.');
+    s.minis.forEach(m => {
+      if (mode === 'cours' || mode === '2temps') parts.push(m.title + '. ' + stripHtml(m.text));
+      if (mode === 'memo' || mode === '2temps') {
+        parts.push('Mots-clés : ' + m.keywords.join(', ') + '.');
+        parts.push('Mémo flash : ' + m.memo);
+      }
+    });
+  });
+  return parts.join(' ');
+}
+
+function renderAudio(ch) {
+  const body = document.getElementById('tabBody');
+  const voices = getFrVoices();
+  const gs = getGlobalSettings();
+  if (!audioVoiceURI && voices.length) audioVoiceURI = voices[0].voiceURI;
+
+  body.innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0;font-size:16px;">🎧 Écoute active en 2 temps</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">
+        Choisis une voix marquée <strong>✈️ Hors-ligne</strong> pour réviser en mode avion.
+        ${gs.useLocalAI ? '<br><strong style="color:var(--primary);">⚙️ Serveur vocal IA local activé (depuis Accueil → ⚙️).</strong>' : ''}
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+        <select id="voiceSel" onchange="audioVoiceURI=this.value" style="width:100%;">
+          ${voices.length ? voices.map(v => `<option value="${v.voiceURI}" ${v.voiceURI===audioVoiceURI?'selected':''}>${v.localService?'✈️ Hors-ligne':'🌐 En ligne'} — ${v.name}</option>`).join('') : '<option value="">Voix française par défaut</option>'}
+        </select>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:12.5px;font-weight:700;white-space:nowrap;">Vitesse : <span id="rateVal">${audioRate}x</span></span>
+          <input type="range" style="flex:1;" min="0.75" max="1.35" step="0.05" value="${audioRate}" oninput="audioRate=parseFloat(this.value);document.getElementById('rateVal').textContent=this.value+'x'">
+          <button class="btn sm" onclick="speakText('Bonjour, la lecture audio fonctionne parfaitement.')">🔊 Test</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn primary" style="grid-column:1/-1;" onclick="playChapterAudio('${ch.id}','2temps')">▶️ Lire en 2 temps (Cours + Mémos)</button>
+        <button class="btn" onclick="playChapterAudio('${ch.id}','cours')">📖 Cours seul</button>
+        <button class="btn" onclick="playChapterAudio('${ch.id}','memo')">💡 Mémos seuls</button>
+        <button class="btn danger" style="grid-column:1/-1;" onclick="stopAudio()">⏹️ Stop</button>
+      </div>
+      <div id="audioStatus" style="font-size:13px;font-weight:700;color:var(--primary);margin-top:10px;"></div>
+    </div>
+  `;
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { if (currentTab === 'audio' && currentView !== 'home') renderAudio(CHAPTERS.find(c => c.id === currentView)); };
+}
+window.stopAudio = function() {
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+  if (window._aiAudio) { window._aiAudio.pause(); window._aiAudio = null; }
+  const st = document.getElementById('audioStatus'); if (st) st.textContent = '';
+};
+window.speakText = async function(text) {
+  stopAudio();
+  const st = document.getElementById('audioStatus');
+  const gs = getGlobalSettings();
+  if (gs.useLocalAI) {
+    try {
+      if (st) st.textContent = '⏳ Serveur IA local…';
+      const res = await fetch(gs.aiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'kokoro', input: text, voice: gs.aiVoice, speed: audioRate }) });
+      if (!res.ok) throw new Error();
+      window._aiAudio = new Audio(URL.createObjectURL(await res.blob()));
+      window._aiAudio.play();
+      if (st) st.textContent = '🔊 Lecture IA locale…';
+      return;
+    } catch { if (st) st.textContent = '⚠️ IA locale indisponible, bascule voix téléphone.'; }
+  }
+  try {
+    if (!('speechSynthesis' in window)) { if (st) st.textContent = '⚠️ Audio indisponible.'; return; }
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'fr-FR'; u.rate = audioRate;
+    const vs = getFrVoices(); const chosen = vs.find(v => v.voiceURI === audioVoiceURI) || vs[0];
+    if (chosen) u.voice = chosen;
+    u.onstart = () => { if (st) st.textContent = '🔊 Lecture en cours…'; };
+    u.onend = () => { if (st) st.textContent = '✅ Lecture terminée.'; };
+    u.onerror = () => { if (st) st.textContent = '⚠️ Choisis une voix ✈️ Hors-ligne.'; };
+    window.speechSynthesis.speak(u);
+  } catch (e) { if (st) st.textContent = 'Erreur : ' + e.message; }
+};
+window.speakMini = function(chId, si, mi) {
+  const ch = CHAPTERS.find(c => c.id === chId);
+  if (!ch) return;
+  const m = ch.sections[si] && ch.sections[si].minis[mi];
+  if (!m) return;
+  speakText(m.title + '. ' + stripHtml(m.text) + ' Mémo flash : ' + m.memo);
+};
+window.playChapterAudio = function(chId, mode) {
+  const ch = CHAPTERS.find(c => c.id === chId); if (ch) speakText(buildAudioText(ch, mode));
+};
+
+// ================= TAB 3: FLASHCARDS SRS =================
+function renderFlashcards(ch) {
+  const body = document.getElementById('tabBody');
+  const starCards = ch.flashcards.filter(x => x.star);
+  const cards = (fcOnlyStar && starCards.length) ? starCards : ch.flashcards;
+  if (fcIndex >= cards.length) fcIndex = 0;
+  const card = cards[fcIndex];
+  const s = STATE.srs[card.id] || {};
+  const dueText = s.nextReview && s.nextReview > Date.now()
+    ? 'Prochaine : ' + new Date(s.nextReview).toLocaleDateString('fr-FR') : 'À réviser aujourd’hui';
+
+  body.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);">
+        <span>Carte <strong>${fcIndex+1}/${cards.length}</strong> ${card.star?'<span class="tag t-star">⭐ Clé</span>':''}</span>
+        ${starCards.length ? `<button class="btn sm ${fcOnlyStar?'express-on':''}" onclick="fcOnlyStar=!fcOnlyStar;fcIndex=0;fcFlipped=false;renderFlashcards(CHAPTERS.find(c=>c.id==='${ch.id}'))">${fcOnlyStar?'⭐ Clés ('+starCards.length+')':'Toutes ('+ch.flashcards.length+')'}</button>` : ''}
+        <span>${dueText}</span>
+      </div>
+      <div class="fc-card" onclick="fcFlipped=!fcFlipped;renderFlashcards(CHAPTERS.find(c=>c.id==='${ch.id}'))">
+        <div style="font-size:11.5px;font-weight:800;color:var(--primary);margin-bottom:8px;text-transform:uppercase;">
+          ${fcFlipped ? 'Réponse' : 'Question (toucher pour retourner)'}
+        </div>
+        <div style="font-size:16.5px;font-weight:700;">${fcFlipped ? card.a : card.q}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
+        <button class="btn danger sm" onclick="rateCard('${ch.id}','${card.id}',0)">🔁 À revoir</button>
+        <button class="btn warn sm" onclick="rateCard('${ch.id}','${card.id}',3)">🟡 +3 jours</button>
+        <button class="btn ok sm" onclick="rateCard('${ch.id}','${card.id}',7)">🟢 +7 jours</button>
+      </div>
+    </div>
+  `;
+}
+window.rateCard = function(chId, cardId, days) {
+  STATE.srs[cardId] = { nextReview: days === 0 ? Date.now() : Date.now() + days * 86400000 };
+  saveState();
+  addXP(5, 'Flashcard révisée');
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const starCards = ch.flashcards.filter(x => x.star);
+  const activeLen = (fcOnlyStar && starCards.length) ? starCards.length : ch.flashcards.length;
+  fcIndex = (fcIndex + 1) % activeLen; fcFlipped = false;
+  renderChapter();
+};
+
+// ================= TAB 4: ORDRE + QCM AVEC MEILLEUR SCORE =================
+let orderPicked = [], orderShuffled = [];
+function renderQuiz(ch) {
+  const body = document.getElementById('tabBody');
+  orderPicked = [];
+  orderShuffled = [...ch.orderTask.steps].sort(() => Math.random() - 0.5);
+  const qBest = STATE.quiz && STATE.quiz[ch.id];
+
+  body.innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0;font-size:15.5px;">🔢 Remise dans l'ordre</h3>
+      <p style="font-size:13.5px;margin-top:0;color:var(--muted);">${ch.orderTask.prompt}</p>
+      <div>${orderShuffled.map((st, i) => `<div class="order-item" id="ord_${i}" onclick="pickOrder(${i}, '${ch.id}')">${st}</div>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+        <button class="btn sm" onclick="renderQuiz(CHAPTERS.find(c=>c.id==='${ch.id}'))">↺ Recommencer</button>
+        <span id="orderRes" style="font-size:13px;font-weight:700;"></span>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15.5px;">✅ Quiz Brevet</h3>
+        <span id="qcmScoreBadge" class="tag t-date">${qBest ? 'Record : ' + qBest.best + '/' + qBest.total : '0/' + ch.quiz.length}</span>
+      </div>
+      ${ch.quiz.map((q, qi) => `
+        <div style="margin-bottom:15px;">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${qi+1}. ${q.q}</div>
+          ${q.opts.map((o, oi) => `<button class="qcm-opt" id="q_${qi}_${oi}" onclick="answerQcm('${ch.id}',${qi},${oi})">${o}</button>`).join('')}
+          <div id="qexp_${qi}" style="font-size:12.5px;margin-top:4px;"></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+window.pickOrder = function(idx, chId) {
+  if (orderPicked.includes(idx)) return;
+  orderPicked.push(idx);
+  const el = document.getElementById('ord_' + idx);
+  el.classList.add('picked'); el.textContent = `#${orderPicked.length} — ` + orderShuffled[idx];
+  const ch = CHAPTERS.find(c => c.id === chId);
+  if (orderPicked.length === ch.orderTask.steps.length) {
+    const ok = orderPicked.every((origIdx, pos) => orderShuffled[origIdx] === ch.orderTask.steps[pos]);
+    const r = document.getElementById('orderRes');
+    r.textContent = ok ? '✅ Ordre parfait !' : '❌ Erreur d’ordre, réessaie.';
+    if (ok) addXP(15, 'Ordre parfait');
+    r.style.color = ok ? 'var(--c-def)' : 'var(--c-trap)';
+  }
+};
+window.answerQcm = function(chId, qi, oi) {
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const q = ch.quiz[qi];
+  q.opts.forEach((_, idx) => {
+    const btn = document.getElementById(`q_${qi}_${idx}`);
+    btn.classList.remove('good', 'bad');
+    if (idx === q.ans) btn.classList.add('good');
+    else if (idx === oi) btn.classList.add('bad');
+  });
+  const exp = document.getElementById(`qexp_${qi}`);
+  exp.textContent = (oi === q.ans ? '✅ Exact ! ' : '❌ Pas tout à fait. ') + q.exp;
+  exp.style.color = oi === q.ans ? 'var(--c-def)' : 'var(--c-trap)';
+  if (quizAnswers[qi] === undefined) {
+    quizAnswers[qi] = (oi === q.ans);
+    if (oi === q.ans) addXP(10, 'Bonne réponse QCM');
+    const score = Object.values(quizAnswers).filter(Boolean).length;
+    const total = ch.quiz.length;
+    const prevBest = (STATE.quiz[chId] && STATE.quiz[chId].best) || 0;
+    STATE.quiz[chId] = { best: Math.max(prevBest, score), total };
+    saveState();
+    const b = document.getElementById('qcmScoreBadge');
+    if (b) b.textContent = `Score : ${score}/${total} (Record : ${STATE.quiz[chId].best}/${total})`;
+  }
+};
+
+// ================= TAB 5: ADAPTÉ AU FORMAT BREVET =================
+function renderTab5(ch) {
+  const body = document.getElementById('tabBody');
+  if (TAB5_MODE === 'cases') {
+    body.innerHTML = ch.cases.map(cs => `
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15.5px;">⚖️ ${cs.title}</h3>
+        <p style="font-size:13.5px;margin:0 0 10px;"><strong>Situation :</strong> ${cs.sit}</p>
+        <details>
+          <summary style="cursor:pointer;font-weight:700;color:var(--primary);font-size:13px;">👁️ Voir une réponse modèle</summary>
+          <div style="margin-top:8px;padding:10px;border-radius:10px;background:var(--c-def-bg);font-size:13.5px;">${cs.rep}</div>
+        </details>
+      </div>
+    `).join('');
+  } else {
+    body.innerHTML = `
+      <div class="card" style="text-align:center;">
+        <h3 style="margin:0 0 6px;font-size:15.5px;">⏱️ Chrono d'entraînement (Exposé 5 min)</h3>
+        <div id="oralTimerDisp" style="font-size:34px;font-weight:900;color:var(--primary);letter-spacing:1px;margin:6px 0;">05:00</div>
+        <div id="oralTimerCue" style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:10px;">Prêt ? Lance le chrono et parle à voix haute !</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn primary sm" onclick="startOralTimer()">▶️ Démarrer</button>
+          <button class="btn sm" onclick="pauseOralTimer()">⏸️ Pause</button>
+          <button class="btn sm" onclick="resetOralTimer()">↺ 05:00</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15.5px;">📌 Repères clés de l'épreuve</h3>
+        ${ch.timeline.map(item => `<div class="tl-item"><div class="tl-date">${item.d}</div><div style="font-size:13.5px;">${enrichCours(item.t)}</div></div>`).join('')}
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15.5px;">🎯 Questions pièges du jury (Réponses modèles)</h3>
+        ${ch.essays.map(es => `
+          <div style="padding:10px 0;border-bottom:1px dashed var(--border);">
+            <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${es.title}</div>
+            <details>
+              <summary style="cursor:pointer;font-weight:700;color:var(--primary);font-size:13px;">👁️ Voir une réponse modèle</summary>
+              <div style="margin-top:8px;padding:10px;border-radius:10px;background:var(--c-def-bg);font-size:13.5px;">${es.plan}</div>
+            </details>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+let oralSec = 300, oralIv = null;
+function updateOralDisp() {
+  const d = document.getElementById('oralTimerDisp');
+  const cue = document.getElementById('oralTimerCue');
+  if (!d) return;
+  const m = String(Math.floor(oralSec / 60)).padStart(2, '0');
+  const s = String(oralSec % 60).padStart(2, '0');
+  d.textContent = `${m}:${s}`;
+  if (cue) {
+    if (oralSec === 0) cue.textContent = '🔔 Temps écoulé ! Place aux 10 min de questions du jury.';
+    else if (oralSec > 240) cue.textContent = '1️⃣ Introduction : présente-toi et annonce ton sujet + plan.';
+    else if (oralSec > 60) cue.textContent = '2️⃣ Développement : explique ta démarche, tes choix et exemples.';
+    else cue.textContent = '3️⃣ Conclusion : bilan personnel + ouverture (plus que ' + oralSec + ' s) !';
+  }
+}
+window.startOralTimer = function() {
+  if (oralIv) return;
+  oralIv = setInterval(() => {
+    if (oralSec > 0) { oralSec--; updateOralDisp(); }
+    else { clearInterval(oralIv); oralIv = null; addXP(15, 'Exposé 5 min terminé'); }
+  }, 1000);
+};
+window.pauseOralTimer = function() { if (oralIv) { clearInterval(oralIv); oralIv = null; } };
+window.resetOralTimer = function() { pauseOralTimer(); oralSec = 300; updateOralDisp(); };
+
+
+(function() {
+  try {
+    const p = new URLSearchParams(location.search);
+    const chParam = p.get('ch');
+    const tabParam = p.get('tab');
+    if (chParam && CHAPTERS.some(x => x.id === chParam)) {
+      openChapter(chParam, tabParam || 'fiche');
+      return;
+    }
+  } catch {}
+  renderCrumb();
+  renderHome();
+})();
+</script>
+
+<button id="scrollTopBtn" aria-label="Haut de page" title="Retour en haut">↑</button>
+<script>
+(function() {
+  const KEY = 'cap_brevet_font_scale_v1';
+  const STEPS = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
+  let idx = 2;
+  try {
+    const saved = parseFloat(localStorage.getItem(KEY));
+    if (!isNaN(saved)) {
+      let best = 2, diff = 99;
+      STEPS.forEach((v, i) => { if (Math.abs(v - saved) < diff) { diff = Math.abs(v - saved); best = i; } });
+      idx = best;
+    }
+  } catch {}
+
+  const decBtn = document.getElementById('fontDecBtn');
+  const incBtn = document.getElementById('fontIncBtn');
+
+  function applyScale() {
+    document.documentElement.style.setProperty('--font-scale', STEPS[idx]);
+    if (decBtn) decBtn.disabled = (idx <= 0);
+    if (incBtn) incBtn.disabled = (idx >= STEPS.length - 1);
+    try { localStorage.setItem(KEY, String(STEPS[idx])); } catch {}
+  }
+
+  if (decBtn) decBtn.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+  if (incBtn) incBtn.addEventListener('click', () => { if (idx < STEPS.length - 1) { idx++; applyScale(); } });
+  applyScale();
+
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          topBtn.classList.toggle('show', window.scrollY > 320);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

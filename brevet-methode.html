@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cap Brevet 3ème — Méthode</title>
+<meta name="theme-color" content="#0284c7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --primary: #0284c7; --primary-soft: #e0f2fe;
+    /* Code couleur sémantique fixe */
+    --c-date: #1d4ed8; --c-date-bg: #eff6ff;
+    --c-def: #15803d; --c-def-bg: #f0fdf4;
+    --c-act: #b45309; --c-act-bg: #fffbeb;
+    --c-trap: #b91c1c; --c-trap-bg: #fef2f2;
+    --c-star: #92400e; --c-star-bg: #fef3c7;
+    --shadow: 0 2px 10px rgba(15,23,42,.06);
+  }
+  body.dark {
+    --bg: #0b1220; --surface: #1e293b; --surface-2: #111a2e;
+    --text: #f8fafc; --muted: #94a3b8; --border: #334155;
+    --primary: #38bdf8; --primary-soft: rgba(14,165,233,.22);
+    --c-date: #93c5fd; --c-date-bg: rgba(37,99,235,.22);
+    --c-def: #86efac; --c-def-bg: rgba(22,163,74,.22);
+    --c-act: #fcd34d; --c-act-bg: rgba(217,119,6,.22);
+    --c-trap: #fca5a5; --c-trap-bg: rgba(220,38,38,.22);
+    --c-star: #fde68a; --c-star-bg: rgba(217,119,6,.28);
+    --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 56px;
+  }
+  #errBanner { display: none; background: #dc2626; color: #fff; padding: 10px 14px; font-size: 13px; }
+  header {
+    position: sticky; top: 0; z-index: 30; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 10px 14px;
+  }
+  .h-inner { max-width: 640px; margin: 0 auto; }
+  .h-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .crumb {
+    display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .crumb a, .crumb button {
+    text-decoration: none; color: var(--muted); background: none; border: none;
+    padding: 4px 6px; border-radius: 8px; font: inherit; cursor: pointer;
+  }
+  .crumb .cur { color: var(--primary); font-weight: 800; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    width: 38px; height: 38px; border-radius: 11px; font-size: 16px; cursor: pointer;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 9px 13px; border-radius: 11px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.ok { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .btn.warn { background: #d97706; color: #fff; border-color: #d97706; }
+  .btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .btn.express-on { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+  .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+
+  main { max-width: 640px; margin: 14px auto; padding: 0 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .prog-track {
+    width: 100%; height: 9px; border-radius: 999px; background: var(--surface-2);
+    overflow: hidden; border: 1px solid var(--border); margin: 8px 0 4px;
+  }
+  .prog-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .3s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+  .t-date { background: var(--c-date-bg); color: var(--c-date); }
+  .t-def { background: var(--c-def-bg); color: var(--c-def); }
+  .t-act { background: var(--c-act-bg); color: var(--c-act); }
+  .t-trap { background: var(--c-trap-bg); color: var(--c-trap); }
+  .t-star { background: var(--c-star-bg); color: var(--c-star); }
+
+  .theme-title {
+    margin: 18px 2px 8px; font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--primary);
+  }
+  .chap-list { display: flex; flex-direction: column; gap: 11px; }
+  .chap-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--primary);
+    border-radius: 15px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    box-shadow: var(--shadow);
+  }
+  .chap-card.soon { opacity: .65; border-left-color: var(--border); }
+  .chap-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted);
+  }
+
+  /* Chapter tabs (thumb-friendly horizontal bar) */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    white-space: nowrap; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Essentiel Brevet Box */
+  .essentiel-box {
+    background: var(--c-star-bg); border: 1.5px solid var(--c-act); border-radius: 15px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .essentiel-box h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--c-star); }
+  .essentiel-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .essentiel-box li { margin-bottom: 4px; }
+
+  /* Section & Accordions */
+  .sec-block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+    padding: 13px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .masked-title {
+    display: inline-block; background: var(--surface-2); border: 1px dashed var(--primary);
+    color: var(--primary); padding: 5px 10px; border-radius: 9px; cursor: pointer;
+    font-weight: 800; font-size: 13.5px;
+  }
+  .mini-acc {
+    border: 1px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 12px; background: var(--surface-2); margin-top: 10px; overflow: hidden;
+  }
+  .mini-acc.star-acc { border-left-color: #d97706; }
+  .mini-head {
+    padding: 11px 12px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; cursor: pointer; user-select: none;
+  }
+  .mini-body { padding: 0 12px 12px; display: none; }
+  .mini-acc.open .mini-body { display: block; }
+  .mini-chev { font-size: 12px; color: var(--muted); transition: transform .15s; }
+  .mini-acc.open .mini-chev { transform: rotate(180deg); }
+
+  .memo-box {
+    background: var(--c-act-bg); border-left: 4px solid var(--c-act);
+    padding: 9px 11px; border-radius: 9px; margin-top: 8px; font-size: 13px;
+  }
+  .trap-box {
+    background: var(--c-trap-bg); border-left: 4px solid var(--c-trap);
+    padding: 9px 11px; border-radius: 9px; margin-top: 8px; font-size: 13px;
+  }
+  .mini-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tool-panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px; margin-top: 8px; font-size: 13.5px;
+  }
+  .tool-panel.open { display: block; }
+
+  /* Express mode hides prose and exercise buttons */
+  body.express-mode .prose-text,
+  body.express-mode .mini-tools,
+  body.express-mode .tool-panel { display: none !important; }
+  body.express-mode .mini-body { display: block !important; }
+
+  .blank {
+    display: inline-block; min-width: 68px; padding: 1px 7px; margin: 0 2px;
+    border-bottom: 2px solid var(--primary); font-weight: 700; color: var(--primary);
+    cursor: pointer; text-align: center;
+  }
+  .blank.filled { background: var(--c-def-bg); color: var(--c-def); border-color: var(--c-def); border-radius: 6px; }
+  .chip {
+    display: inline-block; padding: 6px 11px; margin: 5px 5px 0 0; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .chip.used { opacity: .35; pointer-events: none; }
+
+  /* Soft dark-mode friendly SVG wrapper + click-to-zoom */
+  .svg-wrap {
+    margin-top: 10px; padding: 8px; background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 12px; overflow-x: auto; text-align: center; cursor: zoom-in;
+  }
+  body.dark .svg-wrap { background: #e2e8f0; filter: brightness(0.92) contrast(1.03); }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .svg-hint { font-size: 11px; color: #475569; margin-top: 4px; text-align: right; font-weight: 600; }
+
+  #svgModal {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(11, 18, 32, 0.94); padding: 14px;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #svgModal.open { display: flex; }
+  #svgModalBox {
+    background: #f8fafc; border-radius: 14px; padding: 12px;
+    width: 100%; max-width: 960px; max-height: 82vh; overflow: auto;
+  }
+  #svgModalBox svg { width: 100%; height: auto; min-width: 560px; display: block; }
+
+  textarea {
+    width: 100%; min-height: 74px; padding: 9px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px;
+  }
+  .fc-card {
+    min-height: 195px; border-radius: 18px; border: 1.5px solid var(--border);
+    background: var(--surface-2); padding: 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; cursor: pointer;
+    margin: 12px 0;
+  }
+  .qcm-opt {
+    display: block; width: 100%; text-align: left; padding: 11px 13px; margin: 7px 0;
+    border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: 14px; cursor: pointer;
+  }
+  .qcm-opt.good { background: var(--c-def-bg); border-color: var(--c-def); color: var(--c-def); font-weight: 700; }
+  .qcm-opt.bad { background: var(--c-trap-bg); border-color: var(--c-trap); color: var(--c-trap); }
+  .order-item {
+    padding: 10px 12px; margin: 7px 0; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface-2); cursor: pointer; font-weight: 600; font-size: 13.5px;
+  }
+  .order-item.picked { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .tl-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date { min-width: 108px; font-weight: 800; color: var(--c-date); font-size: 12.5px; }
+  .bottom-nav {
+    display: flex; justify-content: space-between; gap: 10px; margin-top: 18px;
+  }
+  .bottom-nav button { flex: 1; }
+  select, input[type="range"] {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 13.5px;
+  }
+
+  #xpToast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #0f172a; color: #fde68a; padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; z-index: 1200; opacity: 0; pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .25s ease, opacity .25s ease;
+  }
+  #xpToast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+
+  .filter-bar {
+    display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+  }
+  .search-inp {
+    width: 100%; padding: 10px 13px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 14px; font-family: inherit;
+  }
+  .search-inp:focus { outline: none; border-color: var(--primary); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+
+  /* === NOUVELLE CHARTE GRAPHIQUE UNIFIÉE : LECTURE ZEN & STRUCTURE COLORÉE === */
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    /* Couleurs de structure uniquement (Essentiel / Astuce / Piège) */
+    --st-ess-bg: #eef2ff;
+    --st-ess-border: #6366f1;
+    --st-ess-title: #3730a3;
+    --st-memo-bg: #ecfdf5;
+    --st-memo-border: #10b981;
+    --st-memo-title: #065f46;
+    --st-trap-bg: #fff1f2;
+    --st-trap-border: #f43f5e;
+    --st-trap-title: #9f1239;
+    --kw-bg: rgba(71, 85, 105, 0.09);
+    --kw-bg-hover: rgba(99, 102, 241, 0.16);
+  }
+  body.dark {
+    --bg: #0d1320;
+    --surface: #182234;
+    --surface-2: #111927;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #2a364c;
+    --st-ess-bg: rgba(99, 102, 241, 0.14);
+    --st-ess-border: #818cf8;
+    --st-ess-title: #c7d2fe;
+    --st-memo-bg: rgba(16, 185, 129, 0.12);
+    --st-memo-border: #34d399;
+    --st-memo-title: #6ee7b7;
+    --st-trap-bg: rgba(244, 63, 94, 0.12);
+    --st-trap-border: #fb7185;
+    --st-trap-title: #fda4af;
+    --kw-bg: rgba(148, 163, 184, 0.16);
+    --kw-bg-hover: rgba(129, 140, 248, 0.28);
+  }
+
+  body { line-height: 1.62; }
+
+  /* 1. Abandon des codes couleurs multicolores à l'intérieur des phrases du cours */
+  .prose-text .tag,
+  .fiche-ul .tag,
+  .essentiel-box .tag,
+  .memo-box .tag,
+  .trap-box .tag,
+  .notion-sec .tag {
+    display: inline;
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: inherit !important;
+    font-weight: 700;
+  }
+
+  /* 2. Suppression totale des soulignements sur les mots cliquables -> surlignage arrondi discret unifié */
+  .ess-term, .deep-term, .def-term, .bio-term {
+    border-bottom: none !important;
+    background: var(--kw-bg);
+    color: inherit;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-weight: 600;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .ess-term:hover, .ess-term:active,
+  .deep-term:hover, .deep-term:active,
+  .def-term:hover, .def-term:active,
+  .bio-term:hover, .bio-term:active {
+    background: var(--kw-bg-hover);
+  }
+  .hint-pill {
+    display: inline-block;
+    background: var(--kw-bg);
+    border-radius: 5px;
+    padding: 0 5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* 3. Code couleur dédié uniquement à la STRUCTURE de la leçon */
+  .essentiel-box {
+    background: var(--st-ess-bg);
+    border: 1px solid var(--st-ess-border);
+    border-left: 5px solid var(--st-ess-border);
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .essentiel-box h3 {
+    color: var(--st-ess-title);
+    margin: 0 0 8px;
+    font-size: 15px;
+  }
+  .ess-hint {
+    color: var(--muted);
+    opacity: 1;
+    margin: 0 0 10px;
+  }
+  .essentiel-box ul { line-height: 1.62; }
+  .essentiel-box li { margin-bottom: 7px; }
+
+  .sec-block {
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .mini-acc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid #64748b;
+    border-radius: 13px;
+    margin-top: 12px;
+  }
+  .mini-acc.star-acc {
+    border-left-color: var(--primary);
+  }
+  .mini-head {
+    background: var(--surface-2);
+    border-bottom: 1px solid transparent;
+  }
+  .mini-acc.open .mini-head {
+    border-bottom-color: var(--border);
+  }
+  .mini-body {
+    padding: 12px 14px 14px;
+  }
+  .fiche-ul li {
+    margin-bottom: 8px;
+    line-height: 1.62;
+  }
+
+  /* Encadré Astuce / Mémo -> Vert sauge doux */
+  .memo-box {
+    background: var(--st-memo-bg);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-left: 4px solid var(--st-memo-border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .memo-box strong { color: var(--st-memo-title); }
+
+  /* Encadré Piège -> Corail doux */
+  .trap-box {
+    background: var(--st-trap-bg);
+    border: 1px solid rgba(244, 63, 94, 0.22);
+    border-left: 4px solid var(--st-trap-border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+  .trap-box strong { color: var(--st-trap-title); }
+
+  /* Légende de structure sobre sur l'accueil de chaque matière */
+  .struct-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .st-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .st-pill.ess { background: var(--st-ess-bg); color: var(--st-ess-title); }
+  .st-pill.memo { background: var(--st-memo-bg); color: var(--st-memo-title); }
+  .st-pill.trap { background: var(--st-trap-bg); color: var(--st-trap-title); }
+  .st-pill.kw { background: var(--kw-bg); color: var(--text); }
+
+
+  /* === CALIBRATION TABLETTE ANDROID (marges réduites + texte agrandi) === */
+  @media (min-width: 768px) {
+    body { font-size: 17.5px; line-height: 1.62; }
+    header { padding: 12px 24px; }
+    .h-inner, main { max-width: 960px; width: 94%; }
+    main { margin: 18px auto; padding: 0 10px; }
+    .crumb { font-size: 15px; }
+    .btn { padding: 10px 16px; font-size: 15px; }
+    .btn.sm { padding: 8px 13px; font-size: 13.5px; }
+    .tab { padding: 11px 16px; font-size: 14.5px; }
+    .card, .sec-block, .essentiel-box, .yt-box { padding: 20px 24px; }
+    .chap-card { padding: 18px 20px; }
+    .essentiel-box h3 { font-size: 17.5px; }
+    .essentiel-box ul { font-size: 16.5px; line-height: 1.65; }
+    .essentiel-box li { margin-bottom: 8px; }
+    .ess-hint { font-size: 13.5px; }
+    .mini-head { padding: 14px 16px; }
+    .mini-head strong { font-size: 16.5px !important; }
+    .mini-body { padding: 0 16px 16px; }
+    .prose-text { font-size: 17px !important; line-height: 1.68; }
+    .fiche-ul li { margin-bottom: 9px; line-height: 1.65; }
+    .memo-box, .trap-box { padding: 13px 16px; font-size: 15.5px; line-height: 1.58; }
+    .tool-panel, .qcm-opt, .order-item { font-size: 16px; }
+    .qcm-opt { padding: 14px 16px; }
+    .fc-card { min-height: 230px; padding: 28px; font-size: 18px; }
+    .tl-date { min-width: 135px; font-size: 14.5px; }
+    .notion-card { max-width: 680px; padding: 22px 26px; }
+    .notion-title { font-size: 18.5px; }
+    .notion-sec, .notion-ex, .notion-exo, .notion-rep { font-size: 16px; }
+    .yt-title { font-size: 15.5px; }
+    .yt-meta { font-size: 13.5px; }
+  }
+  @media (min-width: 1100px) {
+    .h-inner, main { max-width: 1040px; }
+  }
+
+
+  /* === V33 : RÉGLAGE TAILLE TEXTE (A-/A+) & BOUTON HAUT DE PAGE === */
+  .h-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .font-btn {
+    width: 34px !important;
+    height: 36px !important;
+    font-size: 12.5px !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .font-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  main {
+    zoom: var(--font-scale, 1);
+  }
+  .notion-card {
+    zoom: var(--font-scale, 1);
+  }
+  #scrollTopBtn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+  }
+  body.dark #scrollTopBtn {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
+  }
+  #scrollTopBtn.show {
+    opacity: 0.94;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #scrollTopBtn:active {
+    transform: scale(0.92);
+  }
+  @media (min-width: 768px) {
+    .font-btn { width: 38px !important; height: 38px !important; font-size: 13.5px !important; }
+    #scrollTopBtn { right: 26px; bottom: 26px; width: 48px; height: 48px; font-size: 22px; }
+  }
+
+
+  /* === V34 : UNIFICATION TOTALE DES ZONES CLIQUABLES, MODALES & BADGES === */
+
+  /* 1. Toutes les 9 classes de mots cliquables (cours + cascade dans les modales, clair & sombre) */
+  .ess-term, .deep-term, .def-term, .bio-term,
+  .loi-term, .lit-term, .lieu-term, .math-term, .sci-term,
+  body.dark .ess-term, body.dark .deep-term, body.dark .def-term, body.dark .bio-term,
+  body.dark .loi-term, body.dark .lit-term, body.dark .lieu-term, body.dark .math-term, body.dark .sci-term {
+    border-bottom: none !important;
+    border-bottom-color: transparent !important;
+    background: var(--kw-bg) !important;
+    color: inherit !important;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-weight: 600;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .ess-term:hover, .ess-term:active,
+  .deep-term:hover, .deep-term:active,
+  .def-term:hover, .def-term:active,
+  .bio-term:hover, .bio-term:active,
+  .loi-term:hover, .loi-term:active,
+  .lit-term:hover, .lit-term:active,
+  .lieu-term:hover, .lieu-term:active,
+  .math-term:hover, .math-term:active,
+  .sci-term:hover, .sci-term:active {
+    background: var(--kw-bg-hover) !important;
+  }
+  /* Contraste doux pour les mots cliquables imbriqués dans un encadré Exemple */
+  .notion-ex .ess-term, .notion-ex .deep-term, .notion-ex .def-term, .notion-ex .bio-term,
+  .notion-ex .loi-term, .notion-ex .lit-term, .notion-ex .lieu-term, .notion-ex .math-term, .notion-ex .sci-term {
+    background: rgba(99, 102, 241, 0.15) !important;
+  }
+  body.dark .notion-ex .ess-term, body.dark .notion-ex .deep-term, body.dark .notion-ex .def-term, body.dark .notion-ex .bio-term,
+  body.dark .notion-ex .loi-term, body.dark .notion-ex .lit-term, body.dark .notion-ex .lieu-term, body.dark .notion-ex .math-term, body.dark .notion-ex .sci-term {
+    background: rgba(129, 140, 248, 0.25) !important;
+  }
+
+  /* 2. Fenêtres de définition (.notion-card) harmonisées sur la charte de structure */
+  .notion-card,
+  .notion-card.is-deep, .notion-card.is-def, .notion-card.is-bio,
+  .notion-card.is-loi, .notion-card.is-lit, .notion-card.is-lieu,
+  .notion-card.is-math, .notion-card.is-sci,
+  body.dark .notion-card,
+  body.dark .notion-card.is-deep, body.dark .notion-card.is-def, body.dark .notion-card.is-bio,
+  body.dark .notion-card.is-loi, body.dark .notion-card.is-lit, body.dark .notion-card.is-lieu,
+  body.dark .notion-card.is-math, body.dark .notion-card.is-sci {
+    border: 1.5px solid var(--border) !important;
+    border-top: 4px solid var(--primary) !important;
+  }
+  .notion-card .notion-title,
+  .notion-card.is-deep .notion-title, .notion-card.is-def .notion-title, .notion-card.is-bio .notion-title,
+  .notion-card.is-loi .notion-title, .notion-card.is-lit .notion-title, .notion-card.is-lieu .notion-title,
+  .notion-card.is-math .notion-title, .notion-card.is-sci .notion-title,
+  body.dark .notion-card .notion-title,
+  body.dark .notion-card.is-deep .notion-title, body.dark .notion-card.is-def .notion-title, body.dark .notion-card.is-bio .notion-title,
+  body.dark .notion-card.is-loi .notion-title, body.dark .notion-card.is-lit .notion-title, body.dark .notion-card.is-lieu .notion-title,
+  body.dark .notion-card.is-math .notion-title, body.dark .notion-card.is-sci .notion-title {
+    color: var(--primary) !important;
+  }
+  .notion-ex {
+    background: var(--st-ess-bg) !important;
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-left: 4px solid var(--st-ess-border) !important;
+    color: var(--text);
+  }
+  .notion-ex strong { color: var(--st-ess-title); }
+  .notion-rep {
+    background: var(--st-memo-bg) !important;
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-left: 3.5px solid var(--st-memo-border);
+    color: var(--st-memo-title) !important;
+  }
+
+  /* 3. Neutralisation des .tag résiduels dans les modales, flashcards, QCM, frises et exercices */
+  .notion-card .tag,
+  .fc-card .tag:not(.t-star),
+  .qcm-opt .tag,
+  .tl-item .tag,
+  .tool-panel .tag {
+    display: inline;
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: inherit !important;
+    font-weight: 700;
+  }
+
+  /* 4. Frise chronologique & badges d'interface (score, chapitre, incontournable) sur la teinte de la matière */
+  .tl-date {
+    color: var(--primary) !important;
+  }
+  .tag.t-date, .tag.t-act, .tag.t-star {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+</style>
+</head>
+<body>
+<div id="errBanner"></div>
+<header>
+  <div class="h-inner">
+    <div class="h-top">
+      <div class="crumb" id="crumbBar"></div>
+      <div class="h-actions"><button id="fontDecBtn" class="icon-btn font-btn" aria-label="Réduire le texte" title="Réduire le texte">A-</button><button id="fontIncBtn" class="icon-btn font-btn" aria-label="Agrandir le texte" title="Agrandir le texte">A+</button><button id="themeBtn" class="icon-btn" aria-label="Thème">🌙</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div id="svgModal" onclick="if(event.target===this)closeSvgZoom()">
+  <div style="width:100%;max-width:960px;display:flex;justify-content:flex-end;margin-bottom:8px;">
+    <button class="btn primary" onclick="closeSvgZoom()">✕ Fermer</button>
+  </div>
+  <div id="svgModalBox"></div>
+</div>
+
+<script>
+window.onerror = function(msg) {
+  const b = document.getElementById('errBanner');
+  if (b) { b.style.display = 'block'; b.textContent = 'Erreur : ' + msg; }
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+const safeStorage = {
+  mem: {},
+  get(k) { try { return localStorage.getItem(k); } catch { return this.mem[k] || null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { this.mem[k] = v; } }
+};
+
+const SUBJ_TITLE = 'Méthode';
+const SUBJ_ICON = '🧠';
+const STORE_KEY = 'cap_brevet_methode_v1';
+const TAB5_LABEL = '📅 Planning';
+const TAB5_MODE = 'frise';
+const LEGEND = ['Bleu = Repères', 'Vert = Méthodes', 'Ambre = Outils', 'Rouge = Pièges'];
+
+function loadState() {
+  try { return Object.assign({ seen: {}, srs: {}, quiz: {}, activeSrs: {} }, JSON.parse(safeStorage.get(STORE_KEY) || '{}')); }
+  catch { return { seen: {}, srs: {}, quiz: {} }; }
+}
+let STATE = loadState();
+function saveState() { safeStorage.set(STORE_KEY, JSON.stringify(STATE)); }
+
+function addXP(pts, label) {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const d = Object.assign({ xp: 0, streak: 0, lastDay: '' }, JSON.parse(safeStorage.get('cap_brevet_xp_v1') || '{}'));
+    d.xp = (d.xp || 0) + pts;
+    if (d.lastDay !== today) {
+      const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      d.streak = (d.lastDay === yest) ? (d.streak || 0) + 1 : 1;
+      d.lastDay = today;
+    }
+    safeStorage.set('cap_brevet_xp_v1', JSON.stringify(d));
+    let t = document.getElementById('xpToast');
+    if (!t) { t = document.createElement('div'); t.id = 'xpToast'; document.body.appendChild(t); }
+    t.textContent = `+${pts} XP • ${label || 'Bien joué !'} 🔥`;
+    t.classList.add('show');
+    clearTimeout(window._xpTimer);
+    window._xpTimer = setTimeout(() => t.classList.remove('show'), 1900);
+  } catch {}
+}
+
+
+function getGlobalSettings() {
+  try { return Object.assign({ rate: 1.0, useLocalAI: false, aiUrl: 'http://localhost:8880/v1/audio/speech', aiVoice: 'ff_siwis' }, JSON.parse(safeStorage.get('cap_brevet_settings_v1') || '{}')); }
+  catch { return { rate: 1.0, useLocalAI: false, aiUrl: 'http://localhost:8880/v1/audio/speech', aiVoice: 'ff_siwis' }; }
+}
+
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+  safeStorage.set('cap_brevet_theme', dark ? 'dark' : 'light');
+}
+applyTheme(safeStorage.get('cap_brevet_theme') === 'dark');
+themeBtn.onclick = () => applyTheme(!document.body.classList.contains('dark'));
+
+window.openSvgZoom = function(el) {
+  const m = document.getElementById('svgModal'), b = document.getElementById('svgModalBox');
+  const svg = el.querySelector('svg');
+  if (!m || !b || !svg) return;
+  b.innerHTML = svg.outerHTML;
+  m.classList.add('open');
+};
+window.closeSvgZoom = function() { document.getElementById('svgModal').classList.remove('open'); };
+
+const SVGS = {
+  cap: `<svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs><marker id="m-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7"/></marker></defs>
+    <rect width="700" height="185" rx="12" fill="#f8fafc"/>
+    <text x="350" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">LA ROUTINE « C – A – P » (15 À 20 MIN PAR CHAPITRE)</text>
+
+    <rect x="14" y="42" width="204" height="126" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="116" y="64" text-anchor="middle" font-weight="800" font-size="12.5" fill="#1d4ed8">1. COMPRENDRE</text>
+    <text x="116" y="84" text-anchor="middle" font-size="11" fill="#1e293b">⭐ Lire L'essentiel</text>
+    <text x="116" y="104" text-anchor="middle" font-size="11" fill="#1e293b">🔍 Agrandir les schémas</text>
+    <text x="116" y="124" text-anchor="middle" font-size="11" fill="#1e293b">🎧 Audio en 2 temps</text>
+    <text x="116" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">~5 minutes</text>
+
+    <line x1="218" y1="105" x2="244" y2="105" stroke="#0284c7" stroke-width="2.2" marker-end="url(#m-arr)"/>
+
+    <rect x="248" y="42" width="204" height="126" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+    <text x="350" y="64" text-anchor="middle" font-weight="800" font-size="12.5" fill="#15803d">2. ANCRER</text>
+    <text x="350" y="84" text-anchor="middle" font-size="11" fill="#1e293b">🧩 Texte à trous</text>
+    <text x="350" y="104" text-anchor="middle" font-size="11" fill="#1e293b">🗣️ Mode Raconter</text>
+    <text x="350" y="124" text-anchor="middle" font-size="11" fill="#1e293b">🃏 Flashcards (SRS)</text>
+    <text x="350" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">~7 minutes</text>
+
+    <line x1="452" y1="105" x2="478" y2="105" stroke="#0284c7" stroke-width="2.2" marker-end="url(#m-arr)"/>
+
+    <rect x="482" y="42" width="204" height="126" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+    <text x="584" y="64" text-anchor="middle" font-weight="800" font-size="12.5" fill="#b45309">3. PRATIQUER</text>
+    <text x="584" y="84" text-anchor="middle" font-size="11" fill="#1e293b">🔢 Remise dans l'ordre</text>
+    <text x="584" y="104" text-anchor="middle" font-size="11" fill="#1e293b">✅ Quiz Brevet (record)</text>
+    <text x="584" y="124" text-anchor="middle" font-size="11" fill="#1e293b">✍️ Exercice corrigé</text>
+    <text x="584" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">~5 minutes</text>
+  </svg>`,
+
+  courbe: `<svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <rect width="700" height="200" rx="12" fill="#f8fafc"/>
+    <text x="350" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">COURBE DE L'OUBLI : POURQUOI RÉVISER À J1 – J3 – J7</text>
+
+    <line x1="55" y1="165" x2="660" y2="165" stroke="#64748b" stroke-width="1.8"/>
+    <line x1="55" y1="42" x2="55" y2="165" stroke="#64748b" stroke-width="1.8"/>
+    <text x="26" y="54" font-size="10.5" font-weight="700" fill="#475569">100%</text>
+    <text x="32" y="166" font-size="10.5" font-weight="700" fill="#475569">0%</text>
+
+    <path d="M 55 50 Q 150 135 320 154 T 650 160" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="455" y="148" font-size="11" font-weight="700" fill="#dc2626">Sans révision : ~80% oublié en 7 jours</text>
+
+    <path d="M 55 50 Q 130 92 210 104 L 210 52 Q 310 78 410 88 L 410 50 Q 530 62 650 68" fill="none" stroke="#15803d" stroke-width="3"/>
+    <circle cx="55" cy="50" r="5" fill="#2563eb"/>
+    <circle cx="210" cy="52" r="5" fill="#d97706"/>
+    <circle cx="410" cy="50" r="5" fill="#15803d"/>
+
+    <text x="55" y="184" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Jour 1 (Cours)</text>
+    <text x="210" y="184" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">J + 3 (5 min)</text>
+    <text x="410" y="184" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">J + 7 (5 min)</text>
+    <text x="610" y="184" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Brevet (Mémoire longue)</text>
+    <text x="530" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">Avec SRS (+3j / +7j) : ancré !</text>
+  </svg>`
+};
+
+const CHAPTERS = [
+  {
+    id: 'm1', num: 1, icon: '🧠', ready: true,
+    shortTitle: 'Réviser efficacement pour le Brevet',
+    title: 'Comment réviser ses leçons efficacement avec Cap Brevet 3ème',
+    summary: 'Code couleur B-V-A-R, routine active C-A-P en 15 min, répétition espacée 1-3-7 et Mode Express veille de contrôle.',
+    essentiel: [
+      '<strong>Règle d’or :</strong> relire passivement ne sert presque à rien — il faut <strong>forcer son cerveau à restituer</strong> (rappel actif).',
+      '<strong>Routine C-A-P (15-20 min) :</strong> <strong>C</strong>omprendre (Fiche + Audio) → <strong>A</strong>ncrer (Trous + Raconter + Cartes) → <strong>P</strong>ratiquer (QCM + Exercice Brevet).',
+      '<strong>Règle 1-3-7 :</strong> réviser le <strong>Jour 1</strong>, puis à <strong>J+3</strong> et <strong>J+7</strong> grâce aux flashcards pour bloquer l’oubli.',
+      '<strong>Veille de contrôle :</strong> activer <strong>⚡ Mode Express</strong> pour relire tout un chapitre en 2 minutes.'
+    ],
+    sections: [
+      {
+        title: '1. La méthode C-A-P et le code couleur B-V-A-R',
+        svg: 'cap',
+        minis: [
+          {
+            star: true,
+            title: 'Le code couleur B-V-A-R (repérage visuel instantané)',
+            text: `<ul style="margin:4px 0;padding-left:18px;">
+              <li><span class="tag t-date">Bleu</span> → <strong>Dates, lois, traités et formules</strong> à savoir par cœur.</li>
+              <li><span class="tag t-def">Vert</span> → <strong>Définitions et notions clés</strong> du programme.</li>
+              <li><span class="tag t-act">Ambre</span> → <strong>Acteurs, institutions et camps</strong>.</li>
+              <li><span class="tag t-trap">Rouge</span> → <strong>Pièges classiques</strong> qui font perdre des points au Brevet.</li>
+            </ul>`,
+            keywords: ['Bleu dates lois', 'Vert définitions', 'Ambre acteurs', 'Rouge pièges', 'B-V-A-R'],
+            memo: 'Astuce « B-V-A-R » : Bleu = Dates/Lois, Vert = Vocabulaire, Ambre = Acteurs, Rouge = Risque (piège).',
+            trap: 'Ne pas surligner tout un cours : si tout est en couleur, le cerveau ne repère plus rien.',
+            cloze: { template: 'Dans l’appli, le [0] indique les dates/lois, le [1] les définitions, l’ambre les [2] et le rouge les [3].', answers: ['bleu', 'vert', 'acteurs', 'pièges'] }
+          },
+          {
+            star: true,
+            title: 'La routine C-A-P en 15-20 minutes',
+            text: `<ul style="margin:4px 0;padding-left:18px;">
+              <li><strong>1. Comprendre (5 min) :</strong> lire <em>⭐ L’essentiel</em>, agrandir les schémas SVG, lancer <strong>🎧 Audio en 2 temps</strong>.</li>
+              <li><strong>2. Ancrer (7 min) :</strong> faire <strong>🧩 Texte à trous</strong>, réexpliquer dans <strong>🗣️ Raconter</strong>, puis passer aux <strong>🃏 Cartes</strong>.</li>
+              <li><strong>3. Pratiquer (5 min) :</strong> faire la <strong>🔢 Remise dans l’ordre</strong>, le <strong>✅ QCM</strong> et 1 sujet corrigé de l’onglet 5.</li>
+            </ul>`,
+            keywords: ['Comprendre', 'Ancrer', 'Pratiquer', 'Rappel actif', '15-20 minutes'],
+            memo: '« C-A-P » : Comprendre (Fiche/Audio) → Ancrer (Trous/Raconter/Cartes) → Pratiquer (QCM/Brevet).',
+            trap: 'Ne pas lire le corrigé avant d’avoir cherché 30 secondes dans sa tête : c’est l’effort de recherche qui crée le souvenir.',
+            cloze: { template: 'La méthode C-A-P consiste à [0] la leçon, puis [1] les mots-clés par le rappel actif, et enfin [2] sur des sujets Brevet.', answers: ['Comprendre', 'Ancrer', 'Pratiquer'] }
+          }
+        ]
+      },
+      {
+        title: '2. Vaincre l’oubli : règle 1-3-7 et Mode Express',
+        svg: 'courbe',
+        minis: [
+          {
+            star: true,
+            title: 'Répétition espacée (1-3-7) et Mode Express',
+            text: `<ul style="margin:4px 0;padding-left:18px;">
+              <li>Sans révision, le cerveau oublie près de <strong>80 %</strong> d’un cours en 7 jours.</li>
+              <li>Les boutons des flashcards (<strong>🔁 À revoir</strong>, <strong>🟡 +3 jours</strong>, <strong>🟢 +7 jours</strong>) font revenir chaque carte juste avant l’oubli.</li>
+              <li>La veille d’un contrôle, le bouton <strong>⚡ Mode Express</strong> masque les longs textes pour ne garder que <em>L’essentiel + Schémas + Mémos + Pièges</em>.</li>
+            </ul>`,
+            keywords: ['Courbe de l’oubli', 'Règle 1-3-7', 'Répétition espacée', 'Mode Express'],
+            memo: 'Règle « 1 – 3 – 7 » : 15 min le Jour 1, 5 min à J+3, 5 min à J+7 = gravé jusqu’au Brevet.',
+            trap: 'Ne pas confondre Mode Fiche (pour apprendre en profondeur) et ⚡ Mode Express (pour relire en 2 min la veille du contrôle).',
+            cloze: { template: 'Pour bloquer la courbe de l’[0], on révise à J1, [1] et [2]. La veille d’un contrôle, on active le mode [3].', answers: ['oubli', 'J+3', 'J+7', 'Express'] }
+          }
+        ]
+      }
+    ],
+    flashcards: [
+      { id: 'm1f1', star: true, q: 'Que signifie l’astuce « C-A-P » pour réviser un chapitre ?', a: 'Comprendre (Fiche + Audio) → Ancrer (Trous + Raconter + Cartes) → Pratiquer (QCM + Sujet Brevet).' },
+      { id: 'm1f2', star: true, q: 'Que signifie le code couleur « B-V-A-R » ?', a: 'Bleu = Dates/Lois, Vert = Définitions, Ambre = Acteurs, Rouge = Pièges.' },
+      { id: 'm1f3', star: true, q: 'Pourquoi réviser selon la règle 1-3-7 ?', a: 'Parce qu’on oublie ~80 % d’un cours en 7 jours sans rappel ; réviser à J1, J+3 et J+7 ancre en mémoire longue.' },
+      { id: 'm1f4', q: 'À quoi sert le bouton ⚡ Mode Express ?', a: 'À relire un chapitre en 2 minutes la veille d’un contrôle (Essentiel + Schémas + Mémos + Pièges uniquement).' },
+      { id: 'm1f5', q: 'Comment ne jamais perdre sa progression sur smartphone ?', a: 'Aller dans ⚙️ sur l’accueil → ⬇️ Sauvegarder (.json) une fois par mois.' }
+    ],
+    orderTask: {
+      prompt: 'Remets dans le bon ordre les 4 étapes d’une séance de révision efficace :',
+      steps: [
+        '1. Lire ⭐ L’essentiel et observer les schémas SVG',
+        '2. Se tester avec 🧩 Texte à trous et 🗣️ Mode Raconter',
+        '3. Classer ses 🃏 Flashcards (À revoir / +3j / +7j)',
+        '4. Valider avec le ✅ QCM et un exercice corrigé type Brevet'
+      ]
+    },
+    quiz: [
+      { q: 'Quelle est la méthode la plus efficace pour mémoriser une leçon ?', opts: ['Relire 5 fois son cahier', 'Obliger son cerveau à restituer (rappel actif : trous, raconter, flashcards)', 'Tout réviser la veille à minuit', 'Surligner toutes les lignes'], ans: 1, exp: 'Le rappel actif crée des connexions durables, contrairement à la relecture passive.' },
+      { q: 'Quand utiliser le ⚡ Mode Express ?', opts: ['Pour découvrir un cours jamais vu', 'La veille d’un contrôle pour relire l’essentiel en 2 minutes', 'À la place des exercices', 'Uniquement en Maths'], ans: 1, exp: 'Le Mode Express condense le chapitre aux repères vitaux, schémas, mémos et pièges.' }
+    ],
+    timeline: [
+      { d: 'Jour 1 (15-20 min)', t: 'Après le cours : cocher « Vu en classe » et faire la routine C-A-P complète.' },
+      { d: 'Jour + 3 (5 min)', t: 'Ouvrir l’accueil et faire les 🔁 cartes du jour + 1 QCM rapide.' },
+      { d: 'Jour + 7 (5-10 min)', t: 'Refaire les 🔁 cartes du jour + 1 sujet corrigé de l’onglet 5.' },
+      { d: 'Veille de contrôle', t: 'Activer ⚡ Mode Express + écouter 💡 Mémos seuls dans l’onglet Audio.' },
+      { d: '1 fois / mois', t: 'Accueil → ⚙️ → ⬇️ Sauvegarder (.json) pour sécuriser sa progression.' }
+    ],
+    essays: [
+      {
+        title: 'Astuce d’or : comment utiliser le téléphone sans se distraire ?',
+        plan: '1) Passer le smartphone en mode Avion (l’application et les voix locales fonctionnent 100 % hors-ligne). 2) Mettre un minuteur de 15 minutes. 3) Faire 1 chapitre à fond, puis faire une vraie pause de 5 minutes.'
+      }
+    ]
+  }
+];
+
+let currentView = 'home', currentTab = 'fiche', expressMode = false;
+let fcIndex = 0, fcFlipped = false, fcOnlyStar = false;
+let audioVoiceURI = '', audioRate = getGlobalSettings().rate || 1.0;
+let quizAnswers = {};
+
+function renderCrumb() {
+  const c = document.getElementById('crumbBar');
+  if (currentView === 'home') {
+    c.innerHTML = `<a href="./index.html">🏠 Accueil</a><span>›</span><span class="cur">${SUBJ_ICON} ${SUBJ_TITLE}</span>`;
+  } else {
+    const ch = CHAPTERS.find(x => x.id === currentView);
+    c.innerHTML = `<a href="./index.html">🏠</a><span>›</span><button onclick="goHome()">${SUBJ_TITLE}</button><span>›</span><span class="cur">Ch. ${ch.num}</span>`;
+  }
+}
+
+window.goHome = function() {
+  stopAudio();
+  expressMode = false;
+  document.body.classList.remove('express-mode');
+  currentView = 'home';
+  renderCrumb();
+  renderHome();
+  window.scrollTo(0, 0);
+};
+
+window.openChapter = function(id, tab) {
+  stopAudio();
+  const ch = CHAPTERS.find(x => x.id === id);
+  if (!ch) return;
+  if (ch.ready === false) {
+    alert(`Chapitre ${ch.num} (« ${ch.shortTitle} ») : fiche bientôt prête. Tu peux déjà cocher « Vu en classe » !`);
+    return;
+  }
+  currentView = id;
+  currentTab = tab || 'fiche';
+  fcIndex = 0; fcFlipped = false; quizAnswers = {};
+  renderCrumb();
+  renderChapter();
+  window.scrollTo(0, 0);
+};
+
+window.toggleExpress = function() {
+  expressMode = !expressMode;
+  document.body.classList.toggle('express-mode', expressMode);
+  const btn = document.getElementById('expressBtn');
+  if (btn) {
+    btn.classList.toggle('express-on', expressMode);
+    btn.textContent = expressMode ? '⚡ Express ACTIF' : '⚡ Mode Express';
+  }
+};
+
+function countDue(ch) {
+  if (!ch.flashcards) return 0;
+  const now = Date.now();
+  return ch.flashcards.filter(f => !STATE.srs[f.id] || !STATE.srs[f.id].nextReview || STATE.srs[f.id].nextReview <= now).length;
+}
+
+window.toggleSeen = function(id, val) {
+  STATE.seen[id] = val;
+  saveState();
+  if (currentView === 'home') renderHome();
+};
+
+function renderHome() {
+  const app = document.getElementById('app');
+  const seenCount = CHAPTERS.filter(c => STATE.seen[c.id]).length;
+  const pct = Math.round((seenCount / CHAPTERS.length) * 100);
+  const totalDue = CHAPTERS.reduce((acc, c) => acc + countDue(c), 0);
+
+  let html = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;">${SUBJ_ICON} ${SUBJ_TITLE} — 3ème</h2>
+        <span style="font-size:12.5px;font-weight:700;color:var(--primary);">${seenCount}/${CHAPTERS.length} vus (${pct}%)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">
+        ${totalDue > 0 ? '🔁 <strong>' + totalDue + '</strong> flashcards à réviser aujourd’hui' : '✨ Toutes tes flashcards sont à jour'}
+      </div>
+      <div class="struct-legend">
+        <span class="st-pill ess">⭐ Essentiel</span>
+        <span class="st-pill memo">💡 Astuce</span>
+        <span class="st-pill trap">⚠️ Piège</span>
+      </div>
+    </div>
+  `;
+
+  const hasThemes = CHAPTERS.some(c => c.theme);
+  const groups = hasThemes ? [...new Set(CHAPTERS.map(c => c.theme))] : [null];
+
+  groups.forEach(th => {
+    if (th) html += `<div class="theme-title">${th}</div>`;
+    html += `<div class="chap-list">`;
+    CHAPTERS.filter(c => !hasThemes || c.theme === th).forEach(c => {
+      const ready = c.ready !== false;
+      const isSeen = !!STATE.seen[c.id];
+      const due = countDue(c);
+      const qBest = STATE.quiz && STATE.quiz[c.id];
+      html += `
+        <div class="chap-card ${ready?'':'soon'}" onclick="openChapter('${c.id}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:21px;">${c.icon} <strong style="font-size:15px;">Ch. ${c.num} : ${c.shortTitle}</strong></span>
+            <label onclick="event.stopPropagation()" style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;flex-shrink:0;">
+              <input type="checkbox" ${isSeen?'checked':''} onchange="toggleSeen('${c.id}', this.checked)"> Vu
+            </label>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">${c.summary}</p>
+          <div class="chap-foot">
+            <span>${ready ? (qBest ? '🎯 QCM : ' + qBest.best + '/' + qBest.total : c.flashcards.length + ' cartes') : 'Bientôt prêt'}</span>
+            <strong style="color:${ready?'var(--primary)':'var(--muted)'};">${ready ? (due > 0 ? '🔁 ' + due + ' à revoir' : '✅ À jour') : 'À venir'}</strong>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+  app.innerHTML = html;
+}
+
+function renderChapter() {
+  const ch = CHAPTERS.find(c => c.id === currentView);
+  if (!ch) return goHome();
+  const app = document.getElementById('app');
+  const readyChaps = CHAPTERS.filter(c => c.ready !== false);
+  const pos = readyChaps.findIndex(c => c.id === ch.id);
+  const prev = pos > 0 ? readyChaps[pos - 1] : null;
+  const next = pos < readyChaps.length - 1 ? readyChaps[pos + 1] : null;
+
+  app.innerHTML = `
+    <div class="card" style="padding:13px 14px;">
+      <div style="font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;">Chapitre ${ch.num} • ${SUBJ_TITLE}</div>
+      <h2 style="margin:3px 0 10px;font-size:16.5px;">${ch.icon} ${ch.title}</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="expressBtn" class="btn sm ${expressMode?'express-on':''}" onclick="toggleExpress()">${expressMode?'⚡ Express ACTIF':'⚡ Mode Express'}</button>
+        <label style="font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" ${STATE.seen[ch.id]?'checked':''} onchange="toggleSeen('${ch.id}', this.checked)"> Vu en classe
+        </label>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab ${currentTab==='fiche'?'active':''}" onclick="switchTab('fiche')">📖 Fiche</button>
+      <button class="tab ${currentTab==='audio'?'active':''}" onclick="switchTab('audio')">🎧 Audio</button>
+      <button class="tab ${currentTab==='flashcards'?'active':''}" onclick="switchTab('flashcards')">🃏 Cartes (${countDue(ch)})</button>
+      <button class="tab ${currentTab==='quiz'?'active':''}" onclick="switchTab('quiz')">✅ Ordre &amp; QCM</button>
+      <button class="tab ${currentTab==='tab5'?'active':''}" onclick="switchTab('tab5')">${TAB5_LABEL}</button>
+    </div>
+
+    <div id="tabBody"></div>
+
+    <div class="bottom-nav">
+      ${prev ? `<button class="btn" onclick="openChapter('${prev.id}')">← Ch. ${prev.num}</button>` : `<button class="btn" onclick="goHome()">🏠 Sommaire</button>`}
+      ${next ? `<button class="btn primary" onclick="openChapter('${next.id}')">Ch. ${next.num} →</button>` : `<button class="btn primary" onclick="goHome()">✅ Sommaire</button>`}
+    </div>
+  `;
+
+  if (currentTab === 'fiche') renderFiche(ch);
+  else if (currentTab === 'audio') renderAudio(ch);
+  else if (currentTab === 'flashcards') renderFlashcards(ch);
+  else if (currentTab === 'quiz') renderQuiz(ch);
+  else if (currentTab === 'tab5') renderTab5(ch);
+}
+
+window.switchTab = function(t) {
+  stopAudio();
+  currentTab = t;
+  renderChapter();
+};
+
+// ================= TAB 1: ESSENTIEL + ACCORDÉONS + CLOZE/RACONTER REPLIÉS =================
+function renderFiche(ch) {
+  const body = document.getElementById('tabBody');
+  let html = '';
+
+  if (ch.essentiel && ch.essentiel.length) {
+    html += `<div class="essentiel-box">
+      <h3>⭐ L'essentiel à maîtriser pour le Brevet</h3>
+      <ul>${ch.essentiel.map(e => `<li>${e}</li>`).join('')}</ul>
+    </div>`;
+  }
+
+  html += `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+    <span style="font-size:12px;color:var(--muted);font-weight:600;">Tout le cours est affiché (touche un bloc pour replier)</span>
+    <button class="btn sm" onclick="toggleAllAcc()">↕️ Plier / Déplier</button>
+  </div>`;
+
+  ch.sections.forEach((sec, si) => {
+    html += `<div class="sec-block">
+      <div style="margin-bottom:6px;">
+        <strong style="font-size:14.5px;color:var(--primary);">${sec.title}</strong>
+      </div>`;
+    if (sec.svg && SVGS[sec.svg]) {
+      html += `<div class="svg-wrap" onclick="openSvgZoom(this)">${SVGS[sec.svg]}<div class="svg-hint">🔍 Toucher pour agrandir</div></div>`;
+    }
+    sec.minis.forEach((m, mi) => {
+      const uid = `m_${si}_${mi}`;
+      let clozeHtml = m.cloze.template.replace(/\[(\d+)\]/g, (_, idx) =>
+        `<span class="blank" id="${uid}_b_${idx}" data-ans="${m.cloze.answers[idx]}" onclick="clearBlank('${uid}', ${idx})">_____</span>`
+      );
+      const shuffled = [...m.cloze.answers].sort(() => Math.random() - 0.5);
+      const isStar = !!m.star;
+      html += `
+        <div class="mini-acc ${isStar?'star-acc':''} open" id="acc_${uid}">
+          <div class="mini-head" onclick="toggleAcc('acc_${uid}')">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <strong style="font-size:13.5px;color:var(--text);">${m.title}</strong>
+              ${isStar ? '<span class="tag t-star">⭐ Incontournable</span>' : ''}
+            </div>
+            <span class="mini-chev">▼</span>
+          </div>
+          <div class="mini-body">
+            <div class="prose-text" style="margin:4px 0 8px;font-size:14px;">${m.text}</div>
+            <div class="memo-box"><strong>💡 Mémo flash :</strong> ${m.memo}</div>
+            <div class="trap-box"><strong>⚠️ Ne pas confondre :</strong> ${m.trap}</div>
+
+            <div class="mini-tools">
+              <button class="btn sm" onclick="togglePanel('${uid}_cloze')">🧩 Texte à trous</button>
+              <button class="btn sm" onclick="togglePanel('${uid}_rac')">🗣️ Raconter</button>
+              <button class="btn sm" onclick="speakMini('${ch.id}', ${si}, ${mi})">🔊 Écouter</button>
+            </div>
+
+            <div class="tool-panel" id="${uid}_cloze">
+              <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px;">Touche les mots dans l'ordre :</div>
+              <div style="margin-bottom:8px;">${clozeHtml}</div>
+              <div>
+                ${shuffled.map((w, wi) => `<span class="chip" id="${uid}_c_${wi}" data-word="${w.replace(/"/g,'&quot;')}" onclick="pickChip('${uid}', ${wi}, this)">${w}</span>`).join('')}
+                <button class="btn sm" style="margin-left:6px;" onclick="resetCloze('${uid}')">↺</button>
+              </div>
+              <div id="${uid}_res" style="font-size:12.5px;font-weight:700;margin-top:6px;"></div>
+            </div>
+
+            <div class="tool-panel" id="${uid}_rac">
+              <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Réexplique avec tes mots (${m.keywords.length} notions clés attendues) :</div>
+              <textarea id="${uid}_txt" placeholder="Écris ce que tu as retenu (100 % hors-ligne)..."></textarea>
+              <div style="display:flex;gap:8px;margin-top:7px;flex-wrap:wrap;align-items:center;">
+                <button class="btn primary sm" onclick="checkRaconter('${uid}', ${JSON.stringify(m.keywords).replace(/"/g,'&quot;')})">Vérifier</button>
+                <button class="btn sm" onclick="startDictation('${uid}_txt')">🎤 Dicter <span style="font-size:10.5px;opacity:.75;">(🌐 réseau)</span></button>
+              </div>
+              <div id="${uid}_rres" style="font-size:12.5px;margin-top:7px;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+  body.innerHTML = html;
+}
+
+window.toggleAcc = function(id) { document.getElementById(id).classList.toggle('open'); };
+window.togglePanel = function(id) { document.getElementById(id).classList.toggle('open'); };
+window.revealTitle = function(el) { el.textContent = el.getAttribute('data-real'); el.style.borderStyle = 'solid'; };
+window.toggleAllAcc = function() {
+  const accs = Array.from(document.querySelectorAll('.mini-acc'));
+  const anyClosed = accs.some(a => !a.classList.contains('open'));
+  accs.forEach(a => a.classList.toggle('open', anyClosed));
+};
+window.revealAllAndOpen = function() {
+  document.querySelectorAll('.masked-title').forEach(revealTitle);
+  document.querySelectorAll('.mini-acc').forEach(a => a.classList.add('open'));
+};
+
+window.pickChip = function(uid, chipIdx, el) {
+  const word = el && el.getAttribute ? el.getAttribute('data-word') : String(el || '');
+  const blanks = document.querySelectorAll(`[id^="${uid}_b_"]`);
+  let target = null;
+  for (const b of blanks) { if (!b.classList.contains('filled')) { target = b; break; } }
+  if (!target) return;
+  target.textContent = word; target.classList.add('filled'); target.dataset.chip = chipIdx;
+  const chip = document.getElementById(`${uid}_c_${chipIdx}`);
+  if (chip) chip.classList.add('used');
+  if (Array.from(blanks).every(b => b.classList.contains('filled'))) {
+    const ok = Array.from(blanks).every(b => b.textContent.trim().toLowerCase() === b.dataset.ans.trim().toLowerCase());
+    const res = document.getElementById(`${uid}_res`);
+    res.textContent = ok ? '✅ Parfait ! Tout est juste.' : '❌ Une inversion : touche un mot pour corriger.';
+    if (ok) addXP(10, 'Texte à trous');
+    res.style.color = ok ? 'var(--c-def)' : 'var(--c-trap)';
+  }
+};
+window.clearBlank = function(uid, idx) {
+  const b = document.getElementById(`${uid}_b_${idx}`);
+  if (!b || !b.classList.contains('filled')) return;
+  const chip = document.getElementById(`${uid}_c_${b.dataset.chip}`);
+  if (chip) chip.classList.remove('used');
+  b.textContent = '_____'; b.classList.remove('filled');
+  document.getElementById(`${uid}_res`).textContent = '';
+};
+window.resetCloze = function(uid) {
+  document.querySelectorAll(`[id^="${uid}_b_"]`).forEach(b => { b.textContent = '_____'; b.classList.remove('filled'); });
+  document.querySelectorAll(`[id^="${uid}_c_"]`).forEach(c => c.classList.remove('used'));
+  document.getElementById(`${uid}_res`).textContent = '';
+};
+function normStr(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+window.checkRaconter = function(uid, keywords) {
+  const txt = normStr(document.getElementById(uid + '_txt').value || '');
+  const found = [], missing = [];
+  keywords.forEach(k => {
+    const parts = normStr(k).split(/[^a-z0-9]+/).filter(w => w.length >= 3 || /^\d+$/.test(w));
+    const matched = parts.length ? parts.some(p => txt.includes(p)) : txt.includes(normStr(k));
+    if (matched) found.push(k); else missing.push(k);
+  });
+  if (keywords.length && (found.length / keywords.length) >= 0.7) addXP(10, 'Mode Raconter réussi');
+  document.getElementById(uid + '_rres').innerHTML =
+    `<span style="color:var(--c-def);font-weight:700;">✅ Trouvées (${found.length}/${keywords.length}) :</span> ${found.join(', ') || 'aucune'}<br>` +
+    (missing.length ? `<span style="color:var(--c-trap);font-weight:700;">À ajouter :</span> ${missing.join(', ')}` : '<strong>Bravo, toutes les notions clés y sont !</strong>');
+};
+window.startDictation = function(textareaId) {
+  if (!navigator.onLine) { alert('La dictée vocale nécessite une connexion internet sur smartphone. Tu peux saisir ta réponse au clavier hors-ligne.'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Dictée vocale indisponible sur ce navigateur.'); return; }
+  try {
+    const rec = new SR(); rec.lang = 'fr-FR';
+    rec.onresult = (e) => { const t = document.getElementById(textareaId); if (t) t.value = (t.value ? t.value + ' ' : '') + e.results[0][0].transcript; };
+    rec.start();
+  } catch (e) { alert('Micro bloqué : ' + e.message); }
+};
+
+// ================= TAB 2: AUDIO EN 2 TEMPS (RÉGLAGES CENTRALISÉS) =================
+function getFrVoices() {
+  try {
+    if (!('speechSynthesis' in window)) return [];
+    const fr = (window.speechSynthesis.getVoices() || []).filter(v => (v.lang || '').toLowerCase().startsWith('fr'));
+    return fr.sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0));
+  } catch { return []; }
+}
+function stripHtml(s) { const d = document.createElement('div'); d.innerHTML = s.replace(/<\/li>/g, '. '); return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+function buildAudioText(ch, mode) {
+  let parts = [`Chapitre ${ch.num} : ${ch.title}.`];
+  ch.sections.forEach(s => {
+    parts.push(s.title + '.');
+    s.minis.forEach(m => {
+      if (mode === 'cours' || mode === '2temps') parts.push(m.title + '. ' + stripHtml(m.text));
+      if (mode === 'memo' || mode === '2temps') {
+        parts.push('Mots-clés : ' + m.keywords.join(', ') + '.');
+        parts.push('Mémo flash : ' + m.memo);
+      }
+    });
+  });
+  return parts.join(' ');
+}
+
+function renderAudio(ch) {
+  const body = document.getElementById('tabBody');
+  const voices = getFrVoices();
+  const gs = getGlobalSettings();
+  if (!audioVoiceURI && voices.length) audioVoiceURI = voices[0].voiceURI;
+
+  body.innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0;font-size:16px;">🎧 Écoute active en 2 temps</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">
+        Choisis une voix marquée <strong>✈️ Hors-ligne</strong> pour réviser en mode avion.
+        ${gs.useLocalAI ? '<br><strong style="color:var(--primary);">⚙️ Serveur vocal IA local activé (depuis Accueil → ⚙️).</strong>' : ''}
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+        <select id="voiceSel" onchange="audioVoiceURI=this.value" style="width:100%;">
+          ${voices.length ? voices.map(v => `<option value="${v.voiceURI}" ${v.voiceURI===audioVoiceURI?'selected':''}>${v.localService?'✈️ Hors-ligne':'🌐 En ligne'} — ${v.name}</option>`).join('') : '<option value="">Voix française par défaut</option>'}
+        </select>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:12.5px;font-weight:700;white-space:nowrap;">Vitesse : <span id="rateVal">${audioRate}x</span></span>
+          <input type="range" style="flex:1;" min="0.75" max="1.35" step="0.05" value="${audioRate}" oninput="audioRate=parseFloat(this.value);document.getElementById('rateVal').textContent=this.value+'x'">
+          <button class="btn sm" onclick="speakText('Bonjour, la lecture audio fonctionne parfaitement.')">🔊 Test</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn primary" style="grid-column:1/-1;" onclick="playChapterAudio('${ch.id}','2temps')">▶️ Lire en 2 temps (Cours + Mémos)</button>
+        <button class="btn" onclick="playChapterAudio('${ch.id}','cours')">📖 Cours seul</button>
+        <button class="btn" onclick="playChapterAudio('${ch.id}','memo')">💡 Mémos seuls</button>
+        <button class="btn danger" style="grid-column:1/-1;" onclick="stopAudio()">⏹️ Stop</button>
+      </div>
+      <div id="audioStatus" style="font-size:13px;font-weight:700;color:var(--primary);margin-top:10px;"></div>
+    </div>
+  `;
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { if (currentTab === 'audio' && currentView !== 'home') renderAudio(CHAPTERS.find(c => c.id === currentView)); };
+}
+window.stopAudio = function() {
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+  if (window._aiAudio) { window._aiAudio.pause(); window._aiAudio = null; }
+  const st = document.getElementById('audioStatus'); if (st) st.textContent = '';
+};
+window.speakText = async function(text) {
+  stopAudio();
+  const st = document.getElementById('audioStatus');
+  const gs = getGlobalSettings();
+  if (gs.useLocalAI) {
+    try {
+      if (st) st.textContent = '⏳ Serveur IA local…';
+      const res = await fetch(gs.aiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'kokoro', input: text, voice: gs.aiVoice, speed: audioRate }) });
+      if (!res.ok) throw new Error();
+      window._aiAudio = new Audio(URL.createObjectURL(await res.blob()));
+      window._aiAudio.play();
+      if (st) st.textContent = '🔊 Lecture IA locale…';
+      return;
+    } catch { if (st) st.textContent = '⚠️ IA locale indisponible, bascule voix téléphone.'; }
+  }
+  try {
+    if (!('speechSynthesis' in window)) { if (st) st.textContent = '⚠️ Audio indisponible.'; return; }
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'fr-FR'; u.rate = audioRate;
+    const vs = getFrVoices(); const chosen = vs.find(v => v.voiceURI === audioVoiceURI) || vs[0];
+    if (chosen) u.voice = chosen;
+    u.onstart = () => { if (st) st.textContent = '🔊 Lecture en cours…'; };
+    u.onend = () => { if (st) st.textContent = '✅ Lecture terminée.'; };
+    u.onerror = () => { if (st) st.textContent = '⚠️ Choisis une voix ✈️ Hors-ligne.'; };
+    window.speechSynthesis.speak(u);
+  } catch (e) { if (st) st.textContent = 'Erreur : ' + e.message; }
+};
+window.speakMini = function(chId, si, mi) {
+  const ch = CHAPTERS.find(c => c.id === chId);
+  if (!ch) return;
+  const m = ch.sections[si] && ch.sections[si].minis[mi];
+  if (!m) return;
+  speakText(m.title + '. ' + stripHtml(m.text) + ' Mémo flash : ' + m.memo);
+};
+window.playChapterAudio = function(chId, mode) {
+  const ch = CHAPTERS.find(c => c.id === chId); if (ch) speakText(buildAudioText(ch, mode));
+};
+
+// ================= TAB 3: FLASHCARDS SRS =================
+function renderFlashcards(ch) {
+  const body = document.getElementById('tabBody');
+  const starCards = ch.flashcards.filter(x => x.star);
+  const cards = (fcOnlyStar && starCards.length) ? starCards : ch.flashcards;
+  if (fcIndex >= cards.length) fcIndex = 0;
+  const card = cards[fcIndex];
+  const s = STATE.srs[card.id] || {};
+  const dueText = s.nextReview && s.nextReview > Date.now()
+    ? 'Prochaine : ' + new Date(s.nextReview).toLocaleDateString('fr-FR') : 'À réviser aujourd’hui';
+
+  body.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);">
+        <span>Carte <strong>${fcIndex+1}/${cards.length}</strong> ${card.star?'<span class="tag t-star">⭐ Clé</span>':''}</span>
+        ${starCards.length ? `<button class="btn sm ${fcOnlyStar?'express-on':''}" onclick="fcOnlyStar=!fcOnlyStar;fcIndex=0;fcFlipped=false;renderFlashcards(CHAPTERS.find(c=>c.id==='${ch.id}'))">${fcOnlyStar?'⭐ Clés ('+starCards.length+')':'Toutes ('+ch.flashcards.length+')'}</button>` : ''}
+        <span>${dueText}</span>
+      </div>
+      <div class="fc-card" onclick="fcFlipped=!fcFlipped;renderFlashcards(CHAPTERS.find(c=>c.id==='${ch.id}'))">
+        <div style="font-size:11.5px;font-weight:800;color:var(--primary);margin-bottom:8px;text-transform:uppercase;">
+          ${fcFlipped ? 'Réponse' : 'Question (toucher pour retourner)'}
+        </div>
+        <div style="font-size:16.5px;font-weight:700;">${fcFlipped ? card.a : card.q}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
+        <button class="btn danger sm" onclick="rateCard('${ch.id}','${card.id}',0)">🔁 À revoir</button>
+        <button class="btn warn sm" onclick="rateCard('${ch.id}','${card.id}',3)">🟡 +3 jours</button>
+        <button class="btn ok sm" onclick="rateCard('${ch.id}','${card.id}',7)">🟢 +7 jours</button>
+      </div>
+    </div>
+  `;
+}
+window.rateCard = function(chId, cardId, days) {
+  STATE.srs[cardId] = { nextReview: days === 0 ? Date.now() : Date.now() + days * 86400000 };
+  saveState();
+  addXP(5, 'Flashcard révisée');
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const starCards = ch.flashcards.filter(x => x.star);
+  const activeLen = (fcOnlyStar && starCards.length) ? starCards.length : ch.flashcards.length;
+  fcIndex = (fcIndex + 1) % activeLen; fcFlipped = false;
+  renderChapter();
+};
+
+// ================= TAB 4: ORDRE + QCM AVEC MEILLEUR SCORE =================
+let orderPicked = [], orderShuffled = [];
+function renderQuiz(ch) {
+  const body = document.getElementById('tabBody');
+  orderPicked = [];
+  orderShuffled = [...ch.orderTask.steps].sort(() => Math.random() - 0.5);
+  const qBest = STATE.quiz && STATE.quiz[ch.id];
+
+  body.innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0;font-size:15.5px;">🔢 Remise dans l'ordre</h3>
+      <p style="font-size:13.5px;margin-top:0;color:var(--muted);">${ch.orderTask.prompt}</p>
+      <div>${orderShuffled.map((st, i) => `<div class="order-item" id="ord_${i}" onclick="pickOrder(${i}, '${ch.id}')">${st}</div>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+        <button class="btn sm" onclick="renderQuiz(CHAPTERS.find(c=>c.id==='${ch.id}'))">↺ Recommencer</button>
+        <span id="orderRes" style="font-size:13px;font-weight:700;"></span>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15.5px;">✅ Quiz Brevet</h3>
+        <span id="qcmScoreBadge" class="tag t-date">${qBest ? 'Record : ' + qBest.best + '/' + qBest.total : '0/' + ch.quiz.length}</span>
+      </div>
+      ${ch.quiz.map((q, qi) => `
+        <div style="margin-bottom:15px;">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${qi+1}. ${q.q}</div>
+          ${q.opts.map((o, oi) => `<button class="qcm-opt" id="q_${qi}_${oi}" onclick="answerQcm('${ch.id}',${qi},${oi})">${o}</button>`).join('')}
+          <div id="qexp_${qi}" style="font-size:12.5px;margin-top:4px;"></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+window.pickOrder = function(idx, chId) {
+  if (orderPicked.includes(idx)) return;
+  orderPicked.push(idx);
+  const el = document.getElementById('ord_' + idx);
+  el.classList.add('picked'); el.textContent = `#${orderPicked.length} — ` + orderShuffled[idx];
+  const ch = CHAPTERS.find(c => c.id === chId);
+  if (orderPicked.length === ch.orderTask.steps.length) {
+    const ok = orderPicked.every((origIdx, pos) => orderShuffled[origIdx] === ch.orderTask.steps[pos]);
+    const r = document.getElementById('orderRes');
+    r.textContent = ok ? '✅ Ordre parfait !' : '❌ Erreur d’ordre, réessaie.';
+    if (ok) addXP(15, 'Ordre parfait');
+    r.style.color = ok ? 'var(--c-def)' : 'var(--c-trap)';
+  }
+};
+window.answerQcm = function(chId, qi, oi) {
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const q = ch.quiz[qi];
+  q.opts.forEach((_, idx) => {
+    const btn = document.getElementById(`q_${qi}_${idx}`);
+    btn.classList.remove('good', 'bad');
+    if (idx === q.ans) btn.classList.add('good');
+    else if (idx === oi) btn.classList.add('bad');
+  });
+  const exp = document.getElementById(`qexp_${qi}`);
+  exp.textContent = (oi === q.ans ? '✅ Exact ! ' : '❌ Pas tout à fait. ') + q.exp;
+  exp.style.color = oi === q.ans ? 'var(--c-def)' : 'var(--c-trap)';
+  if (quizAnswers[qi] === undefined) {
+    quizAnswers[qi] = (oi === q.ans);
+    if (oi === q.ans) addXP(10, 'Bonne réponse QCM');
+    const score = Object.values(quizAnswers).filter(Boolean).length;
+    const total = ch.quiz.length;
+    const prevBest = (STATE.quiz[chId] && STATE.quiz[chId].best) || 0;
+    STATE.quiz[chId] = { best: Math.max(prevBest, score), total };
+    saveState();
+    const b = document.getElementById('qcmScoreBadge');
+    if (b) b.textContent = `Score : ${score}/${total} (Record : ${STATE.quiz[chId].best}/${total})`;
+  }
+};
+
+// ================= TAB 5: ADAPTÉ AU FORMAT BREVET =================
+function renderTab5(ch) {
+  const body = document.getElementById('tabBody');
+  if (TAB5_MODE === 'cases') {
+    body.innerHTML = ch.cases.map(cs => `
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15.5px;">⚖️ ${cs.title}</h3>
+        <p style="font-size:13.5px;margin:0 0 10px;"><strong>Situation :</strong> ${cs.sit}</p>
+        <details>
+          <summary style="cursor:pointer;font-weight:700;color:var(--primary);font-size:13px;">👁️ Voir le corrigé type Brevet</summary>
+          <div style="margin-top:8px;padding:10px;border-radius:10px;background:var(--c-def-bg);font-size:13.5px;">${cs.rep}</div>
+        </details>
+      </div>
+    `).join('');
+  } else {
+    body.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15.5px;">📅 Repères chronologiques obligatoires</h3>
+        ${ch.timeline.map(item => `<div class="tl-item"><div class="tl-date">${item.d}</div><div style="font-size:13.5px;">${item.t}</div></div>`).join('')}
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15.5px;">✍️ Exercices types Brevet (Développements construits)</h3>
+        ${ch.essays.map(es => `
+          <div style="padding:10px 0;border-bottom:1px dashed var(--border);">
+            <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${es.title}</div>
+            <details>
+              <summary style="cursor:pointer;font-weight:700;color:var(--primary);font-size:13px;">👁️ Voir le plan corrigé</summary>
+              <div style="margin-top:8px;padding:10px;border-radius:10px;background:var(--c-def-bg);font-size:13.5px;">${es.plan}</div>
+            </details>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+openChapter('m1', 'fiche');
+</script>
+
+<button id="scrollTopBtn" aria-label="Haut de page" title="Retour en haut">↑</button>
+<script>
+(function() {
+  const KEY = 'cap_brevet_font_scale_v1';
+  const STEPS = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
+  let idx = 2;
+  try {
+    const saved = parseFloat(localStorage.getItem(KEY));
+    if (!isNaN(saved)) {
+      let best = 2, diff = 99;
+      STEPS.forEach((v, i) => { if (Math.abs(v - saved) < diff) { diff = Math.abs(v - saved); best = i; } });
+      idx = best;
+    }
+  } catch {}
+
+  const decBtn = document.getElementById('fontDecBtn');
+  const incBtn = document.getElementById('fontIncBtn');
+
+  function applyScale() {
+    document.documentElement.style.setProperty('--font-scale', STEPS[idx]);
+    if (decBtn) decBtn.disabled = (idx <= 0);
+    if (incBtn) incBtn.disabled = (idx >= STEPS.length - 1);
+    try { localStorage.setItem(KEY, String(STEPS[idx])); } catch {}
+  }
+
+  if (decBtn) decBtn.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+  if (incBtn) incBtn.addEventListener('click', () => { if (idx < STEPS.length - 1) { idx++; applyScale(); } });
+  applyScale();
+
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          topBtn.classList.toggle('show', window.scrollY > 320);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

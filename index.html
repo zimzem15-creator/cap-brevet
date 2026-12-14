@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cap Brevet 3ème</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --primary: #2563eb; --primary-soft: #dbeafe;
+    --ok: #15803d; --ok-soft: #dcfce7;
+    --warn: #b45309; --warn-soft: #fef3c7;
+    --shadow: 0 2px 10px rgba(15,23,42,.06);
+  }
+  body.dark {
+    --bg: #0b1220; --surface: #1e293b; --surface-2: #111a2e;
+    --text: #f8fafc; --muted: #94a3b8; --border: #334155;
+    --primary: #60a5fa; --primary-soft: rgba(59,130,246,.2);
+    --ok: #4ade80; --ok-soft: rgba(34,197,94,.16);
+    --warn: #fbbf24; --warn-soft: rgba(245,158,11,.16);
+    --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45;
+    padding-bottom: 40px;
+  }
+  header {
+    position: sticky; top: 0; z-index: 25;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+  }
+  .header-inner {
+    max-width: 640px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 12px; background: #0f172a; border: 1px solid #334155;
+    color: #ffffff; display: grid; place-items: center; font-weight: 800; font-size: 17px; flex-shrink: 0;
+  }
+  body.dark .logo {
+    background: #f8fafc; color: #0f172a; border-color: #e2e8f0;
+  }
+  h1 { margin: 0; font-size: 17px; line-height: 1.15; }
+  .sub { font-size: 11.5px; color: var(--muted); }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    width: 40px; height: 40px; border-radius: 12px; font-size: 17px; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+  }
+  .btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+  main { max-width: 640px; margin: 14px auto; padding: 0 14px; }
+  .hero {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: var(--surface-2); color: var(--muted);
+  }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .prog-track {
+    width: 100%; height: 10px; border-radius: 999px; background: var(--surface-2);
+    overflow: hidden; border: 1px solid var(--border); margin: 8px 0 6px;
+  }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #16a34a); border-radius: 999px; transition: width .3s ease; }
+  .sec-label {
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--muted); margin: 18px 2px 10px;
+  }
+  .subj-list { display: flex; flex-direction: column; gap: 12px; }
+  .subj-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent, #2563eb);
+    border-radius: 16px; padding: 14px 15px; box-shadow: var(--shadow);
+    text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px;
+    transition: transform .1s ease;
+  }
+  .subj-card:active { transform: scale(.985); }
+  .subj-card.disabled { opacity: .6; pointer-events: none; }
+  .subj-row { display: flex; align-items: center; gap: 12px; }
+  .subj-ico {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 22px; background: var(--surface-2); flex-shrink: 0;
+  }
+  .subj-title { margin: 0; font-size: 16px; font-weight: 800; }
+  .subj-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .subj-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted);
+  }
+  .tip {
+    margin-top: 18px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px; font-size: 12.5px; color: var(--muted);
+  }
+  .tip strong { color: var(--text); }
+
+  /* Settings Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15,23,42,.75); padding: 16px;
+    align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    background: var(--surface); color: var(--text); border-radius: 20px;
+    padding: 18px; width: 100%; max-width: 540px; max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,.4);
+  }
+  .modal-sheet h2 { margin: 0 0 12px; font-size: 17px; }
+  .set-group {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .set-group h3 { margin: 0 0 8px; font-size: 14px; }
+  input[type="text"], input[type="range"] {
+    width: 100%; padding: 9px 10px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13.5px;
+  }
+
+  /* === HARMONISATION DOUCE + CALIBRATION TABLETTE ANDROID === */
+  :root {
+    --bg: #f3f5f8;
+    --text: #1e293b;
+  }
+  body.dark {
+    --bg: #0d1320;
+    --surface: #182234;
+    --surface-2: #111927;
+    --text: #e2e8f0;
+    --border: #2a364c;
+  }
+  @media (min-width: 768px) {
+    body { font-size: 17px; line-height: 1.55; }
+    header { padding: 14px 24px; }
+    .header-inner, main { max-width: 960px; width: 94%; }
+    main { margin: 18px auto; padding: 0 10px; }
+    h1 { font-size: 20px; }
+    .sub { font-size: 13.5px; }
+    .hero { padding: 22px 24px; }
+    .pill { font-size: 13.5px; padding: 5px 12px; }
+    .sec-label { font-size: 13.5px; margin: 22px 2px 12px; }
+    .subj-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .subj-card { padding: 18px 20px; }
+    .subj-ico { width: 50px; height: 50px; font-size: 25px; }
+    .btn { padding: 11px 16px; font-size: 15px; }
+  }
+  @media (min-width: 1100px) {
+    .header-inner, main { max-width: 1040px; }
+  }
+
+
+  /* === V33 : RÉGLAGE TAILLE TEXTE (A-/A+) & BOUTON HAUT DE PAGE === */
+  .h-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .font-btn {
+    width: 34px !important;
+    height: 36px !important;
+    font-size: 12.5px !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .font-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  main {
+    zoom: var(--font-scale, 1);
+  }
+  .notion-card {
+    zoom: var(--font-scale, 1);
+  }
+  #scrollTopBtn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+  }
+  body.dark #scrollTopBtn {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
+  }
+  #scrollTopBtn.show {
+    opacity: 0.94;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #scrollTopBtn:active {
+    transform: scale(0.92);
+  }
+  @media (min-width: 768px) {
+    .font-btn { width: 38px !important; height: 38px !important; font-size: 13.5px !important; }
+    #scrollTopBtn { right: 26px; bottom: 26px; width: 48px; height: 48px; font-size: 22px; }
+  }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">3e</div>
+      <div>
+        <h1>Cap Brevet 3ème</h1>
+        <div class="sub">Programme 2026-2027 • Hors-ligne</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button id="installBtn" class="btn primary" style="display:none;padding:8px 11px;font-size:12.5px;">📲 Installer</button>
+      <button id="fontDecBtn" class="icon-btn font-btn" aria-label="Réduire le texte" title="Réduire le texte">A-</button>
+      <button id="fontIncBtn" class="icon-btn font-btn" aria-label="Agrandir le texte" title="Agrandir le texte">A+</button>
+      <button id="settingsBtn" class="icon-btn" aria-label="Réglages et sauvegarde">⚙️</button>
+      <button id="themeBtn" class="icon-btn" aria-label="Mode sombre">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="activeAlert" style="display:none;background:var(--warn-soft);border:1.5px solid var(--warn);border-radius:16px;padding:13px 14px;margin-bottom:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div style="font-size:13px;font-weight:700;color:var(--warn);" id="activeAlertTxt"></div>
+      <a id="activeAlertBtn" href="#" class="btn primary" style="padding:7px 12px;font-size:12px;text-decoration:none;">🧠 Réviser maintenant →</a>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="hero-top">
+      <span id="swStatus" class="pill">⏳ Cache hors-ligne…</span>
+      <span id="brevetDays" class="pill" style="background:var(--primary-soft);color:var(--primary);">🎯 Brevet 2027</span>
+      <span id="netStatus" class="pill">🌐 Connecté</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;font-weight:700;">
+      <span id="progText">Progression globale</span>
+      <span id="dueBadge" style="color:var(--primary);font-size:12.5px;"></span>
+    </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div id="xpRow" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:12.5px;font-weight:700;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="xpLevel">🌱 Débutant • 0 XP</span>
+        <span id="xpStreak" style="color:var(--warn);">🔥 Série : 0 jour</span>
+        <span style="color:var(--ok);font-size:11.5px;">🎯 Défi : 15 min / jour</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+        <div style="flex:1;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--border);">
+          <div id="xpBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#eab308);border-radius:999px;transition:width .3s ease;"></div>
+        </div>
+        <span id="xpNext" style="font-size:11px;color:var(--muted);white-space:nowrap;">0 / 100 XP</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn" style="padding:7px 12px;font-size:12px;background:var(--primary-soft);color:var(--primary);border-color:transparent;" onclick="openQuickFlash()">⚡ Révision Flash 5 min</button>
+        <span id="quickInfo" style="font-size:11.5px;color:var(--muted);">Ouvre directement le chapitre avec le plus de cartes à revoir</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Matières disponibles</div>
+  <div class="subj-list" id="readyList"></div>
+
+  <div class="sec-label" id="soonLabel" style="display:none;">Prochainement au programme</div>
+  <div class="subj-list" id="soonList"></div>
+
+  <div class="tip">
+    <strong>📱 Mode avion &amp; Audio sur smartphone :</strong>
+    une fois installée sur l'écran d'accueil, l'application fonctionne sans internet. Pour l'audio hors-ligne, vérifie qu'une voix française est téléchargée dans <em>Paramètres → Synthèse vocale → Services vocaux de Google</em>.
+  </div>
+</main>
+
+<!-- Modal Réglages & Sauvegarde centralisés -->
+<div class="modal-bg" id="settingsModal" onclick="if(event.target===this)closeSettings()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;">⚙️ Réglages &amp; Sauvegarde</h2>
+      <button class="btn" style="padding:6px 10px;" onclick="closeSettings()">✕</button>
+    </div>
+
+    <div class="set-group">
+      <h3>💾 Sauvegarder / Restaurer ma progression</h3>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+        Exporte un fichier <code>.json</code> pour ne jamais perdre tes chapitres vus, scores de QCM et flashcards (utile avant de vider le cache du navigateur).
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn primary" onclick="exportProgress()">⬇️ Sauvegarder (.json)</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()">⬆️ Restaurer (.json)</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importProgress(event)">
+      </div>
+      <div id="backupMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+    </div>
+
+    <div class="set-group">
+      <h3>🎧 Préférences Audio (toutes matières)</h3>
+      <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">
+        Vitesse de lecture par défaut : <span id="setRateVal">1.0x</span>
+      </label>
+      <input type="range" id="setRate" min="0.75" max="1.35" step="0.05" value="1.0" oninput="document.getElementById('setRateVal').textContent=this.value+'x'">
+
+      <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:8px;">
+          <input type="checkbox" id="setUseAI"> Utiliser un serveur vocal IA local (Kokoro / Piper)
+        </label>
+        <input type="text" id="setAIUrl" placeholder="http://localhost:8880/v1/audio/speech" style="margin-bottom:6px;">
+        <input type="text" id="setAIVoice" placeholder="ff_siwis">
+      </div>
+      <button class="btn primary" style="margin-top:10px;width:100%;" onclick="saveAudioSettings()">✅ Enregistrer les réglages</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const safeStorage = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  };
+
+  // Theme
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(dark) {
+    document.body.classList.toggle('dark', dark);
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    safeStorage.set('cap_brevet_theme', dark ? 'dark' : 'light');
+  }
+  applyTheme(safeStorage.get('cap_brevet_theme') === 'dark');
+  themeBtn.onclick = () => applyTheme(!document.body.classList.contains('dark'));
+
+  // Net status
+  const netStatus = document.getElementById('netStatus');
+  function updateNet() {
+    netStatus.textContent = navigator.onLine ? '🌐 Connecté' : '✈️ Hors-ligne';
+    netStatus.className = 'pill ' + (navigator.onLine ? 'ok' : 'warn');
+  }
+  window.addEventListener('online', updateNet);
+  window.addEventListener('offline', updateNet);
+  updateNet();
+  // Brevet 2027 countdown (fin juin 2027)
+  try {
+    const target = new Date('2027-06-28T09:00:00');
+    const diff = Math.ceil((target - new Date()) / 86400000);
+    const bd = document.getElementById('brevetDays');
+    if (bd && diff > 0) bd.textContent = `⏳ J-${diff} avant le Brevet`;
+    else if (bd) bd.textContent = '🏆 Objectif Brevet !';
+  } catch {}
+
+
+  // Service Worker
+  const swStatus = document.getElementById('swStatus');
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').then(() => {
+      swStatus.textContent = '✅ Prêt mode avion';
+      swStatus.className = 'pill ok';
+    }).catch(() => {
+      swStatus.textContent = 'ℹ️ Mode local';
+    });
+  }
+
+  // Install prompt
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferredPrompt = e; installBtn.style.display = 'inline-block';
+  });
+  installBtn.onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt(); await deferredPrompt.userChoice;
+    deferredPrompt = null; installBtn.style.display = 'none';
+  };
+
+  // Centralized Settings
+  const SET_KEY = 'cap_brevet_settings_v1';
+  function getSettings() {
+    try { return Object.assign({ rate: 1.0, useLocalAI: false, aiUrl: 'http://localhost:8880/v1/audio/speech', aiVoice: 'ff_siwis' }, JSON.parse(safeStorage.get(SET_KEY) || '{}')); }
+    catch { return { rate: 1.0, useLocalAI: false, aiUrl: 'http://localhost:8880/v1/audio/speech', aiVoice: 'ff_siwis' }; }
+  }
+  window.openSettings = function() {
+    const s = getSettings();
+    document.getElementById('setRate').value = s.rate;
+    document.getElementById('setRateVal').textContent = s.rate + 'x';
+    document.getElementById('setUseAI').checked = !!s.useLocalAI;
+    document.getElementById('setAIUrl').value = s.aiUrl;
+    document.getElementById('setAIVoice').value = s.aiVoice;
+    document.getElementById('backupMsg').textContent = '';
+    document.getElementById('settingsModal').classList.add('open');
+  };
+  window.closeSettings = function() { document.getElementById('settingsModal').classList.remove('open'); };
+  document.getElementById('settingsBtn').onclick = window.openSettings;
+
+  window.saveAudioSettings = function() {
+    const s = {
+      rate: parseFloat(document.getElementById('setRate').value) || 1.0,
+      useLocalAI: document.getElementById('setUseAI').checked,
+      aiUrl: document.getElementById('setAIUrl').value.trim() || 'http://localhost:8880/v1/audio/speech',
+      aiVoice: document.getElementById('setAIVoice').value.trim() || 'ff_siwis'
+    };
+    safeStorage.set(SET_KEY, JSON.stringify(s));
+    closeSettings();
+  };
+
+  // Export / Import JSON Progress
+  window.exportProgress = function() {
+    try {
+      const payload = { version: 25, date: new Date().toISOString(), data: {} };
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('cap_brevet_')) payload.data[k] = localStorage.getItem(k);
+      }
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cap-brevet-sauvegarde.json';
+      a.click();
+      const m = document.getElementById('backupMsg');
+      m.style.color = 'var(--ok)'; m.textContent = '✅ Sauvegarde téléchargée !';
+    } catch (e) {
+      const m = document.getElementById('backupMsg');
+      m.style.color = '#dc2626'; m.textContent = '❌ Erreur export : ' + e.message;
+    }
+  };
+  window.importProgress = function(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        const obj = parsed.data || parsed;
+        let count = 0;
+        Object.keys(obj).forEach((k) => {
+          if (k.startsWith('cap_brevet_')) { localStorage.setItem(k, obj[k]); count++; }
+        });
+        const m = document.getElementById('backupMsg');
+        m.style.color = 'var(--ok)'; m.textContent = `✅ ${count} blocs restaurés ! Rechargement…`;
+        setTimeout(() => location.reload(), 700);
+      } catch (e) {
+        const m = document.getElementById('backupMsg');
+        m.style.color = '#dc2626'; m.textContent = '❌ Fichier invalide.';
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const SUBJECTS = [
+    { id: 'methode', title: 'Méthode de révision', icon: '🧠', accent: '#0284c7', file: './brevet-methode.html', key: 'cap_brevet_methode_v1', total: 1, ready: true, desc: 'Routine C-A-P, code couleur B-V-A-R, règle 1-3-7 et Mode Express.' },
+    { id: 'emc', title: 'EMC', icon: '⚖️', accent: '#4f46e5', file: './brevet-emc.html', key: 'cap_brevet_emc_v2', total: 4, ready: true, desc: 'Valeurs de la République, Ve République, médias, Défense.' },
+    { id: 'histoire', title: 'Histoire', icon: '🏛️', accent: '#b45309', file: './brevet-histoire.html', key: 'cap_brevet_hist_v1', total: 11, ready: true, desc: '1914 à nos jours • Programme complet (11 chapitres).' },
+    { id: 'geo', title: 'Géographie', icon: '🌍', accent: '#059669', file: './brevet-geo.html', key: 'cap_brevet_geo_v1', total: 7, ready: true, desc: 'Aires urbaines, espaces productifs, aménagement, France & UE (7 chapitres).' },
+    { id: 'maths', title: 'Mathématiques', icon: '📐', accent: '#2563eb', file: './brevet-maths.html', key: 'cap_brevet_maths_v1', total: 15, ready: true, desc: 'Programme complet (15 chapitres, rappels 5e/4e inclus) : calculs, fonctions, géométrie, Scratch.' },
+    { id: 'francais', title: 'Français', icon: '📚', accent: '#be123c', file: './brevet-francais.html', key: 'cap_brevet_fr_v1', total: 9, ready: true, desc: 'Programme complet (9 chapitres) : langue, figures de style, littérature, Brevet.' },
+    { id: 'sciences', title: 'Sciences (SVT • PC • Techno)', icon: '🔬', accent: '#0d9488', file: './brevet-sciences.html', key: 'cap_brevet_sci_v1', total: 10, ready: true, desc: 'Programme complet (10 chapitres) : Physique-Chimie, SVT et Technologie.' },
+    { id: 'oral', title: 'Oral du Brevet', icon: '🎤', accent: '#7c3aed', file: './brevet-oral.html', key: 'cap_brevet_oral_v1', total: 3, ready: true, desc: '100 points • Plan type, chrono 5 min interactif et questions du jury.' }
+  ];
+
+  function getStats(key) {
+    try {
+      const d = JSON.parse(safeStorage.get(key) || '{}');
+      const seen = d.seen ? Object.values(d.seen).filter(Boolean).length : 0;
+      const now = Date.now();
+      let due = 0;
+      if (d.srs) Object.values(d.srs).forEach(x => { if (x && x.nextReview && x.nextReview <= now) due++; });
+      return { seen, due };
+    } catch { return { seen: 0, due: 0 }; }
+  }
+
+  function render() {
+    const rList = document.getElementById('readyList');
+    const sList = document.getElementById('soonList');
+    rList.innerHTML = ''; sList.innerHTML = '';
+    let totSeen = 0, totCh = 0, totDue = 0;
+
+    SUBJECTS.forEach(s => {
+      const st = getStats(s.key);
+      if (s.ready) { totSeen += st.seen; totCh += s.total; totDue += st.due; }
+      const el = document.createElement(s.ready ? 'a' : 'div');
+      el.className = 'subj-card' + (s.ready ? '' : ' disabled');
+      el.style.setProperty('--accent', s.accent);
+      if (s.ready) el.href = s.file;
+      el.innerHTML = `
+        <div class="subj-row">
+          <div class="subj-ico">${s.icon}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <h2 class="subj-title">${s.title}</h2>
+              <span class="pill ${s.ready?'ok':''}">${s.ready ? 'Ouvrir →' : 'À venir'}</span>
+            </div>
+            <p class="subj-desc">${s.desc}</p>
+          </div>
+        </div>
+        ${s.ready ? `<div style="width:100%;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:2px;">
+          <div style="height:100%;width:${Math.round((st.seen/s.total)*100)}%;background:${s.accent};border-radius:999px;transition:width .3s ease;"></div>
+        </div>
+        <div class="subj-foot">
+          <span>✅ ${st.seen} / ${s.total} chapitres (${Math.round((st.seen/s.total)*100)}%)</span>
+          <strong style="color:${s.accent};">${st.due > 0 ? '🔁 ' + st.due + ' à revoir' : '✨ À jour'}</strong>
+        </div>` : ''}
+      `;
+      (s.ready ? rList : sList).appendChild(el);
+    });
+
+    const pct = totCh ? Math.round((totSeen / totCh) * 100) : 0;
+    document.getElementById('progText').textContent = `Progression : ${totSeen} / ${totCh} chapitres (${pct}%)`;
+    document.getElementById('dueBadge').textContent = totDue > 0 ? `🔁 ${totDue} cartes du jour` : '✨ Flashcards à jour';
+    document.getElementById('progFill').style.width = pct + '%';
+    // Render XP, Rank & Streak
+    try {
+      const xd = JSON.parse(safeStorage.get('cap_brevet_xp_v1') || '{}');
+      const xp = xd.xp || 0;
+      const st = xd.streak || 0;
+      let rank = '🌱 Débutant', prevCap = 0, nextCap = 100, nextRank = '⚡ Apprenti';
+      if (xp >= 1000) { rank = '👑 Mention Très Bien'; prevCap = 1000; nextCap = 1000; nextRank = 'MAX'; }
+      else if (xp >= 600) { rank = '🏆 Expert Brevet'; prevCap = 600; nextCap = 1000; nextRank = '👑 Très Bien'; }
+      else if (xp >= 300) { rank = '🔥 Confirmé'; prevCap = 300; nextCap = 600; nextRank = '🏆 Expert'; }
+      else if (xp >= 100) { rank = '⚡ Apprenti'; prevCap = 100; nextCap = 300; nextRank = '🔥 Confirmé'; }
+      document.getElementById('xpLevel').textContent = `${rank} • ${xp} XP`;
+      document.getElementById('xpStreak').textContent = `🔥 Série : ${st} jour${st > 1 ? 's' : ''}`;
+      const barPct = nextRank === 'MAX' ? 100 : Math.min(100, Math.round(((xp - prevCap) / (nextCap - prevCap)) * 100));
+      const bf = document.getElementById('xpBarFill'), nx = document.getElementById('xpNext');
+      if (bf) bf.style.width = barPct + '%';
+      if (nx) nx.textContent = nextRank === 'MAX' ? '👑 Niveau Max !' : `${xp} / ${nextCap} XP → ${nextRank}`;
+    } catch {}
+
+  }
+
+  function getDueActiveItems() {
+    const now = Date.now();
+    const list = [];
+    SUBJECTS.forEach(s => {
+      if (!s.ready) return;
+      try {
+        const d = JSON.parse(safeStorage.get(s.key) || '{}');
+        if (d.activeSrs) {
+          Object.values(d.activeSrs).forEach(item => {
+            if (item && item.nextReview && item.nextReview <= now && item.chId) {
+              list.push({ subj: s, chId: item.chId, chTitle: item.chTitle, label: item.label });
+            }
+          });
+        }
+      } catch {}
+    });
+    return list;
+  }
+
+  function renderActiveAlert() {
+    const dueList = getDueActiveItems();
+    const box = document.getElementById('activeAlert');
+    const txt = document.getElementById('activeAlertTxt');
+    const btn = document.getElementById('activeAlertBtn');
+    if (!box || !txt || !btn) return;
+    if (dueList.length > 0) {
+      const first = dueList[0];
+      txt.textContent = `🔔 À revoir aujourd'hui : ${dueList.length} point${dueList.length>1?'s':''} actif${dueList.length>1?'s':''} (ex : ${first.subj.title} — ${first.label})`;
+      btn.href = `${first.subj.file}?ch=${first.chId}&tab=actif`;
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  window.openQuickFlash = function() {
+    const dueAct = getDueActiveItems();
+    if (dueAct.length > 0) {
+      location.href = `${dueAct[0].subj.file}?ch=${dueAct[0].chId}&tab=actif`;
+      return;
+    }
+    const now = Date.now();
+    let bestSubj = SUBJECTS[0], bestDue = -1;
+    SUBJECTS.forEach(s => {
+      if (!s.ready) return;
+      try {
+        const d = JSON.parse(safeStorage.get(s.key) || '{}');
+        let due = 0;
+        if (d.srs) Object.values(d.srs).forEach(x => { if (x && x.nextReview && x.nextReview <= now) due++; });
+        if (due > bestDue) { bestDue = due; bestSubj = s; }
+      } catch {}
+    });
+    location.href = bestSubj.file;
+  };
+
+  render();
+  renderActiveAlert();
+})();
+</script>
+
+<button id="scrollTopBtn" aria-label="Haut de page" title="Retour en haut">↑</button>
+<script>
+(function() {
+  const KEY = 'cap_brevet_font_scale_v1';
+  const STEPS = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
+  let idx = 2;
+  try {
+    const saved = parseFloat(localStorage.getItem(KEY));
+    if (!isNaN(saved)) {
+      let best = 2, diff = 99;
+      STEPS.forEach((v, i) => { if (Math.abs(v - saved) < diff) { diff = Math.abs(v - saved); best = i; } });
+      idx = best;
+    }
+  } catch {}
+
+  const decBtn = document.getElementById('fontDecBtn');
+  const incBtn = document.getElementById('fontIncBtn');
+
+  function applyScale() {
+    document.documentElement.style.setProperty('--font-scale', STEPS[idx]);
+    if (decBtn) decBtn.disabled = (idx <= 0);
+    if (incBtn) incBtn.disabled = (idx >= STEPS.length - 1);
+    try { localStorage.setItem(KEY, String(STEPS[idx])); } catch {}
+  }
+
+  if (decBtn) decBtn.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+  if (incBtn) incBtn.addEventListener('click', () => { if (idx < STEPS.length - 1) { idx++; applyScale(); } });
+  applyScale();
+
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          topBtn.classList.toggle('show', window.scrollY > 320);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cap Brevet 3ème — EMC</title>
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --primary: #4f46e5; --primary-soft: #e0e7ff;
+    /* Code couleur sémantique fixe */
+    --c-date: #1d4ed8; --c-date-bg: #eff6ff;
+    --c-def: #15803d; --c-def-bg: #f0fdf4;
+    --c-act: #b45309; --c-act-bg: #fffbeb;
+    --c-trap: #b91c1c; --c-trap-bg: #fef2f2;
+    --c-star: #92400e; --c-star-bg: #fef3c7;
+    --shadow: 0 2px 10px rgba(15,23,42,.06);
+  }
+  body.dark {
+    --bg: #0b1220; --surface: #1e293b; --surface-2: #111a2e;
+    --text: #f8fafc; --muted: #94a3b8; --border: #334155;
+    --primary: #818cf8; --primary-soft: rgba(99,102,241,.22);
+    --c-date: #93c5fd; --c-date-bg: rgba(37,99,235,.22);
+    --c-def: #86efac; --c-def-bg: rgba(22,163,74,.22);
+    --c-act: #fcd34d; --c-act-bg: rgba(217,119,6,.22);
+    --c-trap: #fca5a5; --c-trap-bg: rgba(220,38,38,.22);
+    --c-star: #fde68a; --c-star-bg: rgba(217,119,6,.28);
+    --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 56px;
+  }
+  #errBanner { display: none; background: #dc2626; color: #fff; padding: 10px 14px; font-size: 13px; }
+  header {
+    position: sticky; top: 0; z-index: 30; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 10px 14px;
+  }
+  .h-inner { max-width: 640px; margin: 0 auto; }
+  .h-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .crumb {
+    display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .crumb a, .crumb button {
+    text-decoration: none; color: var(--muted); background: none; border: none;
+    padding: 4px 6px; border-radius: 8px; font: inherit; cursor: pointer;
+  }
+  .crumb .cur { color: var(--primary); font-weight: 800; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    width: 38px; height: 38px; border-radius: 11px; font-size: 16px; cursor: pointer;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 9px 13px; border-radius: 11px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.ok { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .btn.warn { background: #d97706; color: #fff; border-color: #d97706; }
+  .btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .btn.express-on { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+  .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+
+  main { max-width: 640px; margin: 14px auto; padding: 0 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .prog-track {
+    width: 100%; height: 9px; border-radius: 999px; background: var(--surface-2);
+    overflow: hidden; border: 1px solid var(--border); margin: 8px 0 4px;
+  }
+  .prog-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .3s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+  .t-date { background: var(--c-date-bg); color: var(--c-date); }
+  .t-def { background: var(--c-def-bg); color: var(--c-def); }
+  .t-act { background: var(--c-act-bg); color: var(--c-act); }
+  .t-trap { background: var(--c-trap-bg); color: var(--c-trap); }
+  .t-star { background: var(--c-star-bg); color: var(--c-star); }
+
+  .theme-title {
+    margin: 18px 2px 8px; font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--primary);
+  }
+  .chap-list { display: flex; flex-direction: column; gap: 11px; }
+  .chap-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--primary);
+    border-radius: 15px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    box-shadow: var(--shadow);
+  }
+  .chap-card.soon { opacity: .65; border-left-color: var(--border); }
+  .chap-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted);
+  }
+
+  /* Chapter tabs (thumb-friendly horizontal bar) */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    white-space: nowrap; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Essentiel Brevet Box */
+  .essentiel-box {
+    background: var(--c-star-bg); border: 1.5px solid var(--c-act); border-radius: 15px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .essentiel-box h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--c-star); }
+  .essentiel-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .essentiel-box li { margin-bottom: 4px; }
+
+  /* Section & Accordions */
+  .sec-block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+    padding: 13px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .masked-title {
+    display: inline-block; background: var(--surface-2); border: 1px dashed var(--primary);
+    color: var(--primary); padding: 5px 10px; border-radius: 9px; cursor: pointer;
+    font-weight: 800; font-size: 13.5px;
+  }
+  .mini-acc {
+    border: 1px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 12px; background: var(--surface-2); margin-top: 10px; overflow: hidden;
+  }
+  .mini-acc.star-acc { border-left-color: #d97706; }
+  .mini-head {
+    padding: 11px 12px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; cursor: pointer; user-select: none;
+  }
+  .mini-body { padding: 0 12px 12px; display: none; }
+  .mini-acc.open .mini-body { display: block; }
+  .mini-chev { font-size: 12px; color: var(--muted); transition: transform .15s; }
+  .mini-acc.open .mini-chev { transform: rotate(180deg); }
+
+  .memo-box {
+    background: var(--c-act-bg); border-left: 4px solid var(--c-act);
+    padding: 9px 11px; border-radius: 9px; margin-top: 8px; font-size: 13px;
+  }
+  .trap-box {
+    background: var(--c-trap-bg); border-left: 4px solid var(--c-trap);
+    padding: 9px 11px; border-radius: 9px; margin-top: 8px; font-size: 13px;
+  }
+  .mini-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tool-panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px; margin-top: 8px; font-size: 13.5px;
+  }
+  .tool-panel.open { display: block; }
+
+  /* Express mode hides prose and exercise buttons */
+  body.express-mode .prose-text,
+  body.express-mode .mini-tools,
+  body.express-mode .tool-panel { display: none !important; }
+  body.express-mode .mini-body { display: block !important; }
+
+  .blank {
+    display: inline-block; min-width: 68px; padding: 1px 7px; margin: 0 2px;
+    border-bottom: 2px solid var(--primary); font-weight: 700; color: var(--primary);
+    cursor: pointer; text-align: center;
+  }
+  .blank.filled { background: var(--c-def-bg); color: var(--c-def); border-color: var(--c-def); border-radius: 6px; }
+  .chip {
+    display: inline-block; padding: 6px 11px; margin: 5px 5px 0 0; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .chip.used { opacity: .35; pointer-events: none; }
+
+  /* Soft dark-mode friendly SVG wrapper + click-to-zoom */
+  .svg-wrap {
+    margin-top: 10px; padding: 8px; background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 12px; overflow-x: auto; text-align: center; cursor: zoom-in;
+  }
+  body.dark .svg-wrap { background: #e2e8f0; filter: brightness(0.92) contrast(1.03); }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .svg-hint { font-size: 11px; color: #475569; margin-top: 4px; text-align: right; font-weight: 600; }
+
+  #svgModal {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(11, 18, 32, 0.94); padding: 14px;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #svgModal.open { display: flex; }
+  #svgModalBox {
+    background: #f8fafc; border-radius: 14px; padding: 12px;
+    width: 100%; max-width: 960px; max-height: 82vh; overflow: auto;
+  }
+  #svgModalBox svg { width: 100%; height: auto; min-width: 560px; display: block; }
+
+  textarea {
+    width: 100%; min-height: 74px; padding: 9px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px;
+  }
+  .fc-card {
+    min-height: 195px; border-radius: 18px; border: 1.5px solid var(--border);
+    background: var(--surface-2); padding: 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; cursor: pointer;
+    margin: 12px 0;
+  }
+  .qcm-opt {
+    display: block; width: 100%; text-align: left; padding: 11px 13px; margin: 7px 0;
+    border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: 14px; cursor: pointer;
+  }
+  .qcm-opt.good { background: var(--c-def-bg); border-color: var(--c-def); color: var(--c-def); font-weight: 700; }
+  .qcm-opt.bad { background: var(--c-trap-bg); border-color: var(--c-trap); color: var(--c-trap); }
+  .order-item {
+    padding: 10px 12px; margin: 7px 0; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface-2); cursor: pointer; font-weight: 600; font-size: 13.5px;
+  }
+  .order-item.picked { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .tl-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date { min-width: 108px; font-weight: 800; color: var(--c-date); font-size: 12.5px; }
+  .bottom-nav {
+    display: flex; justify-content: space-between; gap: 10px; margin-top: 18px;
+  }
+  .bottom-nav button { flex: 1; }
+  select, input[type="range"] {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 13.5px;
+  }
+  .fiche-ul { margin: 4px 0 8px; padding-left: 18px; }
+  .fiche-ul li { margin-bottom: 5px; line-height: 1.45; }
+
+  #xpToast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #0f172a; color: #fde68a; padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; z-index: 1200; opacity: 0; pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .25s ease, opacity .25s ease;
+  }
+  #xpToast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+
+  .filter-bar {
+    display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+  }
+  .search-inp {
+    width: 100%; padding: 10px 13px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 14px; font-family: inherit;
+  }
+  .search-inp:focus { outline: none; border-color: var(--primary); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+
+/* === VIDÉOS BILAN YOUTUBE (LECTEUR POP-UP INTÉGRÉ) === */
+.yt-box { margin-top: 16px; padding: 14px; border-radius: 15px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+.yt-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.yt-box-title { font-size: 14px; font-weight: 800; color: var(--text); }
+.yt-net-badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: rgba(220,38,38,.12); color: #dc2626; }
+.yt-net-badge.online { background: rgba(22,163,74,.12); color: #16a34a; }
+.yt-list { display: flex; flex-direction: column; gap: 8px; }
+.yt-link { width: 100%; text-align: left; font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); transition: transform .12s ease, opacity .15s ease; }
+.yt-link:active { transform: scale(.985); }
+.yt-link-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.yt-play { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: #dc2626; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
+.yt-info { min-width: 0; }
+.yt-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+.yt-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.yt-arrow { flex-shrink: 0; font-size: 12px; color: var(--primary); font-weight: 800; white-space: nowrap; }
+.yt-link.yt-offline { opacity: .48; pointer-events: none; filter: grayscale(1); }
+
+/* Modale lecteur vidéo YouTube */
+#ytModal {
+  display: none; position: fixed; inset: 0; z-index: 1100;
+  background: rgba(11, 18, 32, 0.94); padding: 14px;
+  align-items: center; justify-content: center; flex-direction: column;
+}
+#ytModal.open { display: flex; }
+.yt-modal-card {
+  width: 100%; max-width: 780px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+.yt-modal-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border-bottom: 1px solid var(--border);
+}
+.yt-modal-title { font-size: 13.5px; font-weight: 800; line-height: 1.25; min-width: 0; }
+.yt-player-wrap {
+  position: relative; width: 100%; padding-top: 56.25%; background: #000;
+}
+.yt-player-wrap iframe, #ytPlayerHost {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+#ytPlayerFallback {
+  display: none; position: absolute; inset: 0; background: #0f172a; color: #f8fafc;
+  padding: 20px; text-align: center; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+#ytPlayerFallback.show { display: flex; }
+.yt-modal-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 9px 14px; font-size: 12px; color: var(--muted); background: var(--surface-2);
+}
+.yt-ext-link { color: var(--muted); text-decoration: underline; font-weight: 600; font-size: 11.5px; }
+
+
+  /* === NOTIONS CLIQUABLES : ESSENTIEL + ALLER PLUS LOIN + DÉFINITIONS + LOIS === */
+  .ess-term {
+    cursor: pointer;
+    border-bottom: 1.8px dotted var(--primary);
+    border-radius: 3px;
+    padding: 0 2px;
+    transition: background .15s ease;
+  }
+  .ess-term:hover, .ess-term:active { background: var(--primary-soft); }
+  .deep-term {
+    cursor: pointer;
+    border-bottom: 1.8px dashed var(--c-date);
+    border-radius: 3px;
+    padding: 0 2px;
+    transition: background .15s ease;
+  }
+  .deep-term:hover, .deep-term:active { background: var(--c-date-bg); }
+  .def-term {
+    cursor: pointer;
+    border-bottom: 1.7px solid var(--c-def);
+    border-radius: 3px;
+    padding: 0 2px;
+    transition: background .15s ease;
+  }
+  .def-term:hover, .def-term:active { background: var(--c-def-bg); }
+  .loi-term {
+    cursor: pointer;
+    border-bottom: 1.8px dotted #7c3aed;
+    border-radius: 3px;
+    padding: 0 2px;
+    transition: background .15s ease;
+  }
+  .loi-term:hover, .loi-term:active { background: rgba(124, 58, 237, .14); }
+  .ess-hint {
+    font-size: 11.5px; color: var(--c-star); opacity: .9; margin: -4px 0 8px; font-weight: 600;
+    line-height: 1.4;
+  }
+  #notionModal {
+    display: none; position: fixed; inset: 0; z-index: 1150;
+    background: rgba(11, 18, 32, 0.84); padding: 16px;
+    align-items: center; justify-content: center; cursor: pointer;
+  }
+  #notionModal.open { display: flex; }
+  .notion-card {
+    width: 100%; max-width: 530px; max-height: 85vh; overflow-y: auto;
+    background: var(--surface); color: var(--text);
+    border: 1.5px solid var(--primary); border-radius: 18px; padding: 16px 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.48); text-align: left; cursor: default;
+  }
+  .notion-card.is-deep { border-color: var(--c-date); }
+  .notion-card.is-def { border-color: var(--c-def); }
+  .notion-card.is-loi { border-color: #7c3aed; }
+  .notion-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border);
+  }
+  .notion-title { font-size: 15.5px; font-weight: 800; color: var(--primary); flex: 1; }
+  .notion-card.is-deep .notion-title { color: var(--c-date); }
+  .notion-card.is-def .notion-title { color: var(--c-def); }
+  .notion-card.is-loi .notion-title { color: #7c3aed; }
+  body.dark .loi-term { border-bottom-color: #c4b5fd; }
+  body.dark .notion-card.is-loi { border-color: #c4b5fd; }
+  body.dark .notion-card.is-loi .notion-title { color: #c4b5fd; }
+  .notion-back {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .notion-close {
+    border: none; background: var(--surface-2); color: var(--muted);
+    width: 28px; height: 28px; border-radius: 8px; font-size: 14px; font-weight: 800;
+    cursor: pointer; flex-shrink: 0; display: grid; place-items: center;
+  }
+  .notion-sec { margin-top: 10px; font-size: 13.5px; line-height: 1.55; }
+  .notion-ex {
+    margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+    background: var(--c-date-bg); border-left: 3.5px solid var(--c-date); font-size: 13px;
+  }
+  .notion-exo {
+    margin-top: 10px; padding: 10px 11px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border); font-size: 13px;
+  }
+  .notion-rep {
+    display: none; margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: var(--c-def-bg); color: var(--c-def); font-size: 13px;
+  }
+  .notion-rep.show { display: block; }
+  .notion-wiki-row {
+    margin-top: 10px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+  }
+  .notion-foot {
+    margin-top: 12px; text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600;
+  }
+
+
+  /* === NOUVELLE CHARTE GRAPHIQUE UNIFIÉE : LECTURE ZEN & STRUCTURE COLORÉE === */
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    /* Couleurs de structure uniquement (Essentiel / Astuce / Piège) */
+    --st-ess-bg: #eef2ff;
+    --st-ess-border: #6366f1;
+    --st-ess-title: #3730a3;
+    --st-memo-bg: #ecfdf5;
+    --st-memo-border: #10b981;
+    --st-memo-title: #065f46;
+    --st-trap-bg: #fff1f2;
+    --st-trap-border: #f43f5e;
+    --st-trap-title: #9f1239;
+    --kw-bg: rgba(71, 85, 105, 0.09);
+    --kw-bg-hover: rgba(99, 102, 241, 0.16);
+  }
+  body.dark {
+    --bg: #0d1320;
+    --surface: #182234;
+    --surface-2: #111927;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #2a364c;
+    --st-ess-bg: rgba(99, 102, 241, 0.14);
+    --st-ess-border: #818cf8;
+    --st-ess-title: #c7d2fe;
+    --st-memo-bg: rgba(16, 185, 129, 0.12);
+    --st-memo-border: #34d399;
+    --st-memo-title: #6ee7b7;
+    --st-trap-bg: rgba(244, 63, 94, 0.12);
+    --st-trap-border: #fb7185;
+    --st-trap-title: #fda4af;
+    --kw-bg: rgba(148, 163, 184, 0.16);
+    --kw-bg-hover: rgba(129, 140, 248, 0.28);
+  }
+
+  body { line-height: 1.62; }
+
+  /* 1. Abandon des codes couleurs multicolores à l'intérieur des phrases du cours */
+  .prose-text .tag,
+  .fiche-ul .tag,
+  .essentiel-box .tag,
+  .memo-box .tag,
+  .trap-box .tag,
+  .notion-sec .tag {
+    display: inline;
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: inherit !important;
+    font-weight: 700;
+  }
+
+  /* 2. Suppression totale des soulignements sur les mots cliquables -> surlignage arrondi discret unifié */
+  .ess-term, .deep-term, .def-term, .bio-term {
+    border-bottom: none !important;
+    background: var(--kw-bg);
+    color: inherit;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-weight: 600;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .ess-term:hover, .ess-term:active,
+  .deep-term:hover, .deep-term:active,
+  .def-term:hover, .def-term:active,
+  .bio-term:hover, .bio-term:active {
+    background: var(--kw-bg-hover);
+  }
+  .hint-pill {
+    display: inline-block;
+    background: var(--kw-bg);
+    border-radius: 5px;
+    padding: 0 5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* 3. Code couleur dédié uniquement à la STRUCTURE de la leçon */
+  .essentiel-box {
+    background: var(--st-ess-bg);
+    border: 1px solid var(--st-ess-border);
+    border-left: 5px solid var(--st-ess-border);
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .essentiel-box h3 {
+    color: var(--st-ess-title);
+    margin: 0 0 8px;
+    font-size: 15px;
+  }
+  .ess-hint {
+    color: var(--muted);
+    opacity: 1;
+    margin: 0 0 10px;
+  }
+  .essentiel-box ul { line-height: 1.62; }
+  .essentiel-box li { margin-bottom: 7px; }
+
+  .sec-block {
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .mini-acc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid #64748b;
+    border-radius: 13px;
+    margin-top: 12px;
+  }
+  .mini-acc.star-acc {
+    border-left-color: var(--primary);
+  }
+  .mini-head {
+    background: var(--surface-2);
+    border-bottom: 1px solid transparent;
+  }
+  .mini-acc.open .mini-head {
+    border-bottom-color: var(--border);
+  }
+  .mini-body {
+    padding: 12px 14px 14px;
+  }
+  .fiche-ul li {
+    margin-bottom: 8px;
+    line-height: 1.62;
+  }
+
+  /* Encadré Astuce / Mémo -> Vert sauge doux */
+  .memo-box {
+    background: var(--st-memo-bg);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-left: 4px solid var(--st-memo-border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .memo-box strong { color: var(--st-memo-title); }
+
+  /* Encadré Piège -> Corail doux */
+  .trap-box {
+    background: var(--st-trap-bg);
+    border: 1px solid rgba(244, 63, 94, 0.22);
+    border-left: 4px solid var(--st-trap-border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+  .trap-box strong { color: var(--st-trap-title); }
+
+  /* Légende de structure sobre sur l'accueil de chaque matière */
+  .struct-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .st-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .st-pill.ess { background: var(--st-ess-bg); color: var(--st-ess-title); }
+  .st-pill.memo { background: var(--st-memo-bg); color: var(--st-memo-title); }
+  .st-pill.trap { background: var(--st-trap-bg); color: var(--st-trap-title); }
+  .st-pill.kw { background: var(--kw-bg); color: var(--text); }
+
+
+  /* === CALIBRATION TABLETTE ANDROID (marges réduites + texte agrandi) === */
+  @media (min-width: 768px) {
+    body { font-size: 17.5px; line-height: 1.62; }
+    header { padding: 12px 24px; }
+    .h-inner, main { max-width: 960px; width: 94%; }
+    main { margin: 18px auto; padding: 0 10px; }
+    .crumb { font-size: 15px; }
+    .btn { padding: 10px 16px; font-size: 15px; }
+    .btn.sm { padding: 8px 13px; font-size: 13.5px; }
+    .tab { padding: 11px 16px; font-size: 14.5px; }
+    .card, .sec-block, .essentiel-box, .yt-box { padding: 20px 24px; }
+    .chap-card { padding: 18px 20px; }
+    .essentiel-box h3 { font-size: 17.5px; }
+    .essentiel-box ul { font-size: 16.5px; line-height: 1.65; }
+    .essentiel-box li { margin-bottom: 8px; }
+    .ess-hint { font-size: 13.5px; }
+    .mini-head { padding: 14px 16px; }
+    .mini-head strong { font-size: 16.5px !important; }
+    .mini-body { padding: 0 16px 16px; }
+    .prose-text { font-size: 17px !important; line-height: 1.68; }
+    .fiche-ul li { margin-bottom: 9px; line-height: 1.65; }
+    .memo-box, .trap-box { padding: 13px 16px; font-size: 15.5px; line-height: 1.58; }
+    .tool-panel, .qcm-opt, .order-item { font-size: 16px; }
+    .qcm-opt { padding: 14px 16px; }
+    .fc-card { min-height: 230px; padding: 28px; font-size: 18px; }
+    .tl-date { min-width: 135px; font-size: 14.5px; }
+    .notion-card { max-width: 680px; padding: 22px 26px; }
+    .notion-title { font-size: 18.5px; }
+    .notion-sec, .notion-ex, .notion-exo, .notion-rep { font-size: 16px; }
+    .yt-title { font-size: 15.5px; }
+    .yt-meta { font-size: 13.5px; }
+  }
+  @media (min-width: 1100px) {
+    .h-inner, main { max-width: 1040px; }
+  }
+
+
+  /* === V33 : RÉGLAGE TAILLE TEXTE (A-/A+) & BOUTON HAUT DE PAGE === */
+  .h-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .font-btn {
+    width: 34px !important;
+    height: 36px !important;
+    font-size: 12.5px !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .font-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  main {
+    zoom: var(--font-scale, 1);
+  }
+  .notion-card {
+    zoom: var(--font-scale, 1);
+  }
+  #scrollTopBtn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+  }
+  body.dark #scrollTopBtn {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
+  }
+  #scrollTopBtn.show {
+    opacity: 0.94;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #scrollTopBtn:active {
+    transform: scale(0.92);
+  }
+  @media (min-width: 768px) {
+    .font-btn { width: 38px !important; height: 38px !important; font-size: 13.5px !important; }
+    #scrollTopBtn { right: 26px; bottom: 26px; width: 48px; height: 48px; font-size: 22px; }
+  }
+
+
+  /* === V34 : UNIFICATION TOTALE DES ZONES CLIQUABLES, MODALES & BADGES === */
+
+  /* 1. Toutes les 9 classes de mots cliquables (cours + cascade dans les modales, clair & sombre) */
+  .ess-term, .deep-term, .def-term, .bio-term,
+  .loi-term, .lit-term, .lieu-term, .math-term, .sci-term,
+  body.dark .ess-term, body.dark .deep-term, body.dark .def-term, body.dark .bio-term,
+  body.dark .loi-term, body.dark .lit-term, body.dark .lieu-term, body.dark .math-term, body.dark .sci-term {
+    border-bottom: none !important;
+    border-bottom-color: transparent !important;
+    background: var(--kw-bg) !important;
+    color: inherit !important;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-weight: 600;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .ess-term:hover, .ess-term:active,
+  .deep-term:hover, .deep-term:active,
+  .def-term:hover, .def-term:active,
+  .bio-term:hover, .bio-term:active,
+  .loi-term:hover, .loi-term:active,
+  .lit-term:hover, .lit-term:active,
+  .lieu-term:hover, .lieu-term:active,
+  .math-term:hover, .math-term:active,
+  .sci-term:hover, .sci-term:active {
+    background: var(--kw-bg-hover) !important;
+  }
+  /* Contraste doux pour les mots cliquables imbriqués dans un encadré Exemple */
+  .notion-ex .ess-term, .notion-ex .deep-term, .notion-ex .def-term, .notion-ex .bio-term,
+  .notion-ex .loi-term, .notion-ex .lit-term, .notion-ex .lieu-term, .notion-ex .math-term, .notion-ex .sci-term {
+    background: rgba(99, 102, 241, 0.15) !important;
+  }
+  body.dark .notion-ex .ess-term, body.dark .notion-ex .deep-term, body.dark .notion-ex .def-term, body.dark .notion-ex .bio-term,
+  body.dark .notion-ex .loi-term, body.dark .notion-ex .lit-term, body.dark .notion-ex .lieu-term, body.dark .notion-ex .math-term, body.dark .notion-ex .sci-term {
+    background: rgba(129, 140, 248, 0.25) !important;
+  }
+
+  /* 2. Fenêtres de définition (.notion-card) harmonisées sur la charte de structure */
+  .notion-card,
+  .notion-card.is-deep, .notion-card.is-def, .notion-card.is-bio,
+  .notion-card.is-loi, .notion-card.is-lit, .notion-card.is-lieu,
+  .notion-card.is-math, .notion-card.is-sci,
+  body.dark .notion-card,
+  body.dark .notion-card.is-deep, body.dark .notion-card.is-def, body.dark .notion-card.is-bio,
+  body.dark .notion-card.is-loi, body.dark .notion-card.is-lit, body.dark .notion-card.is-lieu,
+  body.dark .notion-card.is-math, body.dark .notion-card.is-sci {
+    border: 1.5px solid var(--border) !important;
+    border-top: 4px solid var(--primary) !important;
+  }
+  .notion-card .notion-title,
+  .notion-card.is-deep .notion-title, .notion-card.is-def .notion-title, .notion-card.is-bio .notion-title,
+  .notion-card.is-loi .notion-title, .notion-card.is-lit .notion-title, .notion-card.is-lieu .notion-title,
+  .notion-card.is-math .notion-title, .notion-card.is-sci .notion-title,
+  body.dark .notion-card .notion-title,
+  body.dark .notion-card.is-deep .notion-title, body.dark .notion-card.is-def .notion-title, body.dark .notion-card.is-bio .notion-title,
+  body.dark .notion-card.is-loi .notion-title, body.dark .notion-card.is-lit .notion-title, body.dark .notion-card.is-lieu .notion-title,
+  body.dark .notion-card.is-math .notion-title, body.dark .notion-card.is-sci .notion-title {
+    color: var(--primary) !important;
+  }
+  .notion-ex {
+    background: var(--st-ess-bg) !important;
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-left: 4px solid var(--st-ess-border) !important;
+    color: var(--text);
+  }
+  .notion-ex strong { color: var(--st-ess-title); }
+  .notion-rep {
+    background: var(--st-memo-bg) !important;
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-left: 3.5px solid var(--st-memo-border);
+    color: var(--st-memo-title) !important;
+  }
+
+  /* 3. Neutralisation des .tag résiduels dans les modales, flashcards, QCM, frises et exercices */
+  .notion-card .tag,
+  .fc-card .tag:not(.t-star),
+  .qcm-opt .tag,
+  .tl-item .tag,
+  .tool-panel .tag {
+    display: inline;
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: inherit !important;
+    font-weight: 700;
+  }
+
+  /* 4. Frise chronologique & badges d'interface (score, chapitre, incontournable) sur la teinte de la matière */
+  .tl-date {
+    color: var(--primary) !important;
+  }
+  .tag.t-date, .tag.t-act, .tag.t-star {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+</style>
+</head>
+<body>
+<div id="errBanner"></div>
+<header>
+  <div class="h-inner">
+    <div class="h-top">
+      <div class="crumb" id="crumbBar"></div>
+      <div class="h-actions"><button id="fontDecBtn" class="icon-btn font-btn" aria-label="Réduire le texte" title="Réduire le texte">A-</button><button id="fontIncBtn" class="icon-btn font-btn" aria-label="Agrandir le texte" title="Agrandir le texte">A+</button><button id="themeBtn" class="icon-btn" aria-label="Thème">🌙</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div id="svgModal" onclick="if(event.target===this)closeSvgZoom()">
+  <div style="width:100%;max-width:960px;display:flex;justify-content:flex-end;margin-bottom:8px;">
+    <button class="btn primary" onclick="closeSvgZoom()">✕ Fermer</button>
+  </div>
+  <div id="svgModalBox"></div>
+</div>
+
+
+<div id="ytModal" onclick="if(event.target===this)closeYtModal()">
+  <div class="yt-modal-card">
+    <div class="yt-modal-top">
+      <div class="yt-modal-title" id="ytModalTitle">🎬 Vidéo bilan</div>
+      <button class="btn sm primary" onclick="closeYtModal()">✕ Fermer</button>
+    </div>
+    <div class="yt-player-wrap">
+      <div id="ytPlayerHost"></div>
+      <div id="ytPlayerFallback">
+        <div style="font-size:14px;font-weight:700;" id="ytFallbackMsg">La lecture intégrée est bloquée pour cette vidéo.</div>
+        <a id="ytFallbackBtn" class="btn primary" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">▶ Ouvrir sur YouTube</a>
+      </div>
+    </div>
+    <div class="yt-modal-foot">
+      <span>✅ Fermeture automatique à la fin (+5 XP)</span>
+      <a id="ytExtLink" class="yt-ext-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>
+    </div>
+  </div>
+</div>
+
+<div id="notionModal" onclick="if(event.target===this)closeNotionModal()">
+  <div class="notion-card" id="notionCard" onclick="event.stopPropagation()"></div>
+</div>
+
+<script>
+window.onerror = function(msg) {
+  const b = document.getElementById('errBanner');
+  if (b) { b.style.display = 'block'; b.textContent = 'Erreur : ' + msg; }
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+const safeStorage = {
+  mem: {},
+  get(k) { try { return localStorage.getItem(k); } catch { return this.mem[k] || null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { this.mem[k] = v; } }
+};
+
+const SUBJ_TITLE = 'EMC';
+const SUBJ_ICON = '⚖️';
+const STORE_KEY = 'cap_brevet_emc_v2';
+const TAB5_LABEL = '⚖️ Cas pratiques';
+const TAB5_MODE = 'cases';
+const LEGEND = ['Bleu = Dates & Lois', 'Vert = Définitions', 'Ambre = Institutions', 'Rouge = Pièges'];
+
+function loadState() {
+  try { return Object.assign({ seen: {}, srs: {}, quiz: {}, activeSrs: {} }, JSON.parse(safeStorage.get(STORE_KEY) || '{}')); }
+  catch { return { seen: {}, srs: {}, quiz: {} }; }
+}
+let STATE = loadState();
+function saveState() { safeStorage.set(STORE_KEY, JSON.stringify(STATE)); }
+
+function addXP(pts, label) {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const d = Object.assign({ xp: 0, streak: 0, lastDay: '' }, JSON.parse(safeStorage.get('cap_brevet_xp_v1') || '{}'));
+    d.xp = (d.xp || 0) + pts;
+    if (d.lastDay !== today) {
+      const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      d.streak = (d.lastDay === yest) ? (d.streak || 0) + 1 : 1;
+      d.lastDay = today;
+    }
+    safeStorage.set('cap_brevet_xp_v1', JSON.stringify(d));
+    let t = document.getElementById('xpToast');
+    if (!t) { t = document.createElement('div'); t.id = 'xpToast'; document.body.appendChild(t); }
+    t.textContent = `+${pts} XP • ${label || 'Bien joué !'} 🔥`;
+    t.classList.add('show');
+    clearTimeout(window._xpTimer);
+    window._xpTimer = setTimeout(() => t.classList.remove('show'), 1900);
+  } catch {}
+}
+
+
+function getGlobalSettings() {
+  try { return Object.assign({ rate: 1.0, useLocalAI: false, aiUrl: 'http://localhost:8880/v1/audio/speech', aiVoice: 'ff_siwis' }, JSON.parse(safeStorage.get('cap_brevet_settings_v1') || '{}')); }
+  catch { return { rate: 1.0, useLocalAI: false, aiUrl: 'http://localhost:8880/v1/audio/speech', aiVoice: 'ff_siwis' }; }
+}
+
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+  safeStorage.set('cap_brevet_theme', dark ? 'dark' : 'light');
+}
+applyTheme(safeStorage.get('cap_brevet_theme') === 'dark');
+themeBtn.onclick = () => applyTheme(!document.body.classList.contains('dark'));
+
+window.openSvgZoom = function(el) {
+  const m = document.getElementById('svgModal'), b = document.getElementById('svgModalBox');
+  const svg = el.querySelector('svg');
+  if (!m || !b || !svg) return;
+  b.innerHTML = svg.outerHTML;
+  m.classList.add('open');
+};
+window.closeSvgZoom = function() { document.getElementById('svgModal').classList.remove('open'); };
+
+const SVGS = {
+  citoyennete: `<svg viewBox="0 0 680 225" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs><marker id="e-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4f46e5"/></marker></defs>
+    <rect width="680" height="225" rx="12" fill="#f8fafc"/>
+    <rect x="14" y="16" width="306" height="192" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="167" y="40" text-anchor="middle" font-weight="800" font-size="13" fill="#1d4ed8">CITOYENNETÉ FRANÇAISE</text>
+    <text x="28" y="68" font-size="11.5" fill="#1e293b">• Droits politiques : voter / être élu (18 ans)</text>
+    <text x="28" y="92" font-size="11.5" fill="#1e293b">• Droits civils : liberté d'expression, sûreté</text>
+    <text x="28" y="116" font-size="11.5" fill="#1e293b">• Devoirs : respecter les lois, impôts, JDC</text>
+    <text x="28" y="152" font-size="11" font-weight="700" fill="#15803d">Acquisition : Droit du sang, droit du sol,</text>
+    <text x="28" y="170" font-size="11" font-weight="700" fill="#15803d">naturalisation / mariage</text>
+
+    <line x1="322" y1="112" x2="356" y2="112" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#e-arr)"/>
+    <text x="339" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#4f46e5">+</text>
+
+    <rect x="360" y="16" width="306" height="192" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+    <text x="513" y="40" text-anchor="middle" font-weight="800" font-size="13" fill="#b45309">CITOYENNETÉ EUROPÉENNE</text>
+    <text x="374" y="68" font-size="11.5" font-weight="700" fill="#1d4ed8">• Traité de Maastricht (1992)</text>
+    <text x="374" y="94" font-size="11.5" fill="#1e293b">• S'ajoute à la nationalité (ne la remplace pas)</text>
+    <text x="374" y="118" font-size="11.5" fill="#1e293b">• Libre circulation &amp; résidence dans l'UE</text>
+    <text x="374" y="144" font-size="11.5" font-weight="700" fill="#15803d">• Vote : municipales &amp; européennes</text>
+    <text x="374" y="170" font-size="11.5" fill="#1e293b">• Protection consulaire hors de l'UE</text>
+  </svg>`,
+
+  pouvoirs: `<svg viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <rect width="680" height="235" rx="12" fill="#f8fafc"/>
+    <rect x="190" y="10" width="300" height="36" rx="9" fill="#4f46e5"/>
+    <text x="340" y="33" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">PEUPLE SOUVERAIN (Suffrage universel)</text>
+    <line x1="260" y1="46" x2="115" y2="80" stroke="#2563eb" stroke-width="2.2"/>
+    <line x1="340" y1="46" x2="340" y2="80" stroke="#15803d" stroke-width="2.2"/>
+
+    <rect x="14" y="82" width="206" height="140" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="117" y="104" text-anchor="middle" font-weight="800" font-size="12.5" fill="#1d4ed8">POUVOIR EXÉCUTIF</text>
+    <text x="26" y="128" font-size="11.5" fill="#1e293b">• Président (élu 5 ans)</text>
+    <text x="26" y="148" font-size="11.5" fill="#1e293b">• Premier ministre + Ministres</text>
+    <text x="26" y="176" font-size="11.5" font-weight="700" fill="#1d4ed8">Rôle : exécute les lois,</text>
+    <text x="26" y="194" font-size="11.5" font-weight="700" fill="#1d4ed8">conduit la politique.</text>
+
+    <rect x="237" y="82" width="206" height="140" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+    <text x="340" y="104" text-anchor="middle" font-weight="800" font-size="12.5" fill="#15803d">POUVOIR LÉGISLATIF</text>
+    <text x="249" y="128" font-size="11.5" fill="#1e293b">• Assemblée nat. (577 dép.)</text>
+    <text x="249" y="148" font-size="11.5" fill="#1e293b">• Sénat (348 sénateurs)</text>
+    <text x="249" y="176" font-size="11.5" font-weight="700" fill="#15803d">Rôle : débat, vote la loi,</text>
+    <text x="249" y="194" font-size="11.5" font-weight="700" fill="#15803d">contrôle le Gouvernement.</text>
+
+    <rect x="460" y="82" width="206" height="140" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+    <text x="563" y="104" text-anchor="middle" font-weight="800" font-size="12.5" fill="#b45309">POUVOIR JUDICIAIRE</text>
+    <text x="472" y="128" font-size="11.5" fill="#1e293b">• Juges &amp; magistrats</text>
+    <text x="472" y="148" font-size="11.5" fill="#1e293b">• Tribunaux (indépendants)</text>
+    <text x="472" y="176" font-size="11.5" font-weight="700" fill="#b45309">Rôle : fait respecter la loi</text>
+    <text x="472" y="194" font-size="11.5" font-weight="700" fill="#b45309">et sanctionne les délits.</text>
+  </svg>`,
+
+  loi: `<svg viewBox="0 0 680 165" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs><marker id="l-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4f46e5"/></marker></defs>
+    <rect width="680" height="165" rx="12" fill="#f8fafc"/>
+    <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">LES 5 ÉTAPES DE LA FABRICATION D'UNE LOI</text>
+
+    <rect x="8" y="36" width="118" height="112" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="67" y="56" text-anchor="middle" font-weight="800" font-size="11" fill="#1d4ed8">1. INITIATIVE</text>
+    <text x="67" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Projet de loi</text>
+    <text x="67" y="92" text-anchor="middle" font-size="9.5" fill="#475569">(Gouvernement)</text>
+    <text x="67" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Proposition</text>
+    <text x="67" y="128" text-anchor="middle" font-size="9.5" fill="#475569">(Parlement)</text>
+    <line x1="126" y1="92" x2="142" y2="92" stroke="#4f46e5" stroke-width="2" marker-end="url(#l-arr)"/>
+
+    <rect x="146" y="36" width="118" height="112" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <text x="205" y="56" text-anchor="middle" font-weight="800" font-size="11" fill="#15803d">2. EXAMEN</text>
+    <text x="205" y="84" text-anchor="middle" font-size="10.5" fill="#1e293b">Commission +</text>
+    <text x="205" y="102" text-anchor="middle" font-size="10.5" fill="#1e293b">débats &amp;</text>
+    <text x="205" y="120" text-anchor="middle" font-size="10.5" fill="#1e293b">amendements</text>
+    <line x1="264" y1="92" x2="280" y2="92" stroke="#4f46e5" stroke-width="2" marker-end="url(#l-arr)"/>
+
+    <rect x="284" y="36" width="118" height="112" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="343" y="56" text-anchor="middle" font-weight="800" font-size="11" fill="#b45309">3. NAVETTE</text>
+    <text x="343" y="84" text-anchor="middle" font-size="10.5" fill="#1e293b">Allers-retours</text>
+    <text x="343" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">AN ⇄ Sénat</text>
+    <text x="343" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">(AN = dernier mot)</text>
+    <line x1="402" y1="92" x2="418" y2="92" stroke="#4f46e5" stroke-width="2" marker-end="url(#l-arr)"/>
+
+    <rect x="422" y="36" width="118" height="112" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="481" y="56" text-anchor="middle" font-weight="800" font-size="11" fill="#6d28d9">4. CONTRÔLE</text>
+    <text x="481" y="86" text-anchor="middle" font-size="10.5" fill="#1e293b">Conseil</text>
+    <text x="481" y="104" text-anchor="middle" font-size="10.5" fill="#1e293b">constitutionnel</text>
+    <text x="481" y="124" text-anchor="middle" font-size="9.5" fill="#475569">(si saisi)</text>
+    <line x1="540" y1="92" x2="556" y2="92" stroke="#4f46e5" stroke-width="2" marker-end="url(#l-arr)"/>
+
+    <rect x="560" y="36" width="112" height="112" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="616" y="56" text-anchor="middle" font-weight="800" font-size="10.5" fill="#b91c1c">5. PROMULGATION</text>
+    <text x="616" y="84" text-anchor="middle" font-size="10.5" fill="#1e293b">Signature du</text>
+    <text x="616" y="102" text-anchor="middle" font-size="10.5" fill="#1e293b">Président +</text>
+    <text x="616" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">Journal officiel</text>
+  </svg>`,
+
+  justice: `<svg viewBox="0 0 680 195" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <rect width="680" height="195" rx="12" fill="#f8fafc"/>
+    <rect x="14" y="14" width="316" height="166" rx="11" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+    <text x="172" y="38" text-anchor="middle" font-weight="800" font-size="13.5" fill="#15803d">JUSTICE CIVILE</text>
+    <text x="28" y="66" font-size="11.5" fill="#1e293b">• Litiges entre particuliers (divorce, loyer, voisin)</text>
+    <text x="28" y="92" font-size="11.5" fill="#1e293b">• Tribunaux : Tribunal judiciaire, Prud'hommes</text>
+    <text x="28" y="120" font-size="11.5" font-weight="700" fill="#15803d">• But : réparer (dommages et intérêts)</text>
+    <text x="28" y="148" font-size="11" fill="#475569">Pas de peine de prison en justice civile.</text>
+
+    <rect x="350" y="14" width="316" height="166" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="508" y="38" text-anchor="middle" font-weight="800" font-size="13.5" fill="#b91c1c">JUSTICE PÉNALE</text>
+    <text x="364" y="66" font-size="11.5" fill="#1e293b">• Contravention → Tribunal de police</text>
+    <text x="364" y="92" font-size="11.5" fill="#1e293b">• Délit (vol) → Tribunal correctionnel</text>
+    <text x="364" y="118" font-size="11.5" fill="#1e293b">• Crime (meurtre) → Cour d'assises (jury)</text>
+    <text x="364" y="148" font-size="11.5" font-weight="700" fill="#b91c1c">• But : sanctionner (amende, TIG, prison)</text>
+  </svg>`,
+
+  info: `<svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <rect width="680" height="140" rx="12" fill="#f8fafc"/>
+    <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">RÉFLEXE Q-Q-C-R : VÉRIFIER UNE INFO EN 4 ÉTAPES</text>
+    <rect x="12" y="36" width="154" height="88" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="89" y="58" text-anchor="middle" font-weight="800" font-size="12" fill="#1d4ed8">1. QUI ?</text>
+    <text x="89" y="82" text-anchor="middle" font-size="11" fill="#1e293b">Auteur identifié ?</text>
+    <text x="89" y="100" text-anchor="middle" font-size="11" fill="#1e293b">Média fiable ?</text>
+
+    <rect x="179" y="36" width="154" height="88" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <text x="256" y="58" text-anchor="middle" font-weight="800" font-size="12" fill="#15803d">2. QUAND / OÙ ?</text>
+    <text x="256" y="82" text-anchor="middle" font-size="11" fill="#1e293b">Date réelle ?</text>
+    <text x="256" y="100" text-anchor="middle" font-size="11" fill="#1e293b">Image détournée ?</text>
+
+    <rect x="346" y="36" width="154" height="88" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="423" y="58" text-anchor="middle" font-weight="800" font-size="12" fill="#b45309">3. CROISER</text>
+    <text x="423" y="82" text-anchor="middle" font-size="11" fill="#1e293b">Au moins 2 sources</text>
+    <text x="423" y="100" text-anchor="middle" font-size="11" fill="#1e293b">indépendantes</text>
+
+    <rect x="513" y="36" width="154" height="88" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="590" y="58" text-anchor="middle" font-weight="800" font-size="12" fill="#b91c1c">4. RECUL</text>
+    <text x="590" y="82" text-anchor="middle" font-size="11" fill="#1e293b">Émotion forte ?</text>
+    <text x="590" y="100" text-anchor="middle" font-size="11" fill="#1e293b">Réfléchir avant partage</text>
+  </svg>`,
+
+  defense: `<svg viewBox="0 0 680 145" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs><marker id="d-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4f46e5"/></marker></defs>
+    <rect width="680" height="145" rx="12" fill="#f8fafc"/>
+    <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">LE PARCOURS DE CITOYENNETÉ EN 3 ÉTAPES</text>
+
+    <rect x="14" y="38" width="198" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="113" y="60" text-anchor="middle" font-weight="800" font-size="11.5" fill="#1d4ed8">1. COLLÈGE / LYCÉE</text>
+    <text x="113" y="84" text-anchor="middle" font-size="11.5" fill="#1e293b">Enseignement de Défense</text>
+    <text x="113" y="104" text-anchor="middle" font-size="10.5" fill="#475569">(3ème et 1ère en EMC)</text>
+    <line x1="212" y1="83" x2="236" y2="83" stroke="#4f46e5" stroke-width="2" marker-end="url(#d-arr)"/>
+
+    <rect x="240" y="38" width="198" height="90" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <text x="339" y="60" text-anchor="middle" font-weight="800" font-size="11.5" fill="#15803d">2. À 16 ANS</text>
+    <text x="339" y="84" text-anchor="middle" font-size="11.5" fill="#1e293b">Recensement en mairie</text>
+    <text x="339" y="104" text-anchor="middle" font-size="10.5" fill="#475569">(obligatoire filles &amp; garçons)</text>
+    <line x1="438" y1="83" x2="462" y2="83" stroke="#4f46e5" stroke-width="2" marker-end="url(#d-arr)"/>
+
+    <rect x="466" y="38" width="198" height="90" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="565" y="60" text-anchor="middle" font-weight="800" font-size="11.5" fill="#b45309">3. VERS 17-18 ANS</text>
+    <text x="565" y="84" text-anchor="middle" font-size="11.5" fill="#1e293b">JDC (Journée Défense)</text>
+    <text x="565" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Certificat → Bac / Permis</text>
+  </svg>`
+};
+const CHAPTERS = [
+  {
+    id: 'ch1', num: 1, icon: '🇫🇷',
+    shortTitle: 'République & Citoyenneté',
+    title: 'La République française, ses valeurs, ses principes et la citoyenneté',
+    summary: 'Valeurs, principes (art. 1er), symboles, laïcité (1905 / 2004) et citoyenneté française et européenne.',
+    essentiel: [
+      '<strong>3 valeurs ≠ 4 principes :</strong> les <strong>valeurs</strong> forment la devise (<em>Liberté, Égalité, Fraternité</em>) ; les <strong>4 principes</strong> (art. 1er, Constitution de 1958) sont : République <strong>indivisible, laïque, démocratique et sociale</strong> (mémo <em>I-L-D-S</em>).',
+      '<strong>5 symboles officiels :</strong> drapeau tricolore, <em>La Marseillaise</em>, 14 juillet, Marianne et la devise (attention : le coq gaulois n’est pas un symbole constitutionnel).',
+      '<strong>Laïcité (2 lois clés) :</strong> <strong>loi de 1905</strong> (séparation Églises/État → liberté de conscience + neutralité de l’État) et <strong>loi de 2004</strong> (interdiction des signes religieux ostensibles à l’école publique).',
+      '<strong>Nationalité &amp; citoyenneté :</strong> 3 voies d’acquisition (<strong>droit du sang, droit du sol, naturalisation/mariage</strong>) ; droits politiques pleins à 18 ans (voter, être élu) et devoirs (lois, impôts, JDC).',
+      '<strong>Citoyenneté européenne (Maastricht, 1992) :</strong> s’ajoute à la nationalité française (ne la remplace pas) → libre circulation, protection consulaire et vote aux <strong>municipales et européennes</strong> uniquement.'
+    ],
+    sections: [
+      {
+        title: '1. Valeurs, principes et symboles de la République',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Les 3 valeurs et les 4 principes constitutionnels',
+            text: `<ul class="fiche-ul">
+      <li><strong>3 <span class="tag t-def">valeurs</span> (devise)</strong> → <strong>Liberté, Égalité, Fraternité</strong>.</li>
+      <li><strong>4 <span class="tag t-def">principes</span></strong> (<span class="tag t-date">Constitution de 1958, art. 1er</span>) → République <strong>indivisible</strong> (mêmes lois partout), <strong>laïque</strong> (État neutre), <strong>démocratique</strong> (pouvoir au peuple) et <strong>sociale</strong> (solidarité, Sécurité sociale).</li>
+    </ul>`,
+            keywords: ['Liberté Égalité Fraternité', 'Article 1er 1958', 'Indivisible', 'Laïque', 'Démocratique', 'Sociale'],
+            memo: 'Astuce « I-L-D-S » : Indivisible, Laïque, Démocratique, Sociale (les 4 piliers de l’article 1er).',
+            trap: 'Ne pas confondre les VALEURS (la devise : Liberté, Égalité, Fraternité) et les PRINCIPES (article 1er : indivisible, laïque, démocratique, sociale).',
+            cloze: { template: 'Selon l’article 1er de la Constitution de [0], la France est une République [1], [2], démocratique et [3].', answers: ['1958', 'indivisible', 'laïque', 'sociale'] }
+          },
+          {
+            star: true,
+            title: 'La laïcité : liberté de conscience et neutralité de l’État',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-date">Loi du 9 décembre 1905</span> → séparation des Églises et de l'État.</li>
+      <li><span class="tag t-def">Laïcité</span> → garantit la <strong>liberté de conscience</strong> (croire ou ne pas croire) et la <strong>neutralité de l'État</strong> (aucun culte financé).</li>
+      <li><span class="tag t-date">Loi de 2004</span> → interdit les <strong>signes religieux ostensibles</strong> à l'école publique pour protéger les élèves.</li>
+    </ul>`,
+            keywords: ['Loi de 1905', 'Liberté de conscience', 'Neutralité de l’État', 'Loi de 2004', 'École publique'],
+            memo: '1905 = Séparation (État neutre) ; 2004 = École (pas de signes ostensibles).',
+            trap: 'La laïcité n’est PAS l’interdiction des religions : elle protège la liberté de croire ou de ne pas croire dans le respect de la loi.',
+            cloze: { template: 'La loi de [0] sépare les Églises et l’État : elle garantit la liberté de [1] et la [2] des services publics.', answers: ['1905', 'conscience', 'neutralité'] }
+          },
+          {
+            title: 'Les symboles de la République',
+            text: `<ul class="fiche-ul">
+      <li><strong>5 symboles officiels</strong> unissant les citoyens → <strong>drapeau tricolore</strong> (bleu, blanc, rouge), hymne national (<strong>La Marseillaise</strong>), fête nationale (<span class="tag t-date">14 juillet</span>), <strong>Marianne</strong> (mairies) et la <strong>devise</strong>.</li>
+    </ul>`,
+            keywords: ['Drapeau tricolore', 'La Marseillaise', '14 juillet', 'Marianne', 'Devise'],
+            memo: '5 symboles officiels : Drapeau, Hymne, Devise, Marianne, 14 juillet.',
+            trap: 'Le coq gaulois est un emblème sportif/culturel, mais PAS un symbole officiel inscrit dans la Constitution.',
+            cloze: { template: 'Les symboles officiels incluent le drapeau tricolore, [0] comme hymne national, la figure de [1] et le [2] comme fête nationale.', answers: ['La Marseillaise', 'Marianne', '14 juillet'] }
+          }
+        ]
+      },
+      {
+        title: '2. Citoyenneté française et citoyenneté européenne',
+        svg: 'citoyennete',
+        minis: [
+          {
+            title: 'Nationalité, droits et devoirs du citoyen',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-def">Nationalité française</span> → 3 voies : <strong>droit du sang</strong> (parent français), <strong>droit du sol</strong> (né et résidant en France), <strong>naturalisation</strong> / mariage.</li>
+      <li><strong>Droits du <span class="tag t-def">citoyen</span></strong> → voter et être élu (18 ans), liberté d'expression, sûreté.</li>
+      <li><strong>Devoirs &amp; vote</strong> → respecter les lois, payer l'<strong>impôt progressif</strong> (solidarité nationale), participer à la Défense (JDC) ; le vote est un droit et un devoir civique (distinguer <strong>vote blanc</strong>, <strong>vote nul</strong> et <strong>abstention</strong>).</li>
+      <li><strong>Vie démocratique</strong> → <strong>démocratie représentative</strong> (élire des représentants : députés, maires) complétée par la <strong>démocratie participative</strong> (pétition, référendum, budget participatif). La loi garantit la <strong>parité</strong> femmes-hommes ; en cas de <strong>discrimination</strong> ou d'atteinte aux droits, tout citoyen peut saisir gratuitement le <strong>Défenseur des droits</strong>.</li>
+    </ul>`,
+            keywords: ['Droit du sang', 'Droit du sol', 'Naturalisation', 'Droits politiques', 'Devoirs'],
+            memo: '3 voies pour la nationalité : Sang, Sol, Naturalisation.',
+            trap: 'Ne pas confondre NATIONALITÉ (lien juridique dès la naissance) et CITOYENNETÉ (droits politiques pleins à 18 ans).',
+            cloze: { template: 'On devient français par le droit du [0], le droit du [1] ou par [2]. À 18 ans, le citoyen obtient le droit de [3].', answers: ['sang', 'sol', 'naturalisation', 'voter'] }
+          },
+          {
+            star: true,
+            title: 'La citoyenneté européenne',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-date">Traité de Maastricht (1992)</span> → crée la <strong>citoyenneté européenne</strong> (s'ajoute à la nationalité sans la remplacer).</li>
+      <li><strong>Droits</strong> → <strong>libre circulation et résidence</strong> dans l'UE, vote aux élections <strong>municipales et européennes</strong>, protection consulaire hors UE.</li>
+    </ul>`,
+            keywords: ['Maastricht 1992', 'S’ajoute à la nationalité', 'Libre circulation', 'Municipales et européennes', 'Protection consulaire'],
+            memo: 'Citoyen UE = libre circulation + vote aux Municipales & Européennes (jamais à la présidentielle d’un autre pays !).',
+            trap: 'La citoyenneté européenne ne supprime PAS la nationalité française : elle s’y ajoute.',
+            cloze: { template: 'Instaurée par le traité de [0] en 1992, la citoyenneté européenne permet de voter aux élections [1] et [2] dans tout pays de l’UE.', answers: ['Maastricht', 'municipales', 'européennes'] }
+          }
+        ]
+      }
+    ],
+    flashcards: [
+      { id: 'c1f1', star: true, q: 'Quels sont les 4 principes de l’article 1er de la Constitution de 1958 ?', a: 'La France est une République indivisible, laïque, démocratique et sociale.' },
+      { id: 'c1f2', star: true, q: 'Quelle loi fonde la laïcité en France et que garantit-elle ?', a: 'La loi du 9 décembre 1905 (séparation des Églises et de l’État) : liberté de conscience et neutralité de l’État.' },
+      { id: 'c1f3', q: 'Que dit la loi de 2004 sur la laïcité à l’école ?', a: 'Elle interdit le port de signes ou tenues manifestant ostensiblement une appartenance religieuse dans les écoles, collèges et lycées publics.' },
+      { id: 'c1f4', q: 'Quelles sont les 3 façons d’acquérir la nationalité française ?', a: 'Le droit du sang (filiation), le droit du sol (naissance + résidence) et la naturalisation (ou mariage).' },
+      { id: 'c1f5', star: true, q: 'Quel traité crée la citoyenneté européenne et en quelle année ?', a: 'Le traité de Maastricht en 1992.' },
+      { id: 'c1f6', q: 'À quelles élections un citoyen européen résidant en France peut-il voter ?', a: 'Aux élections municipales et aux élections européennes uniquement.' }
+    ],
+    orderTask: {
+      prompt: 'Remets dans l’ordre chronologique ces grands textes fondateurs :',
+      steps: [
+        '1789 : Déclaration des droits de l’homme et du citoyen (DDHC)',
+        '1905 : Loi de séparation des Églises et de l’État (laïcité)',
+        '1958 : Constitution de la Ve République',
+        '1992 : Traité de Maastricht (citoyenneté européenne)',
+        '2004 : Loi sur les signes religieux ostensibles à l’école publique'
+      ]
+    },
+    quiz: [
+      { q: 'Lequel de ces éléments est un PRINCIPE de l’article 1er (et non une valeur de la devise) ?', opts: ['La fraternité', 'La laïcité', 'La liberté', 'L’égalité'], ans: 1, exp: 'Les valeurs sont Liberté, Égalité, Fraternité. Les principes : indivisible, laïque, démocratique, sociale.' },
+      { q: 'La citoyenneté européenne permet à un Allemand vivant à Metz de voter :', opts: ['À la présidentielle française', 'Aux élections législatives', 'Aux élections municipales et européennes', 'À aucune élection'], ans: 2, exp: 'Un citoyen de l’UE résidant en France vote aux municipales et aux européennes.' },
+      { q: 'Quel texte garantit la neutralité religieuse de l’État ?', opts: ['La loi de 1881', 'La loi de 1905', 'Le traité de Rome de 1957', 'La loi de 2013'], ans: 1, exp: 'La loi du 9 décembre 1905 sépare les Églises et l’État.' },
+      { q: 'Quelle est la différence entre le vote blanc et l’abstention ?', opts: ['Aucune différence', 'L’abstention consiste à ne pas aller voter ; le vote blanc consiste à voter avec une enveloppe vide pour refuser les candidats', 'Le vote blanc est interdit', 'L’abstention est comptée comme un vote pour le gagnant'], ans: 1, exp: 'Le vote blanc exprime un choix citoyen au bureau de vote (comptabilisé à part), contrairement à l’abstention.' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Signe religieux au collège', sit: 'Un élève de 3ème affirme que la laïcité lui interdit d’avoir une religion.', rep: 'C’est faux. Selon la loi de 1905, la laïcité garantit la liberté de conscience (croire ou ne pas croire). En revanche, dans un collège public, la loi de 2004 interdit les signes religieux ostensibles pour préserver la neutralité.' },
+      { title: 'Cas 2 : Vote d’une résidente italienne', sit: 'Clara, de nationalité italienne, vit en France depuis 5 ans. Peut-elle voter à la présidentielle ?', rep: 'Non. Grâce au traité de Maastricht (1992), elle est citoyenne européenne et peut voter aux élections municipales et européennes en France, mais la présidentielle est réservée aux citoyens français.' },
+      { title: 'Cas 3 : Solidarité nationale', sit: 'Pourquoi un citoyen doit-il payer des impôts même s’il n’utilise pas certains services publics ?', rep: 'C’est le principe de République sociale et la valeur de Fraternité (article 1er, Constitution de 1958) : l’impôt finance les services publics accessibles à tous.' }
+    ]
+  },
+  {
+    id: 'ch2', num: 2, icon: '🏛️',
+    shortTitle: 'Institutions & Justice',
+    title: 'Les institutions de la Ve République, la loi et la justice',
+    summary: 'Séparation des 3 pouvoirs, Président & Gouvernement, projet/proposition de loi, navette parlementaire, justice civile et pénale.',
+    essentiel: [
+      '<strong>3 pouvoirs séparés :</strong> Exécutif (Président + Gouvernement), Législatif (Parlement : Assemblée + Sénat), Judiciaire (Juges indépendants).',
+      '<strong>Fabrication de la loi :</strong> Projet (Gouvernement) ou Proposition (Parlement) → débats → <strong>navette</strong> AN ⇄ Sénat (AN = dernier mot) → <strong>promulgation</strong> par le Président.',
+      '<strong>Justice civile</strong> (litiges entre particuliers, réparer) ≠ <strong>Justice pénale</strong> (sanctionner : Police → Correctionnel → Assises).',
+      '<strong>💡 Mémo clé :</strong> Exécutif = Élysée (Président) + Matignon (Premier ministre) → ils EXÉCUTENT les lois.',
+      '<strong>⚠️ Piège Brevet à éviter :</strong> Le Président ne vote PAS les lois ! Il les promulgue après leur vote par le Parlement.'
+    ],
+    sections: [
+      {
+        title: '1. La séparation des pouvoirs sous la Ve République',
+        svg: 'pouvoirs',
+        minis: [
+          {
+            star: true,
+            title: 'Le pouvoir exécutif : Président et Gouvernement',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-act">Président de la République</span> (<span class="tag t-date">Constitution de 1958</span>) → élu <strong>5 ans</strong> au suffrage universel direct, chef des armées, nomme le Premier ministre, promulgue les lois, peut dissoudre l'Assemblée.</li>
+      <li><span class="tag t-act">Gouvernement</span> (<span class="tag t-act">Premier ministre</span> + ministres) → conduit la politique de la Nation et <strong>exécute les lois</strong>.</li>
+      <li><strong>Décentralisation</strong> → l'État partage des compétences avec les <strong>collectivités territoriales</strong> : commune (écoles), département (collèges), région (lycées, TER).</li>
+    </ul>`,
+            keywords: ['Président 5 ans', 'Suffrage universel direct', 'Premier ministre', 'Gouvernement', 'Exécute les lois'],
+            memo: 'Exécutif = Élysée (Président) + Matignon (Premier ministre) → ils EXÉCUTENT les lois.',
+            trap: 'Le Président ne vote PAS les lois ! Il les promulgue après leur vote par le Parlement.',
+            cloze: { template: 'Le Président de la République est élu pour [0] ans au suffrage universel direct. Il nomme le [1], qui dirige le [2].', answers: ['5', 'Premier ministre', 'Gouvernement'] }
+          },
+          {
+            star: true,
+            title: 'Le pouvoir législatif : le Parlement et la fabrication de la loi',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-act">Parlement</span> (2 chambres) → <strong>Assemblée nationale</strong> (577 députés, 5 ans, suffrage direct) + <strong>Sénat</strong> (348 sénateurs, 6 ans, suffrage indirect).</li>
+      <li><strong>Initiative</strong> → <strong>projet de loi</strong> (Gouvernement) ou <strong>proposition de loi</strong> (Parlement).</li>
+      <li><strong>Parcours &amp; hiérarchie des normes</strong> → <span class="tag t-def">navette parlementaire</span> AN ⇄ Sénat (dernier mot à l'AN) → contrôle possible par le <strong>Conseil constitutionnel</strong> (vérifie la <strong>hiérarchie des normes</strong> : <strong>Constitution &gt; Lois &gt; Décrets</strong>) → <strong>promulgation</strong> par le Président au Journal officiel.</li>
+    </ul>`,
+            keywords: ['Assemblée nationale', 'Sénat', 'Projet de loi', 'Proposition de loi', 'Navette parlementaire', 'Promulgation'],
+            memo: 'PROjet = Premier ministre (Gouvernement) ; PROPOsition = Parlementaires (députés/sénateurs).',
+            trap: 'En cas de désaccord persistant entre députés et sénateurs, c’est toujours l’Assemblée nationale qui a le dernier mot.',
+            cloze: { template: 'Un texte déposé par le Gouvernement est un [0] de loi ; par un député, c’est une [1] de loi. Le texte circule entre l’Assemblée et le Sénat : c’est la [2] parlementaire.', answers: ['projet', 'proposition', 'navette'] }
+          }
+        ]
+      },
+      {
+        title: '2. Le parcours de la loi et la justice indépendante',
+        svg: 'loi',
+        minis: [
+          {
+            star: true,
+            title: 'Le pouvoir judiciaire : justice civile et justice pénale',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-def">Pouvoir judiciaire</span> → <strong>indépendant</strong> des pouvoirs exécutif et législatif.</li>
+      <li><strong>Justice civile</strong> → litiges entre particuliers (divorce, voisinage, contrat) → réparer (pas de prison).</li>
+      <li><strong>Justice pénale</strong> → infractions sanctionnées : <strong>contravention</strong> (tribunal de police), <strong>délit</strong> (tribunal correctionnel), <strong>crime</strong> (Cour d'assises avec jury).</li>
+      <li><strong>Garanties</strong> → <span class="tag t-def">présomption d'innocence</span> + droit à un avocat + droit de <strong>faire appel</strong> (<strong>Cour d'appel</strong>).</li>
+    </ul>`,
+            keywords: ['Indépendance', 'Justice civile', 'Justice pénale', 'Contravention délit crime', 'Présomption d’innocence'],
+            memo: '3 niveaux au pénal : Police (contravention) → Correctionnel (délit) → Assises (crime).',
+            trap: 'Ne pas confondre justice CIVILE (réparer un litige entre citoyens) et justice PÉNALE (punir une infraction à la loi).',
+            cloze: { template: 'Un vol est un [0] jugé au tribunal [1]. Un meurtre est un [2] jugé devant la Cour d’[3].', answers: ['délit', 'correctionnel', 'crime', 'assises'] }
+          }
+        ]
+      },
+      {
+        title: '3. Justice civile vs pénale & justice des mineurs',
+        svg: 'justice',
+        minis: [
+          {
+            title: 'La justice des mineurs',
+            text: `<ul class="fiche-ul">
+      <li><strong>Acteurs</strong> → juge des enfants et tribunal pour enfants.</li>
+      <li><strong>Principe</strong> → privilégier l'<strong>éducation</strong> et la <strong>réinsertion</strong> avant la sanction (sanctions pénales possibles selon l'âge et la gravité).</li>
+    </ul>`,
+            keywords: ['Juge des enfants', 'Éducation prioritaire', 'Réinsertion', 'Excuses de minorité'],
+            memo: 'Justice des mineurs = Éduquer d’abord, sanctionner si nécessaire.',
+            trap: 'Un mineur n’est PAS irresponsable : dès qu’il a le discernement, il peut être jugé.',
+            cloze: { template: 'La justice des mineurs fait appel au juge des [0] et privilégie les mesures [1] pour favoriser la [2].', answers: ['enfants', 'éducatives', 'réinsertion'] }
+          }
+        ]
+      }
+    ],
+    flashcards: [
+      { id: 'c2f1', star: true, q: 'Quelle est la différence entre un projet de loi et une proposition de loi ?', a: 'Un projet de loi vient du Gouvernement ; une proposition de loi vient des parlementaires (députés ou sénateurs).' },
+      { id: 'c2f2', star: true, q: 'Qu’est-ce que la navette parlementaire ?', a: 'Les allers-retours d’un texte de loi entre l’Assemblée nationale et le Sénat jusqu’à adoption dans les mêmes termes.' },
+      { id: 'c2f3', q: 'Qui a le dernier mot si l’Assemblée nationale et le Sénat ne sont pas d’accord ?', a: 'L’Assemblée nationale (élue au suffrage universel direct).' },
+      { id: 'c2f4', star: true, q: 'Qui promulgue la loi pour qu’elle entre en vigueur ?', a: 'Le Président de la République, qui la signe puis la publie au Journal officiel.' },
+      { id: 'c2f5', q: 'Quel tribunal juge un délit (ex : vol, violences) ?', a: 'Le tribunal correctionnel.' },
+      { id: 'c2f6', q: 'Qu’est-ce que la présomption d’innocence ?', a: 'Toute personne soupçonnée est considérée innocente tant que sa culpabilité n’a pas été prouvée par un tribunal.' }
+    ],
+    orderTask: {
+      prompt: 'Remets dans l’ordre les 5 étapes de la fabrication d’une loi :',
+      steps: [
+        '1. Initiative : dépôt d’un projet (Gouvernement) ou d’une proposition (Parlement)',
+        '2. Examen en commission, débats et amendements',
+        '3. Navette parlementaire entre l’Assemblée nationale et le Sénat',
+        '4. Vérification éventuelle par le Conseil constitutionnel',
+        '5. Promulgation par le Président et publication au Journal officiel'
+      ]
+    },
+    quiz: [
+      { q: 'Qui détient le pouvoir législatif en France ?', opts: ['Le Président seul', 'Le Parlement (Assemblée nationale + Sénat)', 'Les juges', 'Les maires'], ans: 1, exp: 'Le Parlement débat et vote les lois.' },
+      { q: 'Un texte de loi déposé par un député s’appelle :', opts: ['Un décret', 'Un projet de loi', 'Une proposition de loi', 'Une ordonnance'], ans: 2, exp: 'Proposition = Parlementaires ; Projet = Gouvernement.' },
+      { q: 'Un conflit de voisinage pour une haie trop haute relève de :', opts: ['La Cour d’assises', 'La justice civile', 'Le tribunal correctionnel', 'Le Conseil constitutionnel'], ans: 1, exp: 'Un litige entre particuliers sans infraction pénale relève de la justice civile.' },
+      { q: 'Quel est le rôle principal du Conseil constitutionnel ?', opts: ['Juger les crimes graves', 'Vérifier que les lois votées respectent la Constitution (hiérarchie des normes)', 'Nommer le Premier ministre', 'Voter le budget des communes'], ans: 1, exp: 'Le Conseil constitutionnel vérifie la conformité des lois à la Constitution et contrôle les grandes élections.' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Parcours d’une loi', sit: 'Des députés veulent voter une loi limitant l’usage des téléphones. Projet ou proposition ? Quelles étapes ?', rep: 'C’est une proposition de loi (députés). Elle est débattue/amendée, fait la navette AN ⇄ Sénat, peut être vérifiée par le Conseil constitutionnel, puis est promulguée par le Président et publiée au Journal officiel.' },
+      { title: 'Cas 2 : Séparation des pouvoirs', sit: 'Un ministre peut-il ordonner à un juge de condamner un prévenu ?', rep: 'Non ! La séparation des pouvoirs (Montesquieu) garantit l’indépendance du pouvoir judiciaire face à l’exécutif.' },
+      { title: 'Cas 3 : Accusation sur les réseaux', sit: 'Un suspect filmé est traité de « coupable » en ligne avant son procès. Quel principe est violé ?', rep: 'La présomption d’innocence : tant qu’un tribunal n’a pas rendu de jugement définitif, la personne est présumée innocente.' }
+    ]
+  },
+  {
+    id: 'ch3', num: 3, icon: '🗞️',
+    shortTitle: 'Médias & Esprit critique',
+    title: 'L’information, les médias et l’esprit critique en démocratie',
+    summary: 'Liberté de la presse (1881), pluralisme, limites légales, infox, algorithmes et vérification en 4 étapes.',
+    essentiel: [
+      '<strong>Liberté de la presse :</strong> garantie par la <strong>DDHC (1789, art. 11)</strong> et la <strong>loi de 1881</strong>.',
+      '<strong>Limites légales :</strong> diffamation, injure, incitation à la haine et apologie du terrorisme sont punies par la loi.',
+      '<strong>Esprit critique (Q-Q-C-R) :</strong> vérifier Qui parle, Quand/Où, Croiser au moins 2 sources fiables, prendre du Recul face aux algorithmes.',
+      '<strong>💡 Mémo clé :</strong> 1881 = Liberté de la presse. Liberté d’expression ≠ droit de tout dire (haine, injure, diffamation interdites).',
+      '<strong>⚠️ Piège Brevet à éviter :</strong> Critiquer une idée est autorisé ; attaquer ou inciter à la haine contre des personnes est un DÉLIT.'
+    ],
+    sections: [
+      {
+        title: '1. Liberté d’expression, presse et pluralisme',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Liberté de la presse et ses limites légales',
+            text: `<ul class="fiche-ul">
+      <li><strong>Textes fondateurs</strong> → <span class="tag t-date">DDHC de 1789 (art. 11)</span> + <span class="tag t-date">loi du 29 juillet 1881</span> (liberté de la presse).</li>
+      <li><span class="tag t-def">Pluralisme des médias</span> → diversité des opinions, indispensable en démocratie.</li>
+      <li><span class="tag t-trap">Limites légales</span> → diffamation, injure, incitation à la haine/racisme, apologie du terrorisme et <strong>cyberharcèlement</strong> (numéro gratuit <strong>3018</strong> ; <strong>pseudonymat</strong> ≠ anonymat) sont punis. Respecter aussi le <strong>droit à l'image</strong> et les données personnelles (<strong>RGPD / CNIL</strong>).</li>
+    </ul>`,
+            keywords: ['DDHC 1789 art. 11', 'Loi de 1881', 'Pluralisme', 'Limites légales', 'Diffamation et haine'],
+            memo: '1881 = Liberté de la presse. Liberté d’expression ≠ droit de tout dire (haine, injure, diffamation interdites).',
+            trap: 'Critiquer une idée est autorisé ; attaquer ou inciter à la haine contre des personnes est un DÉLIT.',
+            cloze: { template: 'La liberté de la presse est établie par la loi de [0]. En démocratie, le [1] garantit la diversité des opinions, mais la [2] et l’incitation à la haine restent interdites.', answers: ['1881', 'pluralisme', 'diffamation'] }
+          }
+        ]
+      },
+      {
+        title: '2. Vérifier une information et résister aux infox',
+        svg: 'info',
+        minis: [
+          {
+            star: true,
+            title: 'Infox, algorithmes et bulles de filtres',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-def">Infox (fake news)</span> → fausse info fabriquée pour manipuler ou faire des clics.</li>
+      <li><strong>Réseaux sociaux</strong> → les <strong>algorithmes</strong> créent des <span class="tag t-def">bulles de filtres</span> (émotions fortes, biais de confirmation).</li>
+      <li><strong>Esprit critique</strong> → vérifier auteur, date, image et <strong>croiser au moins 2 sources fiables</strong>.</li>
+    </ul>`,
+            keywords: ['Infox / Fake news', 'Algorithmes', 'Bulle de filtres', 'Biais de confirmation', 'Croiser les sources'],
+            memo: 'Réflexe « Q-Q-C-R » : Qui parle ? Quand/Où ? Croiser les sources ? Recul face à l’émotion ?',
+            trap: 'La viralité (likes, vues) mesure l’émotion, JAMAIS la vérité d’une information.',
+            cloze: { template: 'Les [0] des réseaux sociaux peuvent enfermer dans une [1] de filtres. Avant de partager, il faut toujours [2] plusieurs sources indépendantes.', answers: ['algorithmes', 'bulle', 'croiser'] }
+          }
+        ]
+      }
+    ],
+    flashcards: [
+      { id: 'c3f1', star: true, q: 'Quelle loi garantit la liberté de la presse en France ?', a: 'La loi du 29 juillet 1881.' },
+      { id: 'c3f2', star: true, q: 'Citez 3 limites légales à la liberté d’expression en France.', a: 'La diffamation, l’injure publique, l’incitation à la haine/discrimination (et l’apologie du terrorisme).' },
+      { id: 'c3f3', q: 'Qu’est-ce que le pluralisme des médias ?', a: 'L’existence de plusieurs médias indépendants offrant des points de vue variés en démocratie.' },
+      { id: 'c3f4', q: 'Qu’est-ce qu’une bulle de filtres ?', a: 'L’enfermement d’un internaute dans des contenus similaires choisis par les algorithmes.' },
+      { id: 'c3f5', star: true, q: 'Quel est le numéro national gratuit et anonyme contre le cyberharcèlement ?', a: 'Le 3018 (disponible par téléphone et application pour aider les victimes et faire supprimer des contenus).' },
+      { id: 'c3f6', q: 'Pourquoi le pseudonymat sur les réseaux sociaux ne garantit-il pas l’impunité ?', a: 'Parce que pseudonymat ≠ anonymat : en cas d’injure, diffamation ou cyberharcèlement, la justice peut retrouver l’auteur via son adresse IP.' }
+    ],
+    orderTask: {
+      prompt: 'Remets dans l’ordre les 4 étapes pour vérifier une information virale :',
+      steps: [
+        '1. Identifier la source : qui est l’auteur ou le média ?',
+        '2. Vérifier le contexte : date exacte, lieu et origine de l’image',
+        '3. Croiser l’information avec au moins deux médias fiables indépendants',
+        '4. Prendre du recul sur l’émotion avant de partager'
+      ]
+    },
+    quiz: [
+      { q: 'Quelle loi fonde la liberté de la presse en France ?', opts: ['Loi de 1881', 'Loi de 1905', 'Loi de 1958', 'Loi de 2004'], ans: 0, exp: 'La loi du 29 juillet 1881 garantit la liberté de la presse.' },
+      { q: 'Quel est le meilleur réflexe face à une vidéo choquante en ligne ?', opts: ['La partager vite', 'Vérifier la date, l’auteur et croiser avec d’autres sources', 'Regarder le nombre de likes', 'Lire uniquement les commentaires'], ans: 1, exp: 'Il faut toujours vérifier la source, la date et croiser l’information.' },
+      { q: 'Quel numéro national gratuit peut-on appeler en cas de cyberharcèlement ?', opts: ['Le 15', 'Le 3018', 'Le 112', 'Le 18'], ans: 1, exp: 'Le 3018 est le numéro national gratuit, anonyme et confidentiel dédié aux victimes de harcèlement et cyberharcèlement.' },
+      { q: 'A-t-on le droit de publier sur les réseaux sociaux la photo d’un camarade sans son accord ?', opts: ['Oui, si c’est drôle', 'Non, cela viole le droit à l’image', 'Oui, si on utilise un pseudonyme', 'Oui, uniquement le week-end'], ans: 1, exp: 'Toute personne dispose d’un droit à l’image : diffuser sa photo sans autorisation est interdit par la loi.' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Rumeur virale au collège', sit: 'Une capture d’écran annonce que le Brevet est annulé. Comment vérifier en 2 minutes ?', rep: 'Vérifier sur le site officiel du ministère de l’Éducation nationale, contrôler la date et croiser avec au moins deux grands médias fiables avant tout partage.' },
+      { title: 'Cas 2 : Insultes sous pseudonyme', sit: 'Un internaute affirme que la liberté d’expression l’autorise à insulter sous pseudo.', rep: 'Faux : l’injure, la diffamation et le cyberharcèlement sont des délits punis par la justice pénale même sous pseudonyme.' },
+      { title: 'Cas 3 : Rôle du pluralisme', sit: 'Que se passerait-il si tous les médias appartenaient au gouvernement ?', rep: 'Sans pluralisme ni contre-pouvoir, les citoyens ne pourraient plus se forger d’opinion libre pour voter : la démocratie serait menacée.' }
+    ]
+  },
+  {
+    id: 'ch4', num: 4, icon: '🛡️',
+    shortTitle: 'Défense & Engagement',
+    title: 'La Défense nationale, la sécurité et l’engagement citoyen',
+    summary: 'Missions de la Défense globale, dissuasion nucléaire, parcours de citoyenneté (16 ans, JDC) et engagement (loi 1901).',
+    essentiel: [
+      '<strong>Défense globale :</strong> militaire (Président = chef des armées, dissuasion nucléaire) + sécurité civile + cyberdéfense.',
+      '<strong>Parcours de citoyenneté (3 étapes) :</strong> Enseignement de défense → <strong>Recensement à 16 ans</strong> en mairie → <strong>JDC</strong> (certificat obligatoire pour bac/permis).',
+      '<strong>Engagement citoyen :</strong> associations (<strong>loi de 1901</strong>), syndicats, bénévolat, délégué de classe (possible dès le collège).',
+      '<strong>💡 Mémo clé :</strong> Défense globale = Militaire + Civile (secours/Vigipirate) + Cyber.',
+      '<strong>⚠️ Piège Brevet à éviter :</strong> La Défense nationale inclut la protection quotidienne (Vigipirate, cyberattaques, catastrophes), pas seulement la guerre.'
+    ],
+    sections: [
+      {
+        title: '1. La Défense nationale et le parcours de citoyenneté',
+        svg: 'defense',
+        minis: [
+          {
+            star: true,
+            title: 'Missions des armées et rôle du Président',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-def">Défense nationale</span> → protège territoire, population et intérêts ; participe à la paix (<strong>ONU, OTAN, UE</strong>).</li>
+      <li><span class="tag t-act">Président</span> → chef des armées, décide seul de la <strong>dissuasion nucléaire</strong>.</li>
+      <li><strong>Défense globale</strong> → militaire + sécurité civile (pompiers, Samu, Vigipirate) + cyberdéfense.</li>
+    </ul>`,
+            keywords: ['Chef des armées', 'Dissuasion nucléaire', 'Défense globale', 'ONU OTAN UE', 'Sécurité civile'],
+            memo: 'Défense globale = Militaire + Civile (secours/Vigipirate) + Cyber.',
+            trap: 'La Défense nationale inclut la protection quotidienne (Vigipirate, cyberattaques, catastrophes), pas seulement la guerre.',
+            cloze: { template: 'Le [0] de la République est le chef des armées. La défense repose notamment sur la [1] nucléaire et sur la sécurité [2] en cas de crise.', answers: ['Président', 'dissuasion', 'civile'] }
+          },
+          {
+            star: true,
+            title: 'Le parcours de citoyenneté (de 14 à 18 ans)',
+            text: `<ul class="fiche-ul">
+      <li><span class="tag t-date">1997</span> → suspension du service militaire obligatoire → remplacé par le <strong>parcours de citoyenneté</strong> (3 étapes) :</li>
+      <li><strong>1.</strong> Enseignement de défense (collège / lycée) → <strong>2.</strong> <strong>Recensement en mairie à 16 ans</strong> → <strong>3.</strong> <strong>JDC</strong> (17-18 ans, certificat obligatoire pour bac et permis).</li>
+    </ul>`,
+            keywords: ['Fin service militaire 1997', 'Enseignement de défense', 'Recensement 16 ans', 'JDC', 'Certificat obligatoire'],
+            memo: 'Parcours en 3 étapes : Collège (EMC) → 16 ans (Mairie) → 17-18 ans (JDC).',
+            trap: 'Le recensement à 16 ans et la JDC sont OBLIGATOIRES pour les filles comme pour les garçons.',
+            cloze: { template: 'À [0] ans, chaque jeune doit se faire recenser en [1], puis effectuer la [2] dont le certificat est exigé pour le bac ou le permis.', answers: ['16', 'mairie', 'JDC'] }
+          }
+        ]
+      },
+      {
+        title: '2. L’engagement citoyen au quotidien',
+        svg: null,
+        minis: [
+          {
+            title: 'Associations (loi 1901), bénévolat et syndicats',
+            text: `<ul class="fiche-ul">
+      <li><strong>S'engager autrement que par le vote</strong> → <strong>association</strong> (<span class="tag t-date">loi de 1901</span>), <strong>syndicat</strong> (défense des travailleurs), parti politique, délégué de classe, <strong>Service civique</strong> / jeunes sapeurs-pompiers.</li>
+      <li><strong>Effet</strong> → fait vivre la <strong>fraternité</strong> et la cohésion sociale.</li>
+    </ul>`,
+            keywords: ['Loi de 1901', 'Association', 'Bénévolat', 'Syndicat', 'Service civique'],
+            memo: 'Loi 1901 = Liberté d’association (à ne pas confondre avec 1905 = Laïcité).',
+            trap: 'Un mineur peut déjà s’engager (délégué, CVC, association, jeunes sapeurs-pompiers) avant 18 ans.',
+            cloze: { template: 'La liberté de créer une association est garantie par la loi de [0]. L’engagement bénévole fait vivre la valeur républicaine de [1].', answers: ['1901', 'fraternité'] }
+          }
+        ]
+      }
+    ],
+    flashcards: [
+      { id: 'c4f1', star: true, q: 'Quelles sont les 3 étapes du parcours de citoyenneté ?', a: '1) Enseignement de défense (collège/lycée), 2) Recensement en mairie à 16 ans, 3) Journée Défense et Citoyenneté (JDC).' },
+      { id: 'c4f2', star: true, q: 'Qui est le chef des armées en France ?', a: 'Le Président de la République (qui décide seul de la dissuasion nucléaire).' },
+      { id: 'c4f3', q: 'Quelle loi garantit la liberté d’association en France ?', a: 'La loi du 1er juillet 1901.' },
+      { id: 'c4f4', q: 'Pourquoi le certificat de JDC est-il indispensable ?', a: 'Il est obligatoire pour s’inscrire au baccalauréat, aux concours publics et au permis de conduire.' },
+      { id: 'c4f5', star: true, q: 'Cite 3 formes d’engagement citoyen possibles dès le collège.', a: 'Délégué de classe, membre du CVC (Conseil de la Vie Collégienne), éco-délégué, formation PSC1 ou bénévolat associatif.' },
+      { id: 'c4f6', q: 'Que signifie OPEX pour l’armée française ?', a: 'Opérations Extérieures : missions de l’armée hors de France pour maintenir la paix ou lutter contre le terrorisme (ONU, OTAN, UE).' }
+    ],
+    orderTask: {
+      prompt: 'Remets dans l’ordre les 3 étapes du parcours de citoyenneté :',
+      steps: [
+        '1. Enseignement de défense au collège (3ème) et au lycée',
+        '2. Recensement obligatoire en mairie à l’âge de 16 ans',
+        '3. Participation à la JDC et remise du certificat'
+      ]
+    },
+    quiz: [
+      { q: 'À quel âge le recensement citoyen en mairie est-il obligatoire ?', opts: ['14 ans', '16 ans', '18 ans', '21 ans'], ans: 1, exp: 'Le recensement en mairie s’effectue dans les 3 mois suivant le 16e anniversaire.' },
+      { q: 'Quelle loi encadre la création des associations en France ?', opts: ['Loi de 1881', 'Loi de 1901', 'Loi de 1905', 'Loi de 1958'], ans: 1, exp: 'La loi du 1er juillet 1901 fonde la liberté d’association.' },
+      { q: 'Qui décide seul de l’emploi éventuel de la dissuasion nucléaire en France ?', opts: ['Le Premier ministre', 'Le Président de la République (chef des armées)', 'Le Sénat', 'Le maire'], ans: 1, exp: 'Chef des armées selon la Constitution de 1958, le Président détient seul le pouvoir d’engager la force nucléaire.' },
+      { q: 'Quelle instance permet aux collégiens de proposer des projets concrets pour améliorer la vie de leur établissement ?', opts: ['Le Conseil constitutionnel', 'Le CVC (Conseil de la Vie Collégienne)', 'La Cour d’assises', 'L’OTAN'], ans: 1, exp: 'Le CVC, les délégués de classe et les éco-délégués permettent de s’engager dès le collège.' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Oubli du recensement', sit: 'Léo a 17 ans et veut passer le permis, mais il ne s’est pas fait recenser à 16 ans.', rep: 'Il doit régulariser en mairie pour être convoqué à la JDC. Sans certificat de JDC, l’inscription au permis et au bac est bloquée.' },
+      { title: 'Cas 2 : S’engager dès la 3ème', sit: 'Un élève pense qu’il faut attendre 18 ans pour être un citoyen engagé.', rep: 'Faux : on peut s’engager dès le collège (délégué, CVC, jeunes sapeurs-pompiers, bénévolat dans une association loi 1901).' },
+      { title: 'Cas 3 : Cyberattaque contre un hôpital', sit: 'En quoi une cyberattaque relève-t-elle de la Défense nationale ?', rep: 'La Défense nationale est globale : elle couvre le militaire, la sécurité civile et la cyberdéfense pour protéger les infrastructures vitales.' }
+    ]
+  }
+];
+
+let currentView = 'home', currentTab = 'fiche', expressMode = false;
+let homeFilter = 'all', homeQuery = '';
+let fcIndex = 0, fcFlipped = false, fcOnlyStar = false;
+let audioVoiceURI = '', audioRate = getGlobalSettings().rate || 1.0;
+let quizAnswers = {};
+
+function renderCrumb() {
+  const c = document.getElementById('crumbBar');
+  if (currentView === 'home') {
+    c.innerHTML = `<a href="./index.html">🏠 Accueil</a><span>›</span><span class="cur">${SUBJ_ICON} ${SUBJ_TITLE}</span>`;
+  } else {
+    const ch = CHAPTERS.find(x => x.id === currentView);
+    c.innerHTML = `<a href="./index.html">🏠</a><span>›</span><button onclick="goHome()">${SUBJ_TITLE}</button><span>›</span><span class="cur">Ch. ${ch.num}</span>`;
+  }
+}
+
+window.goHome = function() {
+  stopAudio();
+  expressMode = false;
+  document.body.classList.remove('express-mode');
+  currentView = 'home';
+  renderCrumb();
+  renderHome();
+  window.scrollTo(0, 0);
+};
+
+window.openChapter = function(id, tab) {
+  stopAudio();
+  const ch = CHAPTERS.find(x => x.id === id);
+  if (!ch) return;
+  if (ch.ready === false) {
+    alert(`Chapitre ${ch.num} (« ${ch.shortTitle} ») : fiche bientôt prête. Tu peux déjà cocher « Vu en classe » !`);
+    return;
+  }
+  currentView = id;
+  currentTab = tab || 'fiche';
+  fcIndex = 0; fcFlipped = false; quizAnswers = {};
+  renderCrumb();
+  renderChapter();
+  window.scrollTo(0, 0);
+};
+
+window.toggleExpress = function() {
+  expressMode = !expressMode;
+  document.body.classList.toggle('express-mode', expressMode);
+  const btn = document.getElementById('expressBtn');
+  if (btn) {
+    btn.classList.toggle('express-on', expressMode);
+    btn.textContent = expressMode ? '⚡ Express ACTIF' : '⚡ Mode Express';
+  }
+};
+
+function countDue(ch) {
+  if (!ch.flashcards) return 0;
+  const now = Date.now();
+  return ch.flashcards.filter(f => !STATE.srs[f.id] || !STATE.srs[f.id].nextReview || STATE.srs[f.id].nextReview <= now).length;
+}
+
+window.toggleSeen = function(id, val) {
+  STATE.seen[id] = val;
+  saveState();
+  if (currentView === 'home') renderHome();
+};
+
+function renderHome() {
+  const app = document.getElementById('app');
+  const seenCount = CHAPTERS.filter(c => STATE.seen[c.id]).length;
+  const pct = Math.round((seenCount / CHAPTERS.length) * 100);
+  const totalDue = CHAPTERS.reduce((acc, c) => acc + countDue(c), 0);
+
+  let html = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;">${SUBJ_ICON} ${SUBJ_TITLE} — 3ème</h2>
+        <span style="font-size:12.5px;font-weight:700;color:var(--primary);">${seenCount}/${CHAPTERS.length} vus (${pct}%)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">
+        ${totalDue > 0 ? '🔁 <strong>' + totalDue + '</strong> flashcards à réviser aujourd’hui' : '✨ Toutes tes flashcards sont à jour'}
+      </div>
+      <div class="struct-legend">
+        <span class="st-pill ess">⭐ Essentiel</span>
+        <span class="st-pill memo">💡 Astuce</span>
+        <span class="st-pill trap">⚠️ Piège</span>
+        <span class="st-pill kw">Mot en relief = cliquable</span>
+      </div>
+    </div>
+  `;
+
+  html += `
+    <div class="filter-bar">
+      <input type="search" class="search-inp" id="chapSearch" placeholder="🔍 Chercher un chapitre, une notion, une formule…" value="${homeQuery.replace(/"/g,'&quot;')}" oninput="homeQuery=this.value;renderHome();const i=document.getElementById('chapSearch');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}">
+      <div class="filter-pills">
+        <button class="btn sm ${homeFilter==='all'?'primary':''}" onclick="homeFilter='all';renderHome()">Tous (${CHAPTERS.length})</button>
+        <button class="btn sm ${homeFilter==='todo'?'primary':''}" onclick="homeFilter='todo';renderHome()">À voir (${CHAPTERS.length - seenCount})</button>
+        <button class="btn sm ${homeFilter==='due'?'primary':''}" onclick="homeFilter='due';renderHome()">🔁 À réviser</button>
+      </div>
+    </div>
+  `;
+
+  const qNorm = normStr(homeQuery.trim());
+  const visibleChaps = CHAPTERS.filter(c => {
+    if (homeFilter === 'todo' && STATE.seen[c.id]) return false;
+    if (homeFilter === 'due' && countDue(c) === 0) return false;
+    if (qNorm) {
+      const hay = normStr(c.shortTitle + ' ' + c.title + ' ' + c.summary + ' ' + (c.theme || ''));
+      if (!hay.includes(qNorm)) return false;
+    }
+    return true;
+  });
+
+  if (!visibleChaps.length) {
+    html += `<div class="card" style="text-align:center;color:var(--muted);font-size:13.5px;">Aucun chapitre ne correspond à ce filtre. <br><button class="btn sm primary" style="margin-top:8px;" onclick="homeFilter='all';homeQuery='';renderHome()">Tout afficher</button></div>`;
+  }
+
+  const hasThemes = visibleChaps.some(c => c.theme);
+  const groups = hasThemes ? [...new Set(visibleChaps.map(c => c.theme))] : [null];
+
+  groups.forEach(th => {
+    if (th) html += `<div class="theme-title">${th}</div>`;
+    html += `<div class="chap-list">`;
+    visibleChaps.filter(c => !hasThemes || c.theme === th).forEach(c => {
+      const ready = c.ready !== false;
+      const isSeen = !!STATE.seen[c.id];
+      const due = countDue(c);
+      const qBest = STATE.quiz && STATE.quiz[c.id];
+      html += `
+        <div class="chap-card ${ready?'':'soon'}" onclick="openChapter('${c.id}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:21px;">${c.icon} <strong style="font-size:15px;">Ch. ${c.num} : ${c.shortTitle}</strong></span>
+            <label onclick="event.stopPropagation()" style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;flex-shrink:0;">
+              <input type="checkbox" ${isSeen?'checked':''} onchange="toggleSeen('${c.id}', this.checked)"> Vu
+            </label>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">${c.summary}</p>
+          <div class="chap-foot">
+            <span>${ready ? (qBest ? '🎯 QCM : ' + qBest.best + '/' + qBest.total : c.flashcards.length + ' cartes') : 'Bientôt prêt'}</span>
+            <strong style="color:${ready?'var(--primary)':'var(--muted)'};">${ready ? (due > 0 ? '🔁 ' + due + ' à revoir' : '✅ À jour') : 'À venir'}</strong>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+  app.innerHTML = html;
+}
+
+function renderChapter() {
+  const ch = CHAPTERS.find(c => c.id === currentView);
+  if (!ch) return goHome();
+  const app = document.getElementById('app');
+  const readyChaps = CHAPTERS.filter(c => c.ready !== false);
+  const pos = readyChaps.findIndex(c => c.id === ch.id);
+  const prev = pos > 0 ? readyChaps[pos - 1] : null;
+  const next = pos < readyChaps.length - 1 ? readyChaps[pos + 1] : null;
+
+  app.innerHTML = `
+    <div class="card" style="padding:13px 14px;">
+      <div style="font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;">Chapitre ${ch.num} • ${SUBJ_TITLE}</div>
+      <h2 style="margin:3px 0 10px;font-size:16.5px;">${ch.icon} ${ch.title}</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="expressBtn" class="btn sm ${expressMode?'express-on':''}" onclick="toggleExpress()">${expressMode?'⚡ Express ACTIF':'⚡ Mode Express'}</button>
+        <label style="font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" ${STATE.seen[ch.id]?'checked':''} onchange="toggleSeen('${ch.id}', this.checked)"> Vu en classe
+        </label>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab ${currentTab==='fiche'?'active':''}" onclick="switchTab('fiche')">📖 Fiche</button>
+      <button class="tab ${currentTab==='actif'?'active':''}" onclick="switchTab('actif')">🧠 Actif${countActiveDue(ch)>0?' ('+countActiveDue(ch)+')':''}</button>
+      <button class="tab ${currentTab==='audio'?'active':''}" onclick="switchTab('audio')">🎧 Audio</button>
+      <button class="tab ${currentTab==='flashcards'?'active':''}" onclick="switchTab('flashcards')">🃏 Cartes (${countDue(ch)})</button>
+      <button class="tab ${currentTab==='quiz'?'active':''}" onclick="switchTab('quiz')">✅ Ordre &amp; QCM</button>
+      <button class="tab ${currentTab==='tab5'?'active':''}" onclick="switchTab('tab5')">${TAB5_LABEL}</button>
+    </div>
+
+    <div id="tabBody"></div>
+
+    <div class="bottom-nav">
+      ${prev ? `<button class="btn" onclick="openChapter('${prev.id}')">← Ch. ${prev.num}</button>` : `<button class="btn" onclick="goHome()">🏠 Sommaire</button>`}
+      ${next ? `<button class="btn primary" onclick="openChapter('${next.id}')">Ch. ${next.num} →</button>` : `<button class="btn primary" onclick="goHome()">✅ Sommaire</button>`}
+    </div>
+  `;
+
+  if (currentTab === 'fiche') renderFiche(ch);
+  else if (currentTab === 'actif') renderActif(ch);
+  else if (currentTab === 'audio') renderAudio(ch);
+  else if (currentTab === 'flashcards') renderFlashcards(ch);
+  else if (currentTab === 'quiz') renderQuiz(ch);
+  else if (currentTab === 'tab5') renderTab5(ch);
+}
+
+window.switchTab = function(t) {
+  stopAudio();
+  currentTab = t;
+  renderChapter();
+};
+
+// ================= TAB 1: ESSENTIEL + ACCORDÉONS + CLOZE/RACONTER REPLIÉS =================
+const CHAPTER_VIDEOS = {"ch1": [{"t": "Valeurs, principes et symboles de la République", "c": "Julien Ferrand", "d": "4 min 20", "u": "https://www.youtube.com/watch?v=TCeKBklkSek"}, {"t": "Nationalité, citoyenneté française et européenne", "c": "Profluby", "d": "2 min 45", "u": "https://www.youtube.com/watch?v=1tUzRrl3IsU"}], "ch2": [{"t": "La France, une démocratie", "c": "Profluby", "d": "2 min 35", "u": "https://www.youtube.com/watch?v=BRGqNFfR-dQ"}, {"t": "La vie démocratique en France (institutions, loi)", "c": "Frédéric IFFRIG", "d": "7 min 00", "u": "https://www.youtube.com/watch?v=I1SzENmNF3Y"}], "ch3": [{"t": "L’opinion publique et les médias", "c": "digiSchool", "d": "2 min 05", "u": "https://www.youtube.com/watch?v=ulpuN1XurFw"}, {"t": "C’est quoi la désinformation ? (Info ou Mytho)", "c": "1 jour, 1 question", "d": "2 min 10", "u": "https://www.youtube.com/watch?v=sOJdV7wUqwQ"}], "ch4": [{"t": "Citoyennes, citoyens et défense nationale", "c": "Profluby", "d": "3 min 15", "u": "https://www.youtube.com/watch?v=-7Sq6TZ6iT0"}, {"t": "Armée française et Défense nationale", "c": "Julien Ferrand", "d": "4 min 55", "u": "https://www.youtube.com/watch?v=7hjNFrcUSzs"}]};
+
+let _ytApiLoading = false, _ytApiReady = false, _ytPending = null, _ytPlayer = null, _ytLoadTimer = null;
+const _ytWatched = {};
+
+function extractYtId(url) {
+  const m = String(url || '').match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+function loadYtApi(cb) {
+  if (_ytApiReady && window.YT && window.YT.Player) { cb(); return; }
+  _ytPending = cb;
+  if (_ytApiLoading) return;
+  _ytApiLoading = true;
+  const prevReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function() {
+    _ytApiReady = true;
+    if (typeof prevReady === 'function') prevReady();
+    if (_ytPending) { const fn = _ytPending; _ytPending = null; fn(); }
+  };
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.async = true;
+  s.onerror = function() {
+    _ytApiLoading = false;
+    showYtFallback('Impossible de charger le lecteur intégré (réseau ou bloqueur).');
+  };
+  document.head.appendChild(s);
+}
+
+function showYtFallback(msg) {
+  const fb = document.getElementById('ytPlayerFallback');
+  const m = document.getElementById('ytFallbackMsg');
+  if (m && msg) m.textContent = msg;
+  if (fb) fb.classList.add('show');
+}
+
+window.openYtModal = function(vidId, title, url) {
+  if (navigator.onLine === false) return;
+  if (typeof stopAudio === 'function') stopAudio();
+  const modal = document.getElementById('ytModal');
+  const tEl = document.getElementById('ytModalTitle');
+  const ext = document.getElementById('ytExtLink');
+  const fbBtn = document.getElementById('ytFallbackBtn');
+  const fb = document.getElementById('ytPlayerFallback');
+  if (!modal || !vidId) return;
+
+  tEl.textContent = '🎬 ' + title;
+  ext.href = url;
+  fbBtn.href = url;
+  fb.classList.remove('show');
+  modal.classList.add('open');
+
+  // Reset host cleanly
+  destroyYtPlayer();
+  const host = document.getElementById('ytPlayerHost');
+  if (host) host.innerHTML = '<div id="ytInnerPlayer"></div>';
+
+  clearTimeout(_ytLoadTimer);
+  _ytLoadTimer = setTimeout(() => {
+    if (!_ytPlayer) showYtFallback('Le lecteur intégré met du temps à répondre.');
+  }, 5000);
+
+  loadYtApi(() => {
+    if (!modal.classList.contains('open')) return;
+    try {
+      _ytPlayer = new window.YT.Player('ytInnerPlayer', {
+        width: '100%',
+        height: '100%',
+        videoId: vidId,
+        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+        events: {
+          onReady: function(ev) {
+            clearTimeout(_ytLoadTimer);
+            try { ev.target.playVideo(); } catch {}
+          },
+          onStateChange: function(ev) {
+            if (ev.data === 0 || (window.YT && window.YT.PlayerState && ev.data === window.YT.PlayerState.ENDED)) {
+              closeYtModal();
+              if (!_ytWatched[vidId]) {
+                _ytWatched[vidId] = true;
+                if (typeof addXP === 'function') addXP(5, 'Vidéo bilan terminée');
+              }
+            }
+          },
+          onError: function() {
+            clearTimeout(_ytLoadTimer);
+            showYtFallback('Le créateur a désactivé la lecture intégrée pour cette vidéo.');
+          }
+        }
+      });
+    } catch {
+      clearTimeout(_ytLoadTimer);
+      showYtFallback('Impossible de démarrer le lecteur intégré.');
+    }
+  });
+};
+
+function destroyYtPlayer() {
+  clearTimeout(_ytLoadTimer);
+  if (_ytPlayer) {
+    try { _ytPlayer.stopVideo(); } catch {}
+    try { _ytPlayer.destroy(); } catch {}
+    _ytPlayer = null;
+  }
+  const host = document.getElementById('ytPlayerHost');
+  if (host) host.innerHTML = '';
+}
+
+window.closeYtModal = function() {
+  destroyYtPlayer();
+  const modal = document.getElementById('ytModal');
+  if (modal) modal.classList.remove('open');
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('ytModal');
+    if (modal && modal.classList.contains('open')) closeYtModal();
+    const nm = document.getElementById('notionModal');
+    if (nm && nm.classList.contains('open')) closeNotionModal();
+  }
+});
+
+function renderYoutubeBlock(chId) {
+  const vids = (typeof CHAPTER_VIDEOS !== 'undefined' && CHAPTER_VIDEOS[chId]) ? CHAPTER_VIDEOS[chId] : [];
+  if (!vids.length) return '';
+  const online = navigator.onLine !== false;
+  return `<div class="yt-box" data-yt-box="1">
+    <div class="yt-box-head">
+      <span class="yt-box-title">🎬 ${vids.length > 1 ? 'Vidéos bilan du chapitre' : 'Vidéo bilan du chapitre'}</span>
+      <span class="yt-net-badge ${online ? 'online' : ''}" data-yt-badge="1">${online ? '▶ Lecteur intégré' : '📵 Connexion requise'}</span>
+    </div>
+    <div class="yt-list">
+      ${vids.map((v, idx) => {
+        const vidId = extractYtId(v.u);
+        const safeT = v.t.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        return `<button type="button" class="yt-link ${online ? '' : 'yt-offline'}" data-yt-link="1" onclick="openYtModal('${vidId}', '${safeT}', '${v.u}')">
+          <div class="yt-link-left">
+            <div class="yt-play">▶</div>
+            <div class="yt-info">
+              <div class="yt-title">${v.t}</div>
+              <div class="yt-meta">${v.c} • ${v.d}</div>
+            </div>
+          </div>
+          <span class="yt-arrow">Voir ▸</span>
+        </button>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function syncYoutubeOnlineState() {
+  const online = navigator.onLine !== false;
+  document.querySelectorAll('[data-yt-badge]').forEach(b => {
+    b.textContent = online ? '▶ Lecteur intégré' : '📵 Connexion requise';
+    b.classList.toggle('online', online);
+  });
+  document.querySelectorAll('[data-yt-link]').forEach(a => {
+    a.classList.toggle('yt-offline', !online);
+  });
+}
+window.addEventListener('online', syncYoutubeOnlineState);
+window.addEventListener('offline', syncYoutubeOnlineState);
+
+
+const ESS_GLOSSARY = {"3 valeurs": {"cat": "ess", "t": "Valeurs (3) vs Principes (4) de la République", "exp": "• <strong>3 valeurs</strong> = la devise : <strong>Liberté, Égalité, Fraternité</strong>.<br>• <strong>4 principes</strong> (art. 1er de la Constitution de 1958) : République <strong>indivisible, laïque, démocratique et sociale</strong> (mémo <strong>I-L-D-S</strong>).", "ex": "Piège très fréquent au Brevet : ne jamais mélanger valeurs (devise) et principes (art. 1er) !", "exo": "La laïcité est-elle une valeur (devise) ou un principe constitutionnel ?", "rep": "C’est un <strong>principe constitutionnel</strong> (article 1er : République indivisible, <strong>laïque</strong>, démocratique et sociale)."}, "5 symboles officiels": {"cat": "ess", "t": "Les 5 symboles officiels de la République", "exp": "Ils unissent les citoyens autour d’une histoire commune : le <strong>drapeau tricolore</strong> (bleu, blanc, rouge), l’hymne national (<strong>La Marseillaise</strong>), la fête nationale (<strong>14 juillet</strong>), <strong>Marianne</strong> (buste dans les mairies) et la <strong>devise</strong>.", "ex": "Attention : le coq gaulois est un emblème sportif/culturel, mais PAS un symbole officiel de la République.", "exo": "Vrai ou Faux : le coq gaulois est l’un des 5 symboles officiels de la République française.", "rep": "<strong>Faux !</strong> Les 5 symboles officiels sont : drapeau tricolore, La Marseillaise, 14 juillet, Marianne et la devise."}, "laïcité": {"cat": "ess", "t": "La laïcité (Lois de 1905 et 2004)", "exp": "Principe qui garantit à la fois la <strong>liberté de conscience</strong> (croire ou ne pas croire) et la <strong>neutralité de l’État</strong> (aucun culte n’est officiel ni financé, loi de 1905). À l’école publique, la loi de 2004 interdit les <strong>signes religieux ostensibles</strong> pour protéger la liberté des élèves.", "ex": "La laïcité n’est PAS contre les religions : elle permet à chacun de croire ou non à égalité."}, "nationalité & citoyenneté": {"cat": "ess", "t": "Nationalité et citoyenneté française", "exp": "La nationalité s’acquiert par 3 voies : <strong>droit du sang</strong> (parent français), <strong>droit du sol</strong> (né et résidant en France) ou <strong>naturalisation / mariage</strong>. À 18 ans, le citoyen obtient tous ses droits politiques (voter, être élu) et assume ses devoirs (lois, impôts, JDC).", "ex": "Un mineur français a déjà la nationalité et des droits (éducation, protection), mais pas encore le droit de vote."}, "citoyenneté européenne": {"cat": "ess", "t": "La citoyenneté européenne (Maastricht, 1992)", "exp": "Créée par le <strong>traité de Maastricht (1992)</strong>, elle s’ajoute à la nationalité française <strong>sans la remplacer</strong>. Elle donne 3 droits clés : libre circulation/résidence dans l’UE, protection consulaire hors UE, et droit de vote aux <strong>élections municipales et européennes</strong>.", "ex": "Un citoyen italien vivant à Metz peut voter aux municipales et européennes, mais PAS à la présidentielle française.", "exo": "Un citoyen espagnol résidant en France peut-il voter à l’élection présidentielle française ?", "rep": "<strong>Non !</strong> La citoyenneté européenne donne le droit de vote uniquement aux <strong>élections municipales et européennes</strong>."}, "3 pouvoirs séparés": {"cat": "ess", "t": "La séparation des 3 pouvoirs", "exp": "Pour éviter toute dictature (Montesquieu), les 3 pouvoirs sont séparés :<br>• <strong>Exécutif</strong> : Président + Gouvernement (exécutent les lois).<br>• <strong>Législatif</strong> : Parlement = Assemblée nationale + Sénat (votent les lois).<br>• <strong>Judiciaire</strong> : juges indépendants (sanctionnent le non-respect des lois).", "ex": "Le Président ne vote PAS les lois : il les promulgue après leur vote par le Parlement."}, "fabrication de la loi": {"cat": "ess", "t": "Comment une loi est-elle fabriquée ?", "exp": "1) <strong>Initiative :</strong> projet de loi (Gouvernement) ou proposition de loi (Parlement).<br>2) <strong>Navette parlementaire :</strong> débats et votes entre l’Assemblée nationale et le Sénat (l’AN a le dernier mot).<br>3) <strong>Contrôle éventuel</strong> du Conseil constitutionnel.<br>4) <strong>Promulgation</strong> par le Président au Journal officiel.", "ex": "Projet = Gouvernement ; Proposition = Parlement (député ou sénateur).", "exo": "Quelle est la différence entre un projet de loi et une proposition de loi ?", "rep": "Un <strong>projet de loi</strong> vient du <strong>Gouvernement</strong> ; une <strong>proposition de loi</strong> vient d’un membre du <strong>Parlement</strong> (député ou sénateur)."}, "justice civile": {"cat": "ess", "t": "Justice civile vs Justice pénale", "exp": "• <strong>Justice civile :</strong> règle les <strong>litiges entre particuliers</strong> (divorce, voisinage, contrat) pour <strong>réparer</strong> (dommages et intérêts, pas de prison).<br>• <strong>Justice pénale :</strong> juge les <strong>infractions</strong> pour <strong>sanctionner</strong> : contravention (tribunal de police), délit (tribunal correctionnel), crime (Cour d’assises).", "ex": "Un conflit de voisinage = justice civile ; un vol ou une agression = justice pénale.", "exo": "Une personne jugée par la justice civile peut-elle être condamnée à de la prison ?", "rep": "<strong>Non !</strong> La justice civile sert à <strong>réparer</strong> un litige entre particuliers (pas de prison). Seule la justice <strong>pénale</strong> prononce des peines de prison."}, "liberté de la presse": {"cat": "ess", "t": "La liberté de la presse et ses limites", "exp": "Garantie par la <strong>DDHC (1789, art. 11)</strong> et la <strong>loi de 1881</strong>, elle permet le pluralisme des opinions en démocratie. Mais elle a des limites légales : <strong>diffamation, injure, incitation à la haine</strong> et <strong>apologie du terrorisme</strong> sont des délits punis par la loi.", "ex": "Critiquer une idée ou une religion est autorisé ; attaquer ou insulter des personnes est interdit.", "exo": "Au nom de la liberté d’expression, a-t-on le droit d’insulter quelqu’un sur les réseaux sociaux sous un pseudonyme ?", "rep": "<strong>Non !</strong> L’injure, la diffamation et le cyberharcèlement sont des <strong>délits</strong>, et le pseudonymat ne protège pas : la justice peut retrouver l’auteur."}, "esprit critique": {"cat": "ess", "t": "L’esprit critique face aux infox (Méthode Q-Q-C-R)", "exp": "Pour vérifier une information avant de la partager :<br>• <strong>Q</strong>ui parle ? (source fiable, journaliste ou anonyme ?)<br>• <strong>Q</strong>uand / Où ? (date réelle, image détournée ?)<br>• <strong>C</strong>roiser au moins 2 sources fiables indépendantes.<br>• <strong>R</strong>ecul face aux émotions fortes et aux algorithmes.", "ex": "Une infox (fake news) joue souvent sur la colère ou la peur pour pousser à partager sans vérifier."}, "défense globale": {"cat": "ess", "t": "La Défense globale (Militaire + Civile + Cyber)", "exp": "La Défense nationale protège le territoire, la population et les valeurs républicaines sur 3 fronts : <strong>militaire</strong> (Président = chef des armées, dissuasion nucléaire, OPEX), <strong>sécurité civile</strong> (pompiers, Samu, plan Vigipirate) et <strong>cyberdéfense</strong> (protection des hôpitaux, réseaux, État).", "ex": "Elle agit au quotidien en France, pas seulement en temps de guerre.", "exo": "La Défense nationale ne concerne-t-elle que les militaires en temps de guerre ?", "rep": "<strong>Non !</strong> C’est une <strong>défense globale</strong> : elle inclut aussi la <strong>sécurité civile</strong> (pompiers, Vigipirate) et la <strong>cyberdéfense</strong> au quotidien."}, "parcours de citoyenneté": {"cat": "ess", "t": "Le parcours de citoyenneté (3 étapes)", "exp": "Remplace le service militaire obligatoire suspendu en 1997 :<br>1) <strong>Enseignement de défense</strong> (en 3e et 1re).<br>2) <strong>Recensement en mairie à 16 ans</strong> (obligatoire).<br>3) <strong>JDC</strong> (Journée Défense et Citoyenneté, 17-18 ans) : délivre un certificat obligatoire pour le bac, les concours et le permis.", "ex": "Sans recensement à 16 ans, pas de convocation à la JDC, et donc blocage pour le permis ou le bac !", "exo": "À quel âge exact le recensement en mairie est-il obligatoire en France ?", "rep": "À <strong>16 ans</strong> (dans les 3 mois suivant le 16e anniversaire). Il déclenche ensuite la convocation à la <strong>JDC</strong>."}, "engagement citoyen": {"cat": "ess", "t": "L’engagement citoyen au quotidien", "exp": "On peut s’engager bien avant 18 ans et autrement que par le vote : <strong>délégué de classe</strong>, <strong>CVC</strong>, <strong>éco-délégué</strong>, <strong>bénévolat</strong> dans une association (loi de 1901), jeunes sapeurs-pompiers, <strong>PSC1</strong>, ou plus tard <strong>syndicat</strong>, parti politique et <strong>Service civique</strong>.", "ex": "L’engagement fait vivre concrètement la fraternité et la cohésion sociale."}, "droit du sang": {"cat": "deep", "t": "Les 3 voies d’accès à la nationalité française", "exp": "1) <strong>Droit du sang :</strong> naître d’au moins un parent français (même à l’étranger).<br>2) <strong>Droit du sol :</strong> naître en France de parents étrangers et y résider durablement (acquisition à 18 ans, ou dès 13/16 ans sur demande).<br>3) <strong>Naturalisation ou mariage :</strong> démarche volontaire d’un étranger majeur intégré en France."}, "démocratie représentative": {"cat": "deep", "t": "Démocratie représentative vs participative", "exp": "• <strong>Démocratie représentative :</strong> les citoyens élisent des représentants (Président, députés, maires) qui décident en leur nom.<br>• <strong>Démocratie participative :</strong> les citoyens s’impliquent directement entre deux élections (<strong>pétition</strong>, <strong>référendum</strong>, <strong>budget participatif</strong>, conseils de quartier)."}, "signes religieux ostensibles": {"cat": "deep", "t": "Signes religieux à l’école publique (Loi de 2004)", "exp": "Dans les écoles, collèges et lycées publics, la loi de 2004 interdit le port de signes ou tenues manifestant <strong>ostensiblement</strong> une appartenance religieuse (voile, kippa, grande croix…), afin de garantir la sérénité et la liberté de conscience des élèves. Les signes discrets restent autorisés, et cette règle ne s’applique pas dans la rue."}, "protection consulaire": {"cat": "deep", "t": "La protection consulaire européenne", "exp": "Si un citoyen français est en difficulté (vol de passeport, accident, crise) dans un pays hors de l’UE où la France n’a pas d’ambassade, il peut demander l’aide de l’<strong>ambassade de n’importe quel autre pays de l’Union européenne</strong>."}, "vote blanc": {"cat": "deep", "t": "Vote blanc, vote nul et abstention", "exp": "• <strong>Abstention :</strong> ne pas aller voter.<br>• <strong>Vote blanc :</strong> glisser une enveloppe vide (ou bulletin blanc) pour exprimer son refus des candidats proposés. Il est compté à part depuis 2014 mais n’entre pas dans les suffrages exprimés.<br>• <strong>Vote nul :</strong> bulletin déchiré, raturé ou comportant plusieurs noms."}, "impôt progressif": {"cat": "deep", "t": "La République sociale : comment marche la solidarité ?", "exp": "Principe de l’article 1er de la Constitution : l’État réduit les inégalités grâce à la <strong>solidarité nationale</strong> :<br>• <strong>Impôt progressif :</strong> plus on a de revenus, plus on contribue.<br>• <strong>Redistribution :</strong> finance l’<strong>école publique gratuite</strong>, la <strong>Sécurité sociale</strong> (santé, retraite) et les aides sociales."}, "navette parlementaire": {"cat": "deep", "t": "La navette parlementaire (AN ⇄ Sénat)", "exp": "Pour qu’une loi soit adoptée, elle doit être votée dans les <strong>mêmes termes</strong> par l’Assemblée nationale et le Sénat. Le texte fait des allers-retours (la « navette »). En cas de désaccord persistant, le Gouvernement peut donner le <strong>dernier mot à l’Assemblée nationale</strong> (élue au suffrage direct)."}, "hiérarchie des normes": {"cat": "deep", "t": "La hiérarchie des normes", "exp": "En France, toutes les règles de droit s’emboîtent comme une pyramide : au sommet se trouve la <strong>Constitution</strong> (et la DDHC de 1789), puis les <strong>traités internationaux</strong>, puis les <strong>lois</strong> (votées par le Parlement), puis les <strong>décrets</strong> (Gouvernement). Aucune loi ne peut contredire la Constitution !"}, "dissoudre": {"cat": "deep", "t": "Le droit de dissolution de l’Assemblée", "exp": "Le Président de la République peut <strong>dissoudre l’Assemblée nationale</strong> (mettre fin au mandat des 577 députés avant les 5 ans) pour organiser de nouvelles élections législatives et redonner la parole aux citoyens en cas de crise politique."}, "promulgue": {"cat": "deep", "t": "La promulgation au Journal officiel", "exp": "Une fois la loi votée par le Parlement (et validée si besoin par le Conseil constitutionnel), le Président la signe (<strong>promulgation</strong>) et la fait publier au <strong>Journal officiel</strong> : c’est à partir de ce moment qu’elle devient obligatoire pour tous."}, "justice des mineurs": {"cat": "deep", "t": "La justice des mineurs (éducation avant sanction)", "exp": "Les mineurs sont jugés par des magistrats spécialisés (<strong>juge des enfants</strong>, tribunal pour enfants). Un mineur est pénalement responsable dès qu’il est capable de <strong>discernement</strong> (présumé à <strong>13 ans</strong>), mais la justice privilégie toujours les <strong>mesures éducatives et la réinsertion</strong> avant la prison."}, "cour d'assises": {"cat": "deep", "t": "La Cour d’assises et le jury citoyen", "exp": "Tribunal pénal qui juge les infractions les plus graves : les <strong>crimes</strong> (meurtre, viol, vol à main armée). Particularité démocratique : des <strong>citoyens tirés au sort</strong> sur les listes électorales (le <strong>jury populaire</strong>) jugent aux côtés des magistrats professionnels."}, "pluralisme des médias": {"cat": "deep", "t": "Le pluralisme des médias", "exp": "Existence de <strong>nombreux journaux, radios, télévisions et sites d’opinions différentes</strong>, indépendants du pouvoir politique. C’est une condition vitale de la démocratie pour que les citoyens puissent se forger librement leur propre opinion."}, "bulles de filtres": {"cat": "deep", "t": "Algorithmes, bulles de filtres et biais de confirmation", "exp": "Les <strong>algorithmes</strong> des réseaux sociaux (TikTok, Instagram, YouTube) nous proposent surtout des contenus proches de ce que nous aimons déjà pour nous garder connectés. Ils nous enferment dans une <strong>bulle de filtres</strong> qui renforce notre <strong>biais de confirmation</strong> (tendance à ne croire que ce qui confirme déjà nos idées)."}, "cyberharcèlement": {"cat": "deep", "t": "Cyberharcèlement, pseudonymat et numéro 3018", "exp": "Répétition d’insultes, moqueries ou menaces en ligne : c’est un <strong>délit</strong> puni par la loi (jusqu’à la prison et de lourdes amendes, même pour un mineur). Attention : <strong>pseudonymat ≠ anonymat</strong> (la police retrouve l’adresse IP). En cas de problème, appeler le <strong>3018</strong> (numéro national gratuit, anonyme et confidentiel)."}, "droit à l'image": {"cat": "deep", "t": "Droit à l’image et données personnelles (RGPD / CNIL)", "exp": "Il est interdit de diffuser la photo ou la vidéo d’une personne sans son accord (<strong>droit à l’image</strong>). En Europe, le <strong>RGPD</strong> protège nos données personnelles en ligne, sous le contrôle en France de la <strong>CNIL</strong>."}, "dissuasion nucléaire": {"cat": "deep", "t": "La dissuasion nucléaire", "exp": "Arme ultime de la Défense française : le <strong>Président de la République</strong> décide seul de son emploi éventuel. Son but n’est pas de faire la guerre, mais de <strong>dissuader</strong> tout adversaire d’attaquer les intérêts vitaux de la France."}, "vigipirate": {"cat": "deep", "t": "Sécurité civile et plan Vigipirate", "exp": "La sécurité au quotidien repose sur la <strong>sécurité civile</strong> (pompiers, Samu, protection contre les catastrophes naturelles) et le plan <strong>Vigipirate</strong> (prévention et protection contre la menace terroriste, avec l’opération Sentinelle)."}, "cyberdéfense": {"cat": "deep", "t": "La cyberdéfense", "exp": "Protection des systèmes informatiques vitaux de la Nation (hôpitaux, centrales électriques, ministères, entreprises) contre les <strong>cyberattaques</strong> et l’espionnage numérique. C’est un pilier moderne de la défense globale."}, "opex": {"cat": "deep", "t": "Missions internationales (OPEX, ONU, OTAN, UE)", "exp": "L’armée française intervient hors de France en <strong>OPEX</strong> (Opérations Extérieures) pour maintenir la paix ou lutter contre le terrorisme, souvent dans le cadre de l’<strong>ONU</strong> (Casques bleus), de l’<strong>OTAN</strong> ou de l’<strong>Union européenne</strong>."}, "service civique": {"cat": "deep", "t": "Service civique, CVC et éco-délégués", "exp": "• <strong>Au collège :</strong> on peut s’engager comme délégué de classe, au <strong>CVC</strong> (Conseil de la Vie Collégienne), comme <strong>éco-délégué</strong> ou passer le <strong>PSC1</strong> (premiers secours).<br>• <strong>De 16 à 25 ans :</strong> le <strong>Service civique</strong> permet de s’engager 6 à 12 mois dans une mission d’intérêt général (indemnisée), et la <strong>Réserve</strong> permet de soutenir l’armée ou la police."}, "indivisible": {"cat": "def", "t": "Principe : République indivisible", "exp": "La <strong>même loi s’applique partout</strong> sur tout le territoire français (métropole et Outre-mer) et le peuple français est un et indivisible (pas de droits différents selon l’origine ou la religion)."}, "liberté de conscience": {"cat": "def", "t": "Définition : Liberté de conscience", "exp": "Droit fondamental de chaque individu de <strong>croire en la religion de son choix, d’en changer ou de ne pas croire</strong> (athéisme, agnosticisme), sans subir aucune pression ni discrimination."}, "neutralité de l'état": {"cat": "def", "t": "Définition : Neutralité de l’État", "exp": "L’État et ses agents (fonctionnaires, professeurs, policiers) ne favorisent aucune religion, ne financent aucun culte et n’affichent pas leurs convictions religieuses dans l’exercice de leur mission."}, "droit du sol": {"cat": "def", "t": "Définition : Droit du sol", "exp": "Règle permettant à un enfant né en France de parents étrangers d’obtenir la nationalité française (automatiquement à 18 ans s’il a résidé en France au moins 5 ans depuis l’âge de 11 ans)."}, "naturalisation": {"cat": "def", "t": "Définition : Naturalisation", "exp": "Procédure par laquelle un étranger majeur résidant durablement en France demande à devenir citoyen français (conditions : maîtrise du français, adhésion aux valeurs de la République)."}, "sûreté": {"cat": "def", "t": "Définition : Droit à la sûreté", "exp": "Droit fondamental (DDHC de 1789) qui protège chaque citoyen contre toute <strong>arrestation ou détention arbitraire</strong> : on ne peut être arrêté que dans les cas prévus par la loi."}, "pétition": {"cat": "def", "t": "Définition : Pétition & Budget participatif", "exp": "Outils de <strong>démocratie participative</strong> : une <strong>pétition</strong> rassemble des signatures pour alerter les élus sur un sujet ; un <strong>budget participatif</strong> permet aux habitants de voter directement pour des projets dans leur commune."}, "suffrage universel direct": {"cat": "def", "t": "Suffrage universel direct vs indirect", "exp": "• <strong>Direct :</strong> tous les citoyens majeurs votent directement pour le candidat (Président, députés, conseillers municipaux).<br>• <strong>Indirect :</strong> les citoyens élisent des grands électeurs qui votent ensuite (ex : les 348 sénateurs)."}, "projet de loi": {"cat": "def", "t": "Projet de loi vs Proposition de loi", "exp": "• <strong>Projet de loi :</strong> texte proposé par le <strong>Gouvernement</strong> (Premier ministre et ministres).<br>• <strong>Proposition de loi :</strong> texte proposé par un <strong>député</strong> ou un <strong>sénateur</strong>."}, "contravention": {"cat": "def", "t": "Les 3 types d’infractions pénales", "exp": "Du moins grave au plus grave :<br>1) <strong>Contravention</strong> (ex : excès de vitesse) → tribunal de police (amende).<br>2) <strong>Délit</strong> (ex : vol, cyberharcèlement) → tribunal correctionnel (amende, prison jusqu’à 10 ans).<br>3) <strong>Crime</strong> (ex : meurtre) → Cour d’assises (réclusion criminelle)."}, "présomption d'innocence": {"cat": "def", "t": "Définition : Présomption d’innocence", "exp": "Principe fondamental de la justice : toute personne soupçonnée ou accusée est <strong>considérée innocente tant que sa culpabilité n’a pas été définitivement prouvée</strong> par un tribunal."}, "diffamation": {"cat": "def", "t": "Définition : Diffamation vs Injure", "exp": "• <strong>Diffamation :</strong> accuser publiquement quelqu’un d’un fait faux qui porte atteinte à son honneur.<br>• <strong>Injure :</strong> expression outrageante ou insulte publique.<br>Toutes deux sont des <strong>délits</strong> punis par la loi."}, "apologie du terrorisme": {"cat": "def", "t": "Définition : Apologie du terrorisme", "exp": "Fait de présenter favorablement ou de justifier publiquement des actes terroristes (en paroles ou sur internet). C’est un <strong>délit grave</strong> exclu de la liberté d’expression."}, "infox": {"cat": "def", "t": "Définition : Infox (Fake news)", "exp": "Information volontairement <strong>fausse ou truquée</strong>, fabriquée et diffusée (surtout sur les réseaux sociaux) pour manipuler l’opinion, faire peur ou gagner de l’argent grâce aux clics."}, "biais de confirmation": {"cat": "def", "t": "Définition : Biais de confirmation", "exp": "Réflexe psychologique qui nous pousse à <strong>croire plus facilement les informations qui confirment ce que nous pensons déjà</strong>, et à rejeter celles qui nous contredisent."}, "jdc": {"cat": "def", "t": "Sigle : JDC (Journée Défense et Citoyenneté)", "exp": "3e étape obligatoire du parcours de citoyenneté (entre 17 et 18 ans). Cette journée informe les jeunes sur leurs droits, devoirs et les métiers de la Défense, et délivre un <strong>certificat obligatoire</strong> pour le bac et le permis."}, "recensement": {"cat": "def", "t": "Définition : Recensement citoyen (16 ans)", "exp": "Démarche obligatoire en mairie (ou en ligne) dans les 3 mois suivant le <strong>16e anniversaire</strong>. Il permet d’être convoqué à la JDC et d’être <strong>inscrit automatiquement sur les listes électorales</strong> à 18 ans."}, "syndicat": {"cat": "def", "t": "Définition : Syndicat", "exp": "Association professionnelle qui a pour mission de <strong>défendre les droits, les salaires et les conditions de travail</strong> des salariés (ou des professions indépendantes)."}, "cohésion sociale": {"cat": "def", "t": "Définition : Cohésion sociale", "exp": "Solidarité et liens qui unissent les membres d’une société (fraternité, égalité des chances, engagement associatif) pour permettre de vivre ensemble malgré les différences."}, "3018": {"cat": "def", "t": "Le 3018 (Numéro anti-cyberharcèlement)", "exp": "Numéro national <strong>gratuit, anonyme et confidentiel</strong> (joignable par téléphone et appli) pour les jeunes victimes ou témoins de harcèlement ou cyberharcèlement. Il peut faire supprimer rapidement des contenus en ligne."}, "psc1": {"cat": "def", "t": "Sigle : PSC1 (Premiers Secours)", "exp": "<em>Prévention et Secours Civiques de niveau 1</em> : formation aux gestes qui sauvent (souvent proposée au collège), exemple concret d’engagement citoyen au service de la sécurité civile."}, "constitution de 1958": {"cat": "loi", "t": "Constitution du 4 octobre 1958 (Ve République)", "exp": "Texte suprême qui organise les institutions de la Ve République et garantit les droits fondamentaux. Son <strong>article 1er</strong> définit les 4 principes : « La France est une République <strong>indivisible, laïque, démocratique et sociale</strong> »."}, "ddhc": {"cat": "loi", "t": "DDHC (26 août 1789)", "exp": "<strong>Déclaration des Droits de l’Homme et du Citoyen</strong> (Révolution française). Texte fondamental ayant valeur constitutionnelle : égalité en droits (art. 1), sûreté, et <strong>liberté d’expression et de la presse (article 11)</strong>."}, "loi du 9 décembre 1905": {"cat": "loi", "t": "Loi du 9 décembre 1905 (Laïcité)", "exp": "Loi fondamentale de <strong>séparation des Églises et de l’État</strong> : la République assure la liberté de conscience, garantit le libre exercice des cultes mais n’en reconnaît ni n’en finance aucun."}, "loi de 2004": {"cat": "loi", "t": "Loi du 15 mars 2004 (École publique)", "exp": "Interdit le port de <strong>signes ou tenues manifestant ostensiblement une appartenance religieuse</strong> dans les écoles, collèges et lycées publics, en application du principe de laïcité."}, "loi du 29 juillet 1881": {"cat": "loi", "t": "Loi du 29 juillet 1881 (Liberté de la presse)", "exp": "Grande loi républicaine qui supprime la censure préalable et garantit la <strong>liberté de la presse</strong>, tout en fixant ses limites légales (diffamation, injure, incitation à la haine)."}, "loi de 1901": {"cat": "loi", "t": "Loi du 1er juillet 1901 (Associations)", "exp": "Loi fondatrice qui garantit la <strong>liberté d’association</strong> : au moins deux personnes peuvent créer librement une association à but non lucratif (sport, culture, solidarité, environnement)."}, "traité de maastricht": {"cat": "loi", "t": "Traité de Maastricht (1992)", "exp": "Traité qui transforme la CEE en <strong>Union européenne (UE)</strong> et crée la <strong>citoyenneté européenne</strong> (qui s’ajoute à la nationalité nationale sans la remplacer)."}, "défenseur des droits": {"cat": "loi", "t": "Le Défenseur des droits", "exp": "Autorité constitutionnelle indépendante que <strong>tout citoyen (même mineur) peut saisir gratuitement</strong> en cas de discrimination, d’atteinte aux droits de l’enfant ou de litige avec un service public."}, "assemblée nationale": {"cat": "loi", "t": "L’Assemblée nationale (Palais-Bourbon)", "exp": "Chambre basse du Parlement composée de <strong>577 députés</strong> élus pour <strong>5 ans au suffrage universel direct</strong>. Elle vote les lois (avec le dernier mot face au Sénat) et contrôle le Gouvernement."}, "sénat": {"cat": "loi", "t": "Le Sénat (Palais du Luxembourg)", "exp": "Chambre haute du Parlement composée de <strong>348 sénateurs</strong> élus pour <strong>6 ans au suffrage universel indirect</strong> (par les grands électeurs : maires, conseillers). Il représente les collectivités territoriales et vote les lois."}, "conseil constitutionnel": {"cat": "loi", "t": "Le Conseil constitutionnel (9 « Sages »)", "exp": "Institution indépendante qui veille au respect de la <strong>Constitution</strong> : il contrôle la régularité des grandes élections et vérifie que les lois votées par le Parlement ne contredisent pas la Constitution (<strong>hiérarchie des normes</strong>)."}, "juge des enfants": {"cat": "loi", "t": "Le juge des enfants & Tribunal pour enfants", "exp": "Magistrats spécialisés chargés à la fois de <strong>protéger les mineurs en danger</strong> et de <strong>juger les mineurs</strong> ayant commis une infraction, en privilégiant l’éducation et la réinsertion."}, "la marseillaise": {"cat": "loi", "t": "La Marseillaise (Hymne national)", "exp": "Chant patriotique composé en <strong>1792</strong> par Rouget de Lisle (à Strasbourg) pendant la Révolution française. Devenu l’<strong>hymne national officiel</strong> de la République française."}, "marianne": {"cat": "loi", "t": "Marianne (Symbole de la République)", "exp": "Figure allégorique féminine coiffée du <strong>bonnet phrygien</strong> (symbole de liberté hérité de la Révolution). Son buste figure dans toutes les mairies de France et sur les timbres."}, "14 juillet": {"cat": "loi", "t": "Le 14 juillet (Fête nationale)", "exp": "Commémore à la fois la <strong>prise de la Bastille (14 juillet 1789)</strong>, symbole de la fin de l’absolutisme, et la <strong>Fête de la Fédération (14 juillet 1790)</strong>, symbole de l’unité de la Nation."}, "cour d'appel": {"cat": "deep", "t": "Le droit de faire appel (Double degré de juridiction)", "exp": "Garantie fondamentale d’une justice équitable : si un citoyen ou le procureur estime qu’un premier jugement est injuste, il peut <strong>faire appel</strong> devant une juridiction supérieure (la <strong>Cour d’appel</strong> ou la Cour d’assises d’appel) pour être rejugé entièrement."}, "discriminations": {"cat": "deep", "t": "Lutte contre les discriminations & Parité femmes-hommes", "exp": "Au nom de la valeur républicaine d’<strong>Égalité</strong>, la loi interdit et punit toute <strong>discrimination</strong> (liée à l’origine, au sexe, au handicap, à la religion, à l’âge ou à l’orientation sexuelle). La <strong>parité femmes-hommes</strong> impose également une représentation égale dans la vie politique. En cas de discrimination, on peut saisir gratuitement le <strong>Défenseur des droits</strong>."}, "justice pénale": {"cat": "def", "t": "Justice pénale vs Justice civile", "exp": "• <strong>Justice pénale</strong> : juge et sanctionne les <strong>infractions à la loi</strong> (contraventions, délits, crimes) par des amendes ou de la prison (tribunal de police, tribunal correctionnel, cour d’assises).<br>• <strong>Justice civile</strong> : règle les <strong>litiges entre particuliers</strong> (divorce, voisinage, contrat) par des dommages et intérêts.", "ex": "Un vol ou une agression relève de la justice pénale ; un conflit sur un loyer relève de la justice civile."}, "drapeau tricolore": {"cat": "def", "t": "Symboles de la République française", "exp": "Inscrits dans la Constitution :<br>• <strong>Drapeau tricolore</strong> (bleu, blanc, rouge) • <strong>Devise</strong> (<em>Liberté, Égalité, Fraternité</em>) • <strong>Hymne national</strong> (<em>La Marseillaise</em>) • <strong>Marianne</strong> • <strong>Fête nationale</strong> (14 juillet).", "ex": "Le drapeau tricolore associe le bleu et le rouge de Paris au blanc de la royauté lors de la Révolution de 1789."}};
+const ESS_ALIASES = {"3 valeurs ≠ 4 principes": "3 valeurs", "liberté, égalité, fraternité": "3 valeurs", "5 symboles officiels": "5 symboles officiels", "laïcité (2 lois clés)": "laïcité", "loi de 1905": "loi du 9 décembre 1905", "loi de 2004": "loi de 2004", "nationalité & citoyenneté": "nationalité & citoyenneté", "citoyenneté européenne (maastricht, 1992)": "citoyenneté européenne", "3 pouvoirs séparés": "3 pouvoirs séparés", "exécutif": "3 pouvoirs séparés", "législatif": "3 pouvoirs séparés", "judiciaire": "3 pouvoirs séparés", "fabrication de la loi": "fabrication de la loi", "justice civile": "justice civile", "justice pénale": "justice civile", "liberté de la presse": "liberté de la presse", "ddhc (1789, art. 11)": "ddhc", "loi de 1881": "loi du 29 juillet 1881", "esprit critique (q-q-c-r)": "esprit critique", "défense globale": "défense globale", "parcours de citoyenneté (3 étapes)": "parcours de citoyenneté", "engagement citoyen": "engagement citoyen", "loi de 1901": "loi de 1901", "jdc": "jdc"};
+const COURS_TERMS = [["signes religieux ostensibles", "signes religieux ostensibles", "deep-term"], ["Liberté, Égalité, Fraternité", "drapeau tricolore", "def-term"], ["démocratie représentative", "démocratie représentative", "deep-term"], ["suffrage universel direct", "suffrage universel direct", "def-term"], ["démocratie participative", "démocratie représentative", "deep-term"], ["parcours de citoyenneté", "parcours de citoyenneté", "deep-term"], ["présomption d'innocence", "présomption d'innocence", "def-term"], ["conseil constitutionnel", "conseil constitutionnel", "loi-term"], ["présomption d’innocence", "présomption d'innocence", "def-term"], ["citoyenneté européenne", "citoyenneté européenne", "deep-term"], ["apologie du terrorisme", "apologie du terrorisme", "def-term"], ["loi du 9 décembre 1905", "loi du 9 décembre 1905", "loi-term"], ["loi du 29 juillet 1881", "loi du 29 juillet 1881", "loi-term"], ["tribunal correctionnel", "contravention", "def-term"], ["protection consulaire", "protection consulaire", "deep-term"], ["navette parlementaire", "navette parlementaire", "deep-term"], ["hiérarchie des normes", "hiérarchie des normes", "deep-term"], ["pluralisme des médias", "pluralisme des médias", "deep-term"], ["liberté de conscience", "liberté de conscience", "def-term"], ["biais de confirmation", "biais de confirmation", "def-term"], ["tribunal pour enfants", "juge des enfants", "loi-term"], ["dissuasion nucléaire", "dissuasion nucléaire", "deep-term"], ["neutralité de l'état", "neutralité de l'état", "def-term"], ["constitution de 1958", "constitution de 1958", "loi-term"], ["traité de maastricht", "traité de maastricht", "loi-term"], ["défenseur des droits", "défenseur des droits", "loi-term"], ["neutralité de l’état", "neutralité de l'état", "def-term"], ["justice des mineurs", "justice des mineurs", "deep-term"], ["assemblée nationale", "assemblée nationale", "loi-term"], ["budget participatif", "pétition", "def-term"], ["proposition de loi", "projet de loi", "def-term"], ["tribunal de police", "contravention", "def-term"], ["bulles de filtres", "bulles de filtres", "deep-term"], ["suffrage indirect", "suffrage universel direct", "def-term"], ["délégué de classe", "service civique", "deep-term"], ["drapeau tricolore", "drapeau tricolore", "def-term"], ["impôt progressif", "impôt progressif", "deep-term"], ["cyberharcèlement", "cyberharcèlement", "deep-term"], ["cohésion sociale", "cohésion sociale", "def-term"], ["juge des enfants", "juge des enfants", "loi-term"], ["défense globale", "défense globale", "deep-term"], ["droit à l'image", "droit à l'image", "deep-term"], ["service civique", "service civique", "deep-term"], ["la marseillaise", "la marseillaise", "loi-term"], ["droit à l’image", "droit à l'image", "deep-term"], ["sécurité civile", "vigipirate", "deep-term"], ["suffrage direct", "suffrage universel direct", "def-term"], ["discriminations", "discriminations", "deep-term"], ["justice civile", "justice civile", "deep-term"], ["cour d'assises", "cour d'assises", "deep-term"], ["naturalisation", "naturalisation", "def-term"], ["cour d’assises", "cour d'assises", "deep-term"], ["discrimination", "discriminations", "deep-term"], ["justice pénale", "justice pénale", "def-term"], ["droit du sang", "droit du sang", "deep-term"], ["projet de loi", "projet de loi", "def-term"], ["contravention", "contravention", "def-term"], ["cyberdéfense", "cyberdéfense", "deep-term"], ["droit du sol", "droit du sol", "def-term"], ["ddhc de 1789", "ddhc", "loi-term"], ["éco-délégués", "service civique", "deep-term"], ["discernement", "justice des mineurs", "deep-term"], ["promulgation", "promulgue", "deep-term"], ["cour d'appel", "cour d'appel", "deep-term"], ["cour d’appel", "cour d'appel", "deep-term"], ["indivisible", "indivisible", "def-term"], ["diffamation", "diffamation", "def-term"], ["recensement", "recensement", "def-term"], ["loi de 2004", "loi de 2004", "loi-term"], ["loi de 1901", "loi de 1901", "loi-term"], ["loi de 1905", "loi du 9 décembre 1905", "loi-term"], ["loi de 1881", "loi du 29 juillet 1881", "loi-term"], ["algorithmes", "bulles de filtres", "deep-term"], ["pseudonymat", "cyberharcèlement", "deep-term"], ["association", "loi de 1901", "loi-term"], ["faire appel", "cour d'appel", "deep-term"], ["vote blanc", "vote blanc", "deep-term"], ["vigipirate", "vigipirate", "deep-term"], ["14 juillet", "14 juillet", "loi-term"], ["abstention", "vote blanc", "deep-term"], ["dissoudre", "dissoudre", "deep-term"], ["promulgue", "promulgue", "deep-term"], ["fake news", "infox", "def-term"], ["pétition", "pétition", "def-term"], ["syndicat", "syndicat", "def-term"], ["marianne", "marianne", "loi-term"], ["vote nul", "vote blanc", "deep-term"], ["laïcité", "laïcité", "deep-term"], ["sûreté", "sûreté", "def-term"], ["injure", "diffamation", "def-term"], ["parité", "discriminations", "deep-term"], ["infox", "infox", "def-term"], ["sénat", "sénat", "loi-term"], ["délit", "contravention", "def-term"], ["crime", "contravention", "def-term"], ["opex", "opex", "deep-term"], ["3018", "3018", "def-term"], ["psc1", "psc1", "def-term"], ["ddhc", "ddhc", "loi-term"], ["rgpd", "droit à l'image", "deep-term"], ["cnil", "droit à l'image", "deep-term"], ["jdc", "jdc", "def-term"], ["cvc", "service civique", "deep-term"]];
+const POPUP_TERMS = [["signes religieux ostensibles", "signes religieux ostensibles", "deep-term"], ["Liberté, Égalité, Fraternité", "drapeau tricolore", "def-term"], ["démocratie représentative", "démocratie représentative", "deep-term"], ["suffrage universel direct", "suffrage universel direct", "def-term"], ["démocratie participative", "démocratie représentative", "deep-term"], ["parcours de citoyenneté", "parcours de citoyenneté", "deep-term"], ["présomption d'innocence", "présomption d'innocence", "def-term"], ["conseil constitutionnel", "conseil constitutionnel", "loi-term"], ["présomption d’innocence", "présomption d'innocence", "def-term"], ["citoyenneté européenne", "citoyenneté européenne", "deep-term"], ["apologie du terrorisme", "apologie du terrorisme", "def-term"], ["loi du 9 décembre 1905", "loi du 9 décembre 1905", "loi-term"], ["loi du 29 juillet 1881", "loi du 29 juillet 1881", "loi-term"], ["tribunal correctionnel", "contravention", "def-term"], ["protection consulaire", "protection consulaire", "deep-term"], ["navette parlementaire", "navette parlementaire", "deep-term"], ["hiérarchie des normes", "hiérarchie des normes", "deep-term"], ["pluralisme des médias", "pluralisme des médias", "deep-term"], ["liberté de conscience", "liberté de conscience", "def-term"], ["biais de confirmation", "biais de confirmation", "def-term"], ["tribunal pour enfants", "juge des enfants", "loi-term"], ["dissuasion nucléaire", "dissuasion nucléaire", "deep-term"], ["neutralité de l'état", "neutralité de l'état", "def-term"], ["constitution de 1958", "constitution de 1958", "loi-term"], ["traité de maastricht", "traité de maastricht", "loi-term"], ["défenseur des droits", "défenseur des droits", "loi-term"], ["neutralité de l’état", "neutralité de l'état", "def-term"], ["justice des mineurs", "justice des mineurs", "deep-term"], ["assemblée nationale", "assemblée nationale", "loi-term"], ["budget participatif", "pétition", "def-term"], ["proposition de loi", "projet de loi", "def-term"], ["tribunal de police", "contravention", "def-term"], ["bulles de filtres", "bulles de filtres", "deep-term"], ["suffrage indirect", "suffrage universel direct", "def-term"], ["délégué de classe", "service civique", "deep-term"], ["drapeau tricolore", "drapeau tricolore", "def-term"], ["impôt progressif", "impôt progressif", "deep-term"], ["cyberharcèlement", "cyberharcèlement", "deep-term"], ["cohésion sociale", "cohésion sociale", "def-term"], ["juge des enfants", "juge des enfants", "loi-term"], ["défense globale", "défense globale", "deep-term"], ["droit à l'image", "droit à l'image", "deep-term"], ["service civique", "service civique", "deep-term"], ["la marseillaise", "la marseillaise", "loi-term"], ["droit à l’image", "droit à l'image", "deep-term"], ["sécurité civile", "vigipirate", "deep-term"], ["suffrage direct", "suffrage universel direct", "def-term"], ["discriminations", "discriminations", "deep-term"], ["justice civile", "justice civile", "deep-term"], ["cour d'assises", "cour d'assises", "deep-term"], ["naturalisation", "naturalisation", "def-term"], ["cour d’assises", "cour d'assises", "deep-term"], ["discrimination", "discriminations", "deep-term"], ["justice pénale", "justice pénale", "def-term"], ["droit du sang", "droit du sang", "deep-term"], ["projet de loi", "projet de loi", "def-term"], ["contravention", "contravention", "def-term"], ["cyberdéfense", "cyberdéfense", "deep-term"], ["droit du sol", "droit du sol", "def-term"], ["ddhc de 1789", "ddhc", "loi-term"], ["éco-délégués", "service civique", "deep-term"], ["discernement", "justice des mineurs", "deep-term"], ["promulgation", "promulgue", "deep-term"], ["cour d'appel", "cour d'appel", "deep-term"], ["cour d’appel", "cour d'appel", "deep-term"], ["indivisible", "indivisible", "def-term"], ["diffamation", "diffamation", "def-term"], ["recensement", "recensement", "def-term"], ["loi de 2004", "loi de 2004", "loi-term"], ["loi de 1901", "loi de 1901", "loi-term"], ["loi de 1905", "loi du 9 décembre 1905", "loi-term"], ["loi de 1881", "loi du 29 juillet 1881", "loi-term"], ["algorithmes", "bulles de filtres", "deep-term"], ["pseudonymat", "cyberharcèlement", "deep-term"], ["association", "loi de 1901", "loi-term"], ["faire appel", "cour d'appel", "deep-term"], ["vote blanc", "vote blanc", "deep-term"], ["vigipirate", "vigipirate", "deep-term"], ["14 juillet", "14 juillet", "loi-term"], ["abstention", "vote blanc", "deep-term"], ["dissoudre", "dissoudre", "deep-term"], ["promulgue", "promulgue", "deep-term"], ["fake news", "infox", "def-term"], ["pétition", "pétition", "def-term"], ["syndicat", "syndicat", "def-term"], ["marianne", "marianne", "loi-term"], ["vote nul", "vote blanc", "deep-term"], ["laïcité", "laïcité", "deep-term"], ["sûreté", "sûreté", "def-term"], ["injure", "diffamation", "def-term"], ["parité", "discriminations", "deep-term"], ["infox", "infox", "def-term"], ["sénat", "sénat", "loi-term"], ["délit", "contravention", "def-term"], ["crime", "contravention", "def-term"], ["opex", "opex", "deep-term"], ["3018", "3018", "def-term"], ["psc1", "psc1", "def-term"], ["ddhc", "ddhc", "loi-term"], ["rgpd", "droit à l'image", "deep-term"], ["cnil", "droit à l'image", "deep-term"], ["jdc", "jdc", "def-term"], ["cvc", "service civique", "deep-term"]];
+let _notionStack = [];
+
+function escReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function isWordChar(ch) { return !!ch && /[A-Za-z0-9À-ÖØ-öø-ÿ]/.test(ch); }
+
+function enrichHtmlTerms(htmlStr, termList, skipKey) {
+  const parts = htmlStr.split(/(<[^>]+>)/g);
+  let insideSkip = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    if (!p) continue;
+    if (p.startsWith('<')) {
+      if (/^<(?:span[^>]+class="[^"]*\b(?:ess|deep|def|bio|loi|lit|lieu|math|sci)-term\b[^"]*"|button\b)/i.test(p)) insideSkip++;
+      else if (/^<\/(?:span|button)>/i.test(p) && insideSkip > 0) insideSkip--;
+      continue;
+    }
+    if (insideSkip > 0) continue;
+    let txt = p;
+    for (let t = 0; t < termList.length; t++) {
+      const [pat, key, cls] = termList[t];
+      if (key === skipKey || !ESS_GLOSSARY[key]) continue;
+      const flexPat = escReg(pat).replace(/'|’/g, "['’]");
+      const re = new RegExp(flexPat, 'i');
+      const m = re.exec(txt);
+      if (!m) continue;
+      const before = m.index > 0 ? txt[m.index - 1] : '';
+      const after = (m.index + m[0].length < txt.length) ? txt[m.index + m[0].length] : '';
+      if (isWordChar(before) || isWordChar(after)) continue;
+      const safeKey = key.replace(/'/g, "\\'");
+      const wrapped = `<span class="${cls}" onclick="event.stopPropagation();openNotionModal('${safeKey}')">${m[0]}</span>`;
+      txt = txt.slice(0, m.index) + wrapped + txt.slice(m.index + m[0].length);
+      parts.splice(i, 1, ...txt.split(/(<[^>]+>)/g));
+      break;
+    }
+  }
+  return parts.join('');
+}
+
+function enrichEssentiel(str) {
+  return str.replace(/(<strong>|<span class="tag t-date">)([^<]+)(<\/strong>|<\/span>)/g, (full, openT, inner, closeT) => {
+    const norm = inner.trim().toLowerCase().replace(/\s*:\s*$/, '').replace(/\s+/g, ' ');
+    const key = ESS_ALIASES[norm];
+    if (!key || !ESS_GLOSSARY[key]) return full;
+    const safeKey = key.replace(/'/g, "\\'");
+    return `<span class="ess-term" onclick="event.stopPropagation();openNotionModal('${safeKey}')">${openT}${inner}${closeT}</span>`;
+  });
+}
+
+function enrichCours(str) {
+  return enrichHtmlTerms(str, COURS_TERMS, '');
+}
+
+function renderNotionCard(key) {
+  const item = ESS_GLOSSARY[key];
+  const m = document.getElementById('notionModal');
+  const card = document.getElementById('notionCard');
+  if (!item || !m || !card) return;
+  card.className = 'notion-card' + (item.cat === 'deep' ? ' is-deep' : (item.cat === 'def' ? ' is-def' : (item.cat === 'loi' ? ' is-loi' : '')));
+  const ico = item.cat === 'deep' ? '🔍' : (item.cat === 'def' ? '📖' : (item.cat === 'loi' ? '📜' : '📌'));
+  const backBtn = _notionStack.length > 1
+    ? `<button type="button" class="notion-back" onclick="popNotionModal()">← Retour</button>`
+    : '';
+  const expHtml = enrichHtmlTerms(item.exp, POPUP_TERMS, key);
+  const exHtml = item.ex ? enrichHtmlTerms(item.ex, POPUP_TERMS, key) : '';
+  let html = `<div class="notion-head">
+    ${backBtn}
+    <div class="notion-title">${ico} ${item.t}</div>
+    <button type="button" class="notion-close" onclick="closeNotionModal()" aria-label="Fermer">✕</button>
+  </div>`;
+  html += `<div class="notion-sec">${expHtml}</div>`;
+  if (exHtml) {
+    html += `<div class="notion-ex"><strong>💡 Repère / Exemple :</strong> ${exHtml}</div>`;
+  }
+  if (item.exo) {
+    html += `<div class="notion-exo">
+      <div style="font-weight:700;margin-bottom:6px;">✏️ Mini-test : ${item.exo}</div>
+      <button type="button" class="btn sm primary" onclick="document.getElementById('notionRep').classList.toggle('show')">👁️ Voir la réponse</button>
+      <div id="notionRep" class="notion-rep">${item.rep}</div>
+    </div>`;
+  }
+  if (navigator.onLine !== false) {
+    const cleanQ = item.t.replace(/^(?:Définition|Sigle|Principe|Pour aller plus loin)\s*:\s*/i, '').replace(/\s*\([^)]*\)/g, '').trim();
+    const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(cleanQ + ' emc 3eme brevet');
+    html += `<div class="notion-wiki-row"><a class="btn sm" href="${gUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🔎 Chercher sur Google ↗</a></div>`;
+  }
+  html += `<div class="notion-foot">👆 Touche à l’extérieur (ou ✕) pour fermer • Les mots mis en relief ici sont aussi cliquables</div>`;
+  card.innerHTML = html;
+  card.scrollTop = 0;
+  m.classList.add('open');
+}
+
+window.openNotionModal = function(key) {
+  if (!ESS_GLOSSARY[key]) return;
+  if (!_notionStack.length || _notionStack[_notionStack.length - 1] !== key) {
+    _notionStack.push(key);
+  }
+  renderNotionCard(key);
+};
+
+window.popNotionModal = function() {
+  if (_notionStack.length > 1) {
+    _notionStack.pop();
+    renderNotionCard(_notionStack[_notionStack.length - 1]);
+  } else {
+    closeNotionModal();
+  }
+};
+
+window.closeNotionModal = function() {
+  _notionStack = [];
+  const m = document.getElementById('notionModal');
+  if (m) m.classList.remove('open');
+};
+
+function renderFiche(ch) {
+  const body = document.getElementById('tabBody');
+  let html = '';
+
+  if (ch.essentiel && ch.essentiel.length) {
+    html += `<div class="essentiel-box">
+      <h3>⭐ L'essentiel à maîtriser pour le Brevet</h3>
+      <div class="ess-hint">👆 Touche les mots <span class="hint-pill">mis en relief</span> pour afficher leur définition ou explication.</div>
+      <ul>${ch.essentiel.map(e => `<li>${enrichCours(enrichEssentiel(e))}</li>`).join('')}</ul>
+    </div>`;
+  }
+
+  html += `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+    <span style="font-size:12px;color:var(--muted);font-weight:600;">Tout le cours est affiché (touche un bloc pour replier)</span>
+    <button class="btn sm" onclick="toggleAllAcc()">↕️ Plier / Déplier</button>
+  </div>`;
+
+  ch.sections.forEach((sec, si) => {
+    html += `<div class="sec-block">
+      <div style="margin-bottom:6px;">
+        <strong style="font-size:14.5px;color:var(--primary);">${sec.title}</strong>
+      </div>`;
+    if (sec.svg && SVGS[sec.svg]) {
+      html += `<div class="svg-wrap" onclick="openSvgZoom(this)">${SVGS[sec.svg]}<div class="svg-hint">🔍 Toucher pour agrandir</div></div>`;
+    }
+    sec.minis.forEach((m, mi) => {
+      const uid = `m_${si}_${mi}`;
+      let clozeHtml = m.cloze.template.replace(/\[(\d+)\]/g, (_, idx) =>
+        `<span class="blank" id="${uid}_b_${idx}" data-ans="${m.cloze.answers[idx]}" onclick="clearBlank('${uid}', ${idx})">_____</span>`
+      );
+      const shuffled = [...m.cloze.answers].sort(() => Math.random() - 0.5);
+      const isStar = !!m.star;
+      html += `
+        <div class="mini-acc ${isStar?'star-acc':''} open" id="acc_${uid}">
+          <div class="mini-head" onclick="toggleAcc('acc_${uid}')">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <strong style="font-size:13.5px;color:var(--text);">${m.title}</strong>
+              ${isStar ? '<span class="tag t-star">⭐ Incontournable</span>' : ''}
+            </div>
+            <span class="mini-chev">▼</span>
+          </div>
+          <div class="mini-body">
+            <div class="prose-text" style="margin:4px 0 8px;font-size:14px;">${enrichCours(m.text)}</div>
+            <div class="memo-box"><strong>💡 Mémo flash :</strong> ${enrichCours(m.memo)}</div>
+            <div class="trap-box"><strong>⚠️ Ne pas confondre :</strong> ${enrichCours(m.trap)}</div>
+
+            <div class="mini-tools">
+              <button class="btn sm" onclick="togglePanel('${uid}_cloze')">🧩 Texte à trous</button>
+              <button class="btn sm" onclick="togglePanel('${uid}_rac')">🗣️ Raconter</button>
+              <button class="btn sm" onclick="speakMini('${ch.id}', ${si}, ${mi})">🔊 Écouter</button>
+            </div>
+
+            <div class="tool-panel" id="${uid}_cloze">
+              <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px;">Touche les mots dans l'ordre :</div>
+              <div style="margin-bottom:8px;">${clozeHtml}</div>
+              <div>
+                ${shuffled.map((w, wi) => `<span class="chip" id="${uid}_c_${wi}" data-word="${w.replace(/"/g,'&quot;')}" onclick="pickChip('${uid}', ${wi}, this)">${w}</span>`).join('')}
+                <button class="btn sm" style="margin-left:6px;" onclick="resetCloze('${uid}')">↺</button>
+              </div>
+              <div id="${uid}_res" style="font-size:12.5px;font-weight:700;margin-top:6px;"></div>
+            </div>
+
+            <div class="tool-panel" id="${uid}_rac">
+              <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Réexplique avec tes mots (${m.keywords.length} notions clés attendues) :</div>
+              <textarea id="${uid}_txt" placeholder="Écris ce que tu as retenu (100 % hors-ligne)..."></textarea>
+              <div style="display:flex;gap:8px;margin-top:7px;flex-wrap:wrap;align-items:center;">
+                <button class="btn primary sm" onclick="checkRaconter('${uid}', ${JSON.stringify(m.keywords).replace(/"/g,'&quot;')})">Vérifier</button>
+                <button class="btn sm" onclick="startDictation('${uid}_txt')">🎤 Dicter <span style="font-size:10.5px;opacity:.75;">(🌐 réseau)</span></button>
+              </div>
+              <div id="${uid}_rres" style="font-size:12.5px;margin-top:7px;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+  html += renderYoutubeBlock(ch.id);
+  body.innerHTML = html;
+}
+
+window.toggleAcc = function(id) { document.getElementById(id).classList.toggle('open'); };
+window.togglePanel = function(id) { document.getElementById(id).classList.toggle('open'); };
+window.revealTitle = function(el) { el.textContent = el.getAttribute('data-real'); el.style.borderStyle = 'solid'; };
+window.toggleAllAcc = function() {
+  const accs = Array.from(document.querySelectorAll('.mini-acc'));
+  const anyClosed = accs.some(a => !a.classList.contains('open'));
+  accs.forEach(a => a.classList.toggle('open', anyClosed));
+};
+window.revealAllAndOpen = function() {
+  document.querySelectorAll('.masked-title').forEach(revealTitle);
+  document.querySelectorAll('.mini-acc').forEach(a => a.classList.add('open'));
+};
+
+window.pickChip = function(uid, chipIdx, el) {
+  const word = el && el.getAttribute ? el.getAttribute('data-word') : String(el || '');
+  const blanks = document.querySelectorAll(`[id^="${uid}_b_"]`);
+  let target = null;
+  for (const b of blanks) { if (!b.classList.contains('filled')) { target = b; break; } }
+  if (!target) return;
+  target.textContent = word; target.classList.add('filled'); target.dataset.chip = chipIdx;
+  const chip = document.getElementById(`${uid}_c_${chipIdx}`);
+  if (chip) chip.classList.add('used');
+  if (Array.from(blanks).every(b => b.classList.contains('filled'))) {
+    const ok = Array.from(blanks).every(b => b.textContent.trim().toLowerCase() === b.dataset.ans.trim().toLowerCase());
+    const res = document.getElementById(`${uid}_res`);
+    res.textContent = ok ? '✅ Parfait ! Tout est juste.' : '❌ Une inversion : touche un mot pour corriger.';
+    if (ok) addXP(10, 'Texte à trous');
+    res.style.color = ok ? 'var(--c-def)' : 'var(--c-trap)';
+  }
+};
+window.clearBlank = function(uid, idx) {
+  const b = document.getElementById(`${uid}_b_${idx}`);
+  if (!b || !b.classList.contains('filled')) return;
+  const chip = document.getElementById(`${uid}_c_${b.dataset.chip}`);
+  if (chip) chip.classList.remove('used');
+  b.textContent = '_____'; b.classList.remove('filled');
+  document.getElementById(`${uid}_res`).textContent = '';
+};
+window.resetCloze = function(uid) {
+  document.querySelectorAll(`[id^="${uid}_b_"]`).forEach(b => { b.textContent = '_____'; b.classList.remove('filled'); });
+  document.querySelectorAll(`[id^="${uid}_c_"]`).forEach(c => c.classList.remove('used'));
+  document.getElementById(`${uid}_res`).textContent = '';
+};
+function normStr(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+window.checkRaconter = function(uid, keywords) {
+  const txt = normStr(document.getElementById(uid + '_txt').value || '');
+  const found = [], missing = [];
+  keywords.forEach(k => {
+    const parts = normStr(k).split(/[^a-z0-9]+/).filter(w => w.length >= 3 || /^\d+$/.test(w));
+    const matched = parts.length ? parts.some(p => txt.includes(p)) : txt.includes(normStr(k));
+    if (matched) found.push(k); else missing.push(k);
+  });
+  if (keywords.length && (found.length / keywords.length) >= 0.7) addXP(10, 'Mode Raconter réussi');
+  document.getElementById(uid + '_rres').innerHTML =
+    `<span style="color:var(--c-def);font-weight:700;">✅ Trouvées (${found.length}/${keywords.length}) :</span> ${found.join(', ') || 'aucune'}<br>` +
+    (missing.length ? `<span style="color:var(--c-trap);font-weight:700;">À ajouter :</span> ${missing.join(', ')}` : '<strong>Bravo, toutes les notions clés y sont !</strong>');
+};
+window.startDictation = function(textareaId) {
+  if (!navigator.onLine) { alert('La dictée vocale nécessite une connexion internet sur smartphone. Tu peux saisir ta réponse au clavier hors-ligne.'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Dictée vocale indisponible sur ce navigateur.'); return; }
+  try {
+    const rec = new SR(); rec.lang = 'fr-FR';
+    rec.onresult = (e) => { const t = document.getElementById(textareaId); if (t) t.value = (t.value ? t.value + ' ' : '') + e.results[0][0].transcript; };
+    rec.start();
+  } catch (e) { alert('Micro bloqué : ' + e.message); }
+};
+
+
+
+// ================= TAB ACTIF : APPRENDRE ACTIVEMENT (MODE ADAPTÉ + SRS) =================
+const ACTIVE_MODE = 'plan_piege';
+let actSteps = [], actIdx = 0, actRevealed = false, actStats = { master: 0, ok: 0, review: 0 };
+
+function buildActiveSteps(ch) {
+  const steps = [];
+  if (ACTIVE_MODE === 'plan_piege') {
+    if (ch.sections.length >= 2) {
+      steps.push({
+        id: `${ch.id}_plan`,
+        badge: '🗂️ Vue d’ensemble',
+        prompt: `Cite les ${ch.sections.length} grandes parties du chapitre « ${ch.shortTitle} » :`,
+        answerHtml: `<ol style="margin:6px 0;padding-left:20px;text-align:left;">${ch.sections.map(s => `<li style="margin-bottom:4px;"><strong>${s.title}</strong></li>`).join('')}</ol>`,
+        label: `Plan : ${ch.shortTitle}`
+      });
+    }
+    ch.sections.forEach((sec, si) => {
+      if (sec.minis.length >= 2) {
+        steps.push({
+          id: `${ch.id}_s${si}`,
+          badge: `📑 Sous-parties • ${sec.title}`,
+          prompt: `Cite les ${sec.minis.length} sous-notions de « ${sec.title} » :`,
+          answerHtml: `<ol style="margin:6px 0;padding-left:20px;text-align:left;">${sec.minis.map(m => `<li style="margin-bottom:4px;"><strong>${m.title}</strong></li>`).join('')}</ol>`,
+          label: `Sous-parties : ${sec.title}`
+        });
+      }
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `⚠️ Points clés & Piège • Notion ${si+1}.${mi+1}`,
+          prompt: `Quels sont les points indispensables de « ${m.title} » et quel piège faut-il éviter ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;">${m.text}<div class="memo-box" style="margin-top:8px;"><strong>💡 Mémo :</strong> ${m.memo}</div><div class="trap-box" style="margin-top:8px;"><strong>⚠️ Piège :</strong> ${m.trap}</div></div>`,
+          label: m.title
+        });
+      });
+    });
+  } else if (ACTIVE_MODE === 'notion_exemple') {
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `🌍 1 Notion → 1 Exemple concret`,
+          prompt: `Pour « ${m.title} », cite les idées clés ET au moins un exemple localisé précis :`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;">${m.text}<div class="memo-box" style="margin-top:8px;"><strong>💡 Mémo :</strong> ${m.memo}</div><div class="trap-box" style="margin-top:8px;"><strong>⚠️ Piège :</strong> ${m.trap}</div></div>`,
+          label: `Exemple : ${m.title}`
+        });
+      });
+    });
+  } else if (ACTIVE_MODE === 'outil_formule') {
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `📐 Quel outil / formule choisir ?`,
+          prompt: `Face à un exercice sur « ${m.title} », quelle est la formule, méthode ou règle clé à dégainer ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;"><div class="memo-box" style="margin-top:0;margin-bottom:8px;"><strong>💡 Réflexe / Formule :</strong> ${m.memo}</div>${m.text}<div class="trap-box" style="margin-top:8px;"><strong>⚠️ Piège Brevet :</strong> ${m.trap}</div></div>`,
+          label: `Outil : ${m.title}`
+        });
+      });
+    });
+  } else if (ACTIVE_MODE === 'chasse_piege') {
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `🎯 Trouve le piège / Ne pas confondre`,
+          prompt: `Sur « ${m.title} », quelle est la règle d’or et quelle confusion classique fait perdre des points au Brevet ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;"><div class="trap-box" style="margin-top:0;margin-bottom:8px;"><strong>⚠️ Piège classique :</strong> ${m.trap}</div><div class="memo-box" style="margin-bottom:8px;"><strong>💡 Astuce :</strong> ${m.memo}</div>${m.text}</div>`,
+          label: `Piège : ${m.title}`
+        });
+      });
+    });
+  } else if (ACTIVE_MODE === 'sciences_mix') {
+    const isPC = ch.num <= 3;
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: isPC ? '⚡ Physique-Chimie • Quel outil / formule ?' : '🧬 SVT & Techno • Trouve le piège',
+          prompt: isPC
+            ? `Sur « ${m.title} », quelle formule, unité ou méthode faut-il appliquer sans se tromper ?`
+            : `Sur « ${m.title} », quelle distinction essentielle faut-il maîtriser et quel piège éviter ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;"><div class="memo-box" style="margin-top:0;margin-bottom:8px;"><strong>💡 Mémo :</strong> ${m.memo}</div><div class="trap-box" style="margin-bottom:8px;"><strong>⚠️ Piège :</strong> ${m.trap}</div>${m.text}</div>`,
+          label: m.title
+        });
+      });
+    });
+  } else {
+    ch.sections.forEach((sec, si) => {
+      sec.minis.forEach((m, mi) => {
+        steps.push({
+          id: `${ch.id}_s${si}_m${mi}`,
+          badge: `🎤 Réflexe Oral & Jury`,
+          prompt: `Pour réussir « ${m.title} », quels sont les réflexes gagnants et l'erreur à éviter devant le jury ?`,
+          answerHtml: `<div style="text-align:left;font-size:13.5px;"><div class="memo-box" style="margin-top:0;margin-bottom:8px;"><strong>💡 Réflexe :</strong> ${m.memo}</div><div class="trap-box" style="margin-bottom:8px;"><strong>⚠️ À éviter :</strong> ${m.trap}</div>${m.text}</div>`,
+          label: m.title
+        });
+      });
+    });
+  }
+  return steps;
+}
+
+function countActiveDue(ch) {
+  if (!STATE.activeSrs) return 0;
+  const now = Date.now();
+  return buildActiveSteps(ch).filter(st => {
+    const rec = STATE.activeSrs[st.id];
+    return rec && rec.nextReview && rec.nextReview <= now;
+  }).length;
+}
+
+function renderActif(ch) {
+  const body = document.getElementById('tabBody');
+  if (!actSteps.length || actSteps._chId !== ch.id) {
+    actSteps = buildActiveSteps(ch);
+    actSteps._chId = ch.id;
+    actIdx = 0; actRevealed = false; actStats = { master: 0, ok: 0, review: 0 };
+  }
+  if (actIdx >= actSteps.length) {
+    body.innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:6px;">🎉</div>
+        <h3 style="margin:0 0 8px;">Parcours actif terminé !</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px;">
+          🟢 Maîtrisés : <strong>${actStats.master}</strong> • 🟡 Corrects : <strong>${actStats.ok}</strong> • 🔴 À revoir : <strong>${actStats.review}</strong>
+        </p>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
+          Tes prochains rappels sont programmés automatiquement selon la courbe de l'oubli (J+1 / J+3 / J+7+).
+        </p>
+        <button class="btn primary" onclick="actIdx=0;actRevealed=false;actStats={master:0,ok:0,review:0};renderActif(CHAPTERS.find(c=>c.id==='${ch.id}'))">↺ Recommencer le chapitre</button>
+      </div>
+    `;
+    return;
+  }
+
+  const st = actSteps[actIdx];
+  const rec = (STATE.activeSrs && STATE.activeSrs[st.id]) || null;
+  const pct = Math.round(((actIdx) / actSteps.length) * 100);
+  const dueInfo = rec && rec.nextReview > Date.now()
+    ? 'Prochain rappel : ' + new Date(rec.nextReview).toLocaleDateString('fr-FR')
+    : (rec ? '🔔 À revoir aujourd’hui' : 'Nouveau point');
+
+  body.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:6px;">
+        <span><strong>Étape ${actIdx+1} / ${actSteps.length}</strong></span>
+        <span>${dueInfo}</span>
+      </div>
+      <div class="prog-track" style="margin:0 0 12px;"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div style="margin-bottom:8px;"><span class="tag t-date">${st.badge}</span></div>
+      <div style="font-size:15.5px;font-weight:800;margin-bottom:14px;">${st.prompt}</div>
+
+      ${!actRevealed ? `
+        <div style="background:var(--surface-2);border:1.5px dashed var(--border);border-radius:12px;padding:16px;text-align:center;">
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">Cherche d'abord dans ta tête (ou à voix haute), puis vérifie :</p>
+          <button class="btn primary" onclick="actRevealed=true;renderActif(CHAPTERS.find(c=>c.id==='${ch.id}'))">👁️ Vérifier ma réponse</button>
+        </div>
+      ` : `
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+          ${st.answerHtml}
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;text-align:center;">Comment t'évalues-tu sur cette étape ?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
+          <button class="btn danger sm" onclick="rateActive('${ch.id}','${st.id}','review')">🔴 À revoir<br><span style="font-size:10px;font-weight:600;opacity:.9;">(J+1)</span></button>
+          <button class="btn warn sm" onclick="rateActive('${ch.id}','${st.id}','ok')">🟡 Correct<br><span style="font-size:10px;font-weight:600;opacity:.9;">(J+3 / J+7)</span></button>
+          <button class="btn ok sm" onclick="rateActive('${ch.id}','${st.id}','master')">🟢 Je maîtrise<br><span style="font-size:10px;font-weight:600;opacity:.9;">(J+7 / J+21)</span></button>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+window.rateActive = function(chId, stepId, rating) {
+  if (!STATE.activeSrs) STATE.activeSrs = {};
+  const prev = STATE.activeSrs[stepId] || { level: 0 };
+  let days = 1, newLevel = 0;
+  if (rating === 'review') { days = 1; newLevel = 0; actStats.review++; }
+  else if (rating === 'ok') { days = prev.level >= 1 ? 7 : 3; newLevel = Math.min(2, prev.level + 1); actStats.ok++; }
+  else {
+    const seq = [7, 21, 45];
+    days = seq[Math.min(prev.level, seq.length - 1)];
+    newLevel = Math.min(3, prev.level + 1);
+    actStats.master++;
+  }
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const st = actSteps[actIdx];
+  STATE.activeSrs[stepId] = {
+    level: newLevel,
+    rating: rating,
+    nextReview: Date.now() + days * 86400000,
+    chId: chId,
+    chTitle: ch ? ch.shortTitle : '',
+    label: st ? st.label : ''
+  };
+  saveState();
+  addXP(rating === 'master' ? 10 : 5, 'Apprentissage actif');
+  actIdx++;
+  actRevealed = false;
+  if (actIdx >= actSteps.length) addXP(20, 'Chapitre actif terminé');
+  renderActif(ch);
+};
+
+// ================= MIX BREVET (5 QUESTIONS MULTI-CHAPITRES) =================
+let mixPool = [], mixAns = {};
+window.openMixBrevet = function() {
+  stopAudio();
+  const seenChaps = CHAPTERS.filter(c => STATE.seen[c.id] && c.quiz && c.quiz.length);
+  const usedSeenOnly = seenChaps.length > 0;
+  const sourceChaps = usedSeenOnly ? seenChaps : CHAPTERS.filter(c => c.quiz && c.quiz.length);
+  const allQ = [];
+  sourceChaps.forEach(c => {
+    c.quiz.forEach(q => allQ.push({ chNum: c.num, chTitle: c.shortTitle, q: q.q, opts: q.opts, ans: q.ans, exp: q.exp }));
+  });
+  mixPool = allQ.sort(() => Math.random() - 0.5).slice(0, 5);
+  mixAns = {};
+  currentView = 'mix';
+  const c = document.getElementById('crumbBar');
+  if (c) c.innerHTML = `<a href="./index.html">🏠</a><span>›</span><button onclick="goHome()">${SUBJ_TITLE}</button><span>›</span><span class="cur">🎲 Mix Brevet</span>`;
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;">🎲 Mix Brevet — ${SUBJ_TITLE}</h2>
+        <span id="mixScoreBadge" class="tag t-date">0 / ${mixPool.length}</span>
+      </div>
+      <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
+        ${usedSeenOnly
+          ? `Questions mélangées piochées dans tes <strong>${seenChaps.length}</strong> chapitre${seenChaps.length>1?'s':''} cochés « Vu en classe ».`
+          : `Astuce : coche « Vu » sur tes chapitres déjà faits en classe pour un Mix 100 % sur-mesure !`}
+      </p>
+    </div>
+    <div class="card">
+      ${mixPool.map((item, qi) => `
+        <div style="margin-bottom:16px;padding-bottom:12px;border-bottom:1px dashed var(--border);">
+          <div style="margin-bottom:4px;"><span class="tag t-act">Ch. ${item.chNum} • ${item.chTitle}</span></div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${qi+1}. ${item.q}</div>
+          ${item.opts.map((o, oi) => `<button class="qcm-opt" id="mx_${qi}_${oi}" onclick="answerMix(${qi},${oi})">${o}</button>`).join('')}
+          <div id="mxexp_${qi}" style="font-size:12.5px;margin-top:4px;"></div>
+        </div>
+      `).join('')}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn primary" onclick="openMixBrevet()">🎲 Nouveau Mix (5 questions)</button>
+        <button class="btn" onclick="goHome()">← Retour au sommaire</button>
+      </div>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+};
+
+window.answerMix = function(qi, oi) {
+  const item = mixPool[qi];
+  if (!item) return;
+  item.opts.forEach((_, idx) => {
+    const btn = document.getElementById(`mx_${qi}_${idx}`);
+    if (!btn) return;
+    btn.classList.remove('good', 'bad');
+    if (idx === item.ans) btn.classList.add('good');
+    else if (idx === oi) btn.classList.add('bad');
+  });
+  const exp = document.getElementById(`mxexp_${qi}`);
+  if (exp) {
+    exp.textContent = (oi === item.ans ? '✅ Exact ! ' : '❌ Pas tout à fait. ') + item.exp;
+    exp.style.color = oi === item.ans ? 'var(--c-def)' : 'var(--c-trap)';
+  }
+  if (mixAns[qi] === undefined) {
+    mixAns[qi] = (oi === item.ans);
+    if (oi === item.ans) addXP(10, 'Mix Brevet');
+    const score = Object.values(mixAns).filter(Boolean).length;
+    const b = document.getElementById('mixScoreBadge');
+    if (b) b.textContent = `Score : ${score} / ${mixPool.length}`;
+    if (Object.keys(mixAns).length === mixPool.length) addXP(20, 'Mix Brevet terminé !');
+  }
+};
+
+// ================= TAB 2: AUDIO EN 2 TEMPS (RÉGLAGES CENTRALISÉS) =================
+function getFrVoices() {
+  try {
+    if (!('speechSynthesis' in window)) return [];
+    const fr = (window.speechSynthesis.getVoices() || []).filter(v => (v.lang || '').toLowerCase().startsWith('fr'));
+    return fr.sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0));
+  } catch { return []; }
+}
+function stripHtml(s) { const d = document.createElement('div'); d.innerHTML = s.replace(/<\/li>/g, '. '); return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+function buildAudioText(ch, mode) {
+  let parts = [`Chapitre ${ch.num} : ${ch.title}.`];
+  ch.sections.forEach(s => {
+    parts.push(s.title + '.');
+    s.minis.forEach(m => {
+      if (mode === 'cours' || mode === '2temps') parts.push(m.title + '. ' + stripHtml(m.text));
+      if (mode === 'memo' || mode === '2temps') {
+        parts.push('Mots-clés : ' + m.keywords.join(', ') + '.');
+        parts.push('Mémo flash : ' + m.memo);
+      }
+    });
+  });
+  return parts.join(' ');
+}
+
+function renderAudio(ch) {
+  const body = document.getElementById('tabBody');
+  const voices = getFrVoices();
+  const gs = getGlobalSettings();
+  if (!audioVoiceURI && voices.length) audioVoiceURI = voices[0].voiceURI;
+
+  body.innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0;font-size:16px;">🎧 Écoute active en 2 temps</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">
+        Choisis une voix marquée <strong>✈️ Hors-ligne</strong> pour réviser en mode avion.
+        ${gs.useLocalAI ? '<br><strong style="color:var(--primary);">⚙️ Serveur vocal IA local activé (depuis Accueil → ⚙️).</strong>' : ''}
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+        <select id="voiceSel" onchange="audioVoiceURI=this.value" style="width:100%;">
+          ${voices.length ? voices.map(v => `<option value="${v.voiceURI}" ${v.voiceURI===audioVoiceURI?'selected':''}>${v.localService?'✈️ Hors-ligne':'🌐 En ligne'} — ${v.name}</option>`).join('') : '<option value="">Voix française par défaut</option>'}
+        </select>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:12.5px;font-weight:700;white-space:nowrap;">Vitesse : <span id="rateVal">${audioRate}x</span></span>
+          <input type="range" style="flex:1;" min="0.75" max="1.35" step="0.05" value="${audioRate}" oninput="audioRate=parseFloat(this.value);document.getElementById('rateVal').textContent=this.value+'x'">
+          <button class="btn sm" onclick="speakText('Bonjour, la lecture audio fonctionne parfaitement.')">🔊 Test</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn primary" style="grid-column:1/-1;" onclick="playChapterAudio('${ch.id}','2temps')">▶️ Lire en 2 temps (Cours + Mémos)</button>
+        <button class="btn" onclick="playChapterAudio('${ch.id}','cours')">📖 Cours seul</button>
+        <button class="btn" onclick="playChapterAudio('${ch.id}','memo')">💡 Mémos seuls</button>
+        <button class="btn danger" style="grid-column:1/-1;" onclick="stopAudio()">⏹️ Stop</button>
+      </div>
+      <div id="audioStatus" style="font-size:13px;font-weight:700;color:var(--primary);margin-top:10px;"></div>
+    </div>
+  `;
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { if (currentTab === 'audio' && currentView !== 'home') renderAudio(CHAPTERS.find(c => c.id === currentView)); };
+}
+window.stopAudio = function() {
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+  if (window._aiAudio) { window._aiAudio.pause(); window._aiAudio = null; }
+  const st = document.getElementById('audioStatus'); if (st) st.textContent = '';
+};
+window.speakText = async function(text) {
+  stopAudio();
+  const st = document.getElementById('audioStatus');
+  const gs = getGlobalSettings();
+  if (gs.useLocalAI) {
+    try {
+      if (st) st.textContent = '⏳ Serveur IA local…';
+      const res = await fetch(gs.aiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'kokoro', input: text, voice: gs.aiVoice, speed: audioRate }) });
+      if (!res.ok) throw new Error();
+      window._aiAudio = new Audio(URL.createObjectURL(await res.blob()));
+      window._aiAudio.play();
+      if (st) st.textContent = '🔊 Lecture IA locale…';
+      return;
+    } catch { if (st) st.textContent = '⚠️ IA locale indisponible, bascule voix téléphone.'; }
+  }
+  try {
+    if (!('speechSynthesis' in window)) { if (st) st.textContent = '⚠️ Audio indisponible.'; return; }
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'fr-FR'; u.rate = audioRate;
+    const vs = getFrVoices(); const chosen = vs.find(v => v.voiceURI === audioVoiceURI) || vs[0];
+    if (chosen) u.voice = chosen;
+    u.onstart = () => { if (st) st.textContent = '🔊 Lecture en cours…'; };
+    u.onend = () => { if (st) st.textContent = '✅ Lecture terminée.'; };
+    u.onerror = () => { if (st) st.textContent = '⚠️ Choisis une voix ✈️ Hors-ligne.'; };
+    window.speechSynthesis.speak(u);
+  } catch (e) { if (st) st.textContent = 'Erreur : ' + e.message; }
+};
+window.speakMini = function(chId, si, mi) {
+  const ch = CHAPTERS.find(c => c.id === chId);
+  if (!ch) return;
+  const m = ch.sections[si] && ch.sections[si].minis[mi];
+  if (!m) return;
+  speakText(m.title + '. ' + stripHtml(m.text) + ' Mémo flash : ' + m.memo);
+};
+window.playChapterAudio = function(chId, mode) {
+  const ch = CHAPTERS.find(c => c.id === chId); if (ch) speakText(buildAudioText(ch, mode));
+};
+
+// ================= TAB 3: FLASHCARDS SRS =================
+function renderFlashcards(ch) {
+  const body = document.getElementById('tabBody');
+  const starCards = ch.flashcards.filter(x => x.star);
+  const cards = (fcOnlyStar && starCards.length) ? starCards : ch.flashcards;
+  if (fcIndex >= cards.length) fcIndex = 0;
+  const card = cards[fcIndex];
+  const s = STATE.srs[card.id] || {};
+  const dueText = s.nextReview && s.nextReview > Date.now()
+    ? 'Prochaine : ' + new Date(s.nextReview).toLocaleDateString('fr-FR') : 'À réviser aujourd’hui';
+
+  body.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);">
+        <span>Carte <strong>${fcIndex+1}/${cards.length}</strong> ${card.star?'<span class="tag t-star">⭐ Clé</span>':''}</span>
+        ${starCards.length ? `<button class="btn sm ${fcOnlyStar?'express-on':''}" onclick="fcOnlyStar=!fcOnlyStar;fcIndex=0;fcFlipped=false;renderFlashcards(CHAPTERS.find(c=>c.id==='${ch.id}'))">${fcOnlyStar?'⭐ Clés ('+starCards.length+')':'Toutes ('+ch.flashcards.length+')'}</button>` : ''}
+        <span>${dueText}</span>
+      </div>
+      <div class="fc-card" onclick="fcFlipped=!fcFlipped;renderFlashcards(CHAPTERS.find(c=>c.id==='${ch.id}'))">
+        <div style="font-size:11.5px;font-weight:800;color:var(--primary);margin-bottom:8px;text-transform:uppercase;">
+          ${fcFlipped ? 'Réponse' : 'Question (toucher pour retourner)'}
+        </div>
+        <div style="font-size:16.5px;font-weight:700;">${fcFlipped ? card.a : card.q}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
+        <button class="btn danger sm" onclick="rateCard('${ch.id}','${card.id}',0)">🔁 À revoir</button>
+        <button class="btn warn sm" onclick="rateCard('${ch.id}','${card.id}',3)">🟡 +3 jours</button>
+        <button class="btn ok sm" onclick="rateCard('${ch.id}','${card.id}',7)">🟢 +7 jours</button>
+      </div>
+    </div>
+  `;
+}
+window.rateCard = function(chId, cardId, days) {
+  STATE.srs[cardId] = { nextReview: days === 0 ? Date.now() : Date.now() + days * 86400000 };
+  saveState();
+  addXP(5, 'Flashcard révisée');
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const starCards = ch.flashcards.filter(x => x.star);
+  const activeLen = (fcOnlyStar && starCards.length) ? starCards.length : ch.flashcards.length;
+  fcIndex = (fcIndex + 1) % activeLen; fcFlipped = false;
+  renderChapter();
+};
+
+// ================= TAB 4: ORDRE + QCM AVEC MEILLEUR SCORE =================
+let orderPicked = [], orderShuffled = [];
+function renderQuiz(ch) {
+  const body = document.getElementById('tabBody');
+  orderPicked = [];
+  orderShuffled = [...ch.orderTask.steps].sort(() => Math.random() - 0.5);
+  const qBest = STATE.quiz && STATE.quiz[ch.id];
+
+  body.innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0;font-size:15.5px;">🔢 Remise dans l'ordre</h3>
+      <p style="font-size:13.5px;margin-top:0;color:var(--muted);">${ch.orderTask.prompt}</p>
+      <div>${orderShuffled.map((st, i) => `<div class="order-item" id="ord_${i}" onclick="pickOrder(${i}, '${ch.id}')">${st}</div>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+        <button class="btn sm" onclick="renderQuiz(CHAPTERS.find(c=>c.id==='${ch.id}'))">↺ Recommencer</button>
+        <span id="orderRes" style="font-size:13px;font-weight:700;"></span>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15.5px;">✅ Quiz Brevet</h3>
+        <span id="qcmScoreBadge" class="tag t-date">${qBest ? 'Record : ' + qBest.best + '/' + qBest.total : '0/' + ch.quiz.length}</span>
+      </div>
+      ${ch.quiz.map((q, qi) => `
+        <div style="margin-bottom:15px;">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${qi+1}. ${q.q}</div>
+          ${q.opts.map((o, oi) => `<button class="qcm-opt" id="q_${qi}_${oi}" onclick="answerQcm('${ch.id}',${qi},${oi})">${o}</button>`).join('')}
+          <div id="qexp_${qi}" style="font-size:12.5px;margin-top:4px;"></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+window.pickOrder = function(idx, chId) {
+  if (orderPicked.includes(idx)) return;
+  orderPicked.push(idx);
+  const el = document.getElementById('ord_' + idx);
+  el.classList.add('picked'); el.textContent = `#${orderPicked.length} — ` + orderShuffled[idx];
+  const ch = CHAPTERS.find(c => c.id === chId);
+  if (orderPicked.length === ch.orderTask.steps.length) {
+    const ok = orderPicked.every((origIdx, pos) => orderShuffled[origIdx] === ch.orderTask.steps[pos]);
+    const r = document.getElementById('orderRes');
+    r.textContent = ok ? '✅ Ordre parfait !' : '❌ Erreur d’ordre, réessaie.';
+    if (ok) addXP(15, 'Ordre parfait');
+    r.style.color = ok ? 'var(--c-def)' : 'var(--c-trap)';
+  }
+};
+window.answerQcm = function(chId, qi, oi) {
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const q = ch.quiz[qi];
+  q.opts.forEach((_, idx) => {
+    const btn = document.getElementById(`q_${qi}_${idx}`);
+    btn.classList.remove('good', 'bad');
+    if (idx === q.ans) btn.classList.add('good');
+    else if (idx === oi) btn.classList.add('bad');
+  });
+  const exp = document.getElementById(`qexp_${qi}`);
+  exp.textContent = (oi === q.ans ? '✅ Exact ! ' : '❌ Pas tout à fait. ') + q.exp;
+  exp.style.color = oi === q.ans ? 'var(--c-def)' : 'var(--c-trap)';
+  if (quizAnswers[qi] === undefined) {
+    quizAnswers[qi] = (oi === q.ans);
+    if (oi === q.ans) addXP(10, 'Bonne réponse QCM');
+    const score = Object.values(quizAnswers).filter(Boolean).length;
+    const total = ch.quiz.length;
+    const prevBest = (STATE.quiz[chId] && STATE.quiz[chId].best) || 0;
+    STATE.quiz[chId] = { best: Math.max(prevBest, score), total };
+    saveState();
+    const b = document.getElementById('qcmScoreBadge');
+    if (b) b.textContent = `Score : ${score}/${total} (Record : ${STATE.quiz[chId].best}/${total})`;
+  }
+};
+
+// ================= TAB 5: ADAPTÉ AU FORMAT BREVET =================
+function renderTab5(ch) {
+  const body = document.getElementById('tabBody');
+  if (TAB5_MODE === 'cases') {
+    body.innerHTML = ch.cases.map(cs => `
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15.5px;">⚖️ ${cs.title}</h3>
+        <p style="font-size:13.5px;margin:0 0 10px;"><strong>Situation :</strong> ${cs.sit}</p>
+        <details>
+          <summary style="cursor:pointer;font-weight:700;color:var(--primary);font-size:13px;">👁️ Voir le corrigé type Brevet</summary>
+          <div style="margin-top:8px;padding:10px;border-radius:10px;background:var(--c-def-bg);font-size:13.5px;">${cs.rep}</div>
+        </details>
+      </div>
+    `).join('');
+  } else {
+    body.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15.5px;">📅 Repères chronologiques obligatoires</h3>
+        ${ch.timeline.map(item => `<div class="tl-item"><div class="tl-date">${item.d}</div><div style="font-size:13.5px;">${enrichCours(item.t)}</div></div>`).join('')}
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15.5px;">✍️ Exercices types Brevet (Développements construits)</h3>
+        ${ch.essays.map(es => `
+          <div style="padding:10px 0;border-bottom:1px dashed var(--border);">
+            <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${es.title}</div>
+            <details>
+              <summary style="cursor:pointer;font-weight:700;color:var(--primary);font-size:13px;">👁️ Voir le plan corrigé</summary>
+              <div style="margin-top:8px;padding:10px;border-radius:10px;background:var(--c-def-bg);font-size:13.5px;">${es.plan}</div>
+            </details>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+
+(function() {
+  try {
+    const p = new URLSearchParams(location.search);
+    const chParam = p.get('ch');
+    const tabParam = p.get('tab');
+    if (chParam && CHAPTERS.some(x => x.id === chParam)) {
+      openChapter(chParam, tabParam || 'fiche');
+      return;
+    }
+  } catch {}
+  renderCrumb();
+  renderHome();
+})();
+</script>
+
+<button id="scrollTopBtn" aria-label="Haut de page" title="Retour en haut">↑</button>
+<script>
+(function() {
+  const KEY = 'cap_brevet_font_scale_v1';
+  const STEPS = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
+  let idx = 2;
+  try {
+    const saved = parseFloat(localStorage.getItem(KEY));
+    if (!isNaN(saved)) {
+      let best = 2, diff = 99;
+      STEPS.forEach((v, i) => { if (Math.abs(v - saved) < diff) { diff = Math.abs(v - saved); best = i; } });
+      idx = best;
+    }
+  } catch {}
+
+  const decBtn = document.getElementById('fontDecBtn');
+  const incBtn = document.getElementById('fontIncBtn');
+
+  function applyScale() {
+    document.documentElement.style.setProperty('--font-scale', STEPS[idx]);
+    if (decBtn) decBtn.disabled = (idx <= 0);
+    if (incBtn) incBtn.disabled = (idx >= STEPS.length - 1);
+    try { localStorage.setItem(KEY, String(STEPS[idx])); } catch {}
+  }
+
+  if (decBtn) decBtn.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+  if (incBtn) incBtn.addEventListener('click', () => { if (idx < STEPS.length - 1) { idx++; applyScale(); } });
+  applyScale();
+
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          topBtn.classList.toggle('show', window.scrollY > 320);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
