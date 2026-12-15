@@ -259,6 +259,57 @@
   .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
 
+  /* === VIDÉOS BILAN YOUTUBE (LECTEUR POP-UP INTÉGRÉ) === */
+.yt-box { margin-top: 16px; padding: 14px; border-radius: 15px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+.yt-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.yt-box-title { font-size: 14px; font-weight: 800; color: var(--text); }
+.yt-net-badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: rgba(220,38,38,.12); color: #dc2626; }
+.yt-net-badge.online { background: rgba(22,163,74,.12); color: #16a34a; }
+.yt-list { display: flex; flex-direction: column; gap: 8px; }
+.yt-link { width: 100%; text-align: left; font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); transition: transform .12s ease, opacity .15s ease; }
+.yt-link:active { transform: scale(.985); }
+.yt-link-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.yt-play { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: #dc2626; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
+.yt-info { min-width: 0; }
+.yt-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+.yt-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.yt-arrow { flex-shrink: 0; font-size: 12px; color: var(--primary); font-weight: 800; white-space: nowrap; }
+.yt-link.yt-offline { opacity: .48; pointer-events: none; filter: grayscale(1); }
+
+/* Modale lecteur vidéo YouTube */
+#ytModal {
+  display: none; position: fixed; inset: 0; z-index: 1100;
+  background: rgba(11, 18, 32, 0.94); padding: 14px;
+  align-items: center; justify-content: center; flex-direction: column;
+}
+#ytModal.open { display: flex; }
+.yt-modal-card {
+  width: 100%; max-width: 780px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+.yt-modal-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border-bottom: 1px solid var(--border);
+}
+.yt-modal-title { font-size: 13.5px; font-weight: 800; line-height: 1.25; min-width: 0; }
+.yt-player-wrap {
+  position: relative; width: 100%; padding-top: 56.25%; background: #000;
+}
+.yt-player-wrap iframe, #ytPlayerHost {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+#ytPlayerFallback {
+  display: none; position: absolute; inset: 0; background: #0f172a; color: #f8fafc;
+  padding: 20px; text-align: center; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+#ytPlayerFallback.show { display: flex; }
+.yt-modal-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 9px 14px; font-size: 12px; color: var(--muted); background: var(--surface-2);
+}
+.yt-ext-link { color: var(--muted); text-decoration: underline; font-weight: 600; font-size: 11.5px; }
+
   /* === NOUVELLE CHARTE GRAPHIQUE UNIFIÉE : LECTURE ZEN & STRUCTURE COLORÉE === */
   :root {
     --bg: #f3f5f8;
@@ -699,6 +750,26 @@
     <button class="btn primary" onclick="closeSvgZoom()">✕ Fermer</button>
   </div>
   <div id="svgModalBox"></div>
+</div>
+
+<div id="ytModal" onclick="if(event.target===this)closeYtModal()">
+  <div class="yt-modal-card">
+    <div class="yt-modal-top">
+      <div class="yt-modal-title" id="ytModalTitle">🎬 Vidéo bilan</div>
+      <button class="btn sm primary" onclick="closeYtModal()">✕ Fermer</button>
+    </div>
+    <div class="yt-player-wrap">
+      <div id="ytPlayerHost"></div>
+      <div id="ytPlayerFallback">
+        <div style="font-size:14px;font-weight:700;" id="ytFallbackMsg">La lecture intégrée est bloquée pour cette vidéo.</div>
+        <a id="ytFallbackBtn" class="btn primary" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">▶ Ouvrir sur YouTube</a>
+      </div>
+    </div>
+    <div class="yt-modal-foot">
+      <span>✅ Fermeture automatique à la fin (+5 XP)</span>
+      <a id="ytExtLink" class="yt-ext-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>
+    </div>
+  </div>
 </div>
 
 <div id="notionModal" onclick="if(event.target===this)closeNotionModal()">
@@ -1278,6 +1349,7 @@ function enrichHtmlTerms(htmlStr, termList, skipKey) {
       const wrapped = `<span class="${cls}" onclick="event.stopPropagation();openNotionModal('${safeKey}')">${m[0]}</span>`;
       txt = txt.slice(0, m.index) + wrapped + txt.slice(m.index + m[0].length);
       parts.splice(i, 1, ...txt.split(/(<[^>]+>)/g));
+      if (m.index > 0) i--;
       break;
     }
   }
@@ -1496,6 +1568,172 @@ window.switchTab = function(t) {
 };
 
 // ================= TAB 1: ESSENTIEL + ACCORDÉONS + CLOZE/RACONTER REPLIÉS =================
+const CHAPTER_VIDEOS = {"or1": [{"t": "Brevet : préparer l’oral (règles, barème, conseils)", "c": "Lumni (Tak Tik)", "d": "2 min 25", "u": "https://www.youtube.com/watch?v=BpCeH4MJXnQ"}, {"t": "Comment choisir son sujet et sa problématique ?", "c": "Les rouages du français", "d": "7 min 33", "u": "https://www.youtube.com/watch?v=w3Q72vgTigE"}], "or2": [{"t": "Oral du Brevet : 6 erreurs à absolument éviter !", "c": "NOVELCLASS", "d": "3 min 22", "u": "https://www.youtube.com/watch?v=R741rlWnLYc"}, {"t": "3 gestes à éviter devant le jury", "c": "e-profs", "d": "0 min 28", "u": "https://www.youtube.com/watch?v=ZEzbJ76d5HE"}], "or3": [{"t": "9 conseils pour réussir l’oral et gérer le stress", "c": "eduscience", "d": "7 min 19", "u": "https://www.youtube.com/watch?v=F2CF5zamDAc"}, {"t": "Comment se présenter et dialoguer devant un jury", "c": "Expertmemoire", "d": "4 min 52", "u": "https://www.youtube.com/watch?v=xlNqHC-L1qM"}]};
+
+let _ytApiLoading = false, _ytApiReady = false, _ytPending = null, _ytPlayer = null, _ytLoadTimer = null;
+const _ytWatched = {};
+
+function extractYtId(url) {
+  const m = String(url || '').match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+function loadYtApi(cb) {
+  if (_ytApiReady && window.YT && window.YT.Player) { cb(); return; }
+  _ytPending = cb;
+  if (_ytApiLoading) return;
+  _ytApiLoading = true;
+  const prevReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function() {
+    _ytApiReady = true;
+    if (typeof prevReady === 'function') prevReady();
+    if (_ytPending) { const fn = _ytPending; _ytPending = null; fn(); }
+  };
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.async = true;
+  s.onerror = function() {
+    _ytApiLoading = false;
+    showYtFallback('Impossible de charger le lecteur intégré (réseau ou bloqueur).');
+  };
+  document.head.appendChild(s);
+}
+
+function showYtFallback(msg) {
+  const fb = document.getElementById('ytPlayerFallback');
+  const m = document.getElementById('ytFallbackMsg');
+  if (m && msg) m.textContent = msg;
+  if (fb) fb.classList.add('show');
+}
+
+window.openYtModal = function(vidId, title, url) {
+  if (navigator.onLine === false) return;
+  if (typeof stopAudio === 'function') stopAudio();
+  const modal = document.getElementById('ytModal');
+  const tEl = document.getElementById('ytModalTitle');
+  const ext = document.getElementById('ytExtLink');
+  const fbBtn = document.getElementById('ytFallbackBtn');
+  const fb = document.getElementById('ytPlayerFallback');
+  if (!modal || !vidId) return;
+
+  tEl.textContent = '🎬 ' + title;
+  ext.href = url;
+  fbBtn.href = url;
+  fb.classList.remove('show');
+  modal.classList.add('open');
+
+  // Reset host cleanly
+  destroyYtPlayer();
+  const host = document.getElementById('ytPlayerHost');
+  if (host) host.innerHTML = '<div id="ytInnerPlayer"></div>';
+
+  clearTimeout(_ytLoadTimer);
+  _ytLoadTimer = setTimeout(() => {
+    if (!_ytPlayer) showYtFallback('Le lecteur intégré met du temps à répondre.');
+  }, 5000);
+
+  loadYtApi(() => {
+    if (!modal.classList.contains('open')) return;
+    try {
+      _ytPlayer = new window.YT.Player('ytInnerPlayer', {
+        width: '100%',
+        height: '100%',
+        videoId: vidId,
+        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+        events: {
+          onReady: function(ev) {
+            clearTimeout(_ytLoadTimer);
+            try { ev.target.playVideo(); } catch {}
+          },
+          onStateChange: function(ev) {
+            if (ev.data === 0 || (window.YT && window.YT.PlayerState && ev.data === window.YT.PlayerState.ENDED)) {
+              closeYtModal();
+              if (!_ytWatched[vidId]) {
+                _ytWatched[vidId] = true;
+                if (typeof addXP === 'function') addXP(5, 'Vidéo bilan terminée');
+              }
+            }
+          },
+          onError: function() {
+            clearTimeout(_ytLoadTimer);
+            showYtFallback('Le créateur a désactivé la lecture intégrée pour cette vidéo.');
+          }
+        }
+      });
+    } catch {
+      clearTimeout(_ytLoadTimer);
+      showYtFallback('Impossible de démarrer le lecteur intégré.');
+    }
+  });
+};
+
+function destroyYtPlayer() {
+  clearTimeout(_ytLoadTimer);
+  if (_ytPlayer) {
+    try { _ytPlayer.stopVideo(); } catch {}
+    try { _ytPlayer.destroy(); } catch {}
+    _ytPlayer = null;
+  }
+  const host = document.getElementById('ytPlayerHost');
+  if (host) host.innerHTML = '';
+}
+
+window.closeYtModal = function() {
+  destroyYtPlayer();
+  const modal = document.getElementById('ytModal');
+  if (modal) modal.classList.remove('open');
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('ytModal');
+    if (modal && modal.classList.contains('open')) closeYtModal();
+    const nm = document.getElementById('notionModal');
+    if (nm && nm.classList.contains('open')) closeNotionModal();
+  }
+});
+
+function renderYoutubeBlock(chId) {
+  const vids = (typeof CHAPTER_VIDEOS !== 'undefined' && CHAPTER_VIDEOS[chId]) ? CHAPTER_VIDEOS[chId] : [];
+  if (!vids.length) return '';
+  const online = navigator.onLine !== false;
+  return `<div class="yt-box" data-yt-box="1">
+    <div class="yt-box-head">
+      <span class="yt-box-title">🎬 ${vids.length > 1 ? 'Vidéos bilan du chapitre' : 'Vidéo bilan du chapitre'}</span>
+      <span class="yt-net-badge ${online ? 'online' : ''}" data-yt-badge="1">${online ? '▶ Lecteur intégré' : '📵 Connexion requise'}</span>
+    </div>
+    <div class="yt-list">
+      ${vids.map((v, idx) => {
+        const vidId = extractYtId(v.u);
+        const safeT = v.t.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        return `<button type="button" class="yt-link ${online ? '' : 'yt-offline'}" data-yt-link="1" onclick="openYtModal('${vidId}', '${safeT}', '${v.u}')">
+          <div class="yt-link-left">
+            <div class="yt-play">▶</div>
+            <div class="yt-info">
+              <div class="yt-title">${v.t}</div>
+              <div class="yt-meta">${v.c} • ${v.d}</div>
+            </div>
+          </div>
+          <span class="yt-arrow">Voir ▸</span>
+        </button>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function syncYoutubeOnlineState() {
+  const online = navigator.onLine !== false;
+  document.querySelectorAll('[data-yt-badge]').forEach(b => {
+    b.textContent = online ? '▶ Lecteur intégré' : '📵 Connexion requise';
+    b.classList.toggle('online', online);
+  });
+  document.querySelectorAll('[data-yt-link]').forEach(a => {
+    a.classList.toggle('yt-offline', !online);
+  });
+}
+window.addEventListener('online', syncYoutubeOnlineState);
+window.addEventListener('offline', syncYoutubeOnlineState);
+
 function renderFiche(ch) {
   const body = document.getElementById('tabBody');
   let html = '';
@@ -1573,6 +1811,7 @@ function renderFiche(ch) {
     });
     html += `</div>`;
   });
+  html += renderYoutubeBlock(ch.id);
   body.innerHTML = html;
 }
 
