@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cap Brevet 3ème — Mathématiques</title>
 <meta name="theme-color" content="#2563eb">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -782,6 +783,30 @@
     background: var(--primary-soft);
     color: var(--primary);
   }
+
+
+  /* === V47 : PLAN REPLIABLE (SOMMAIRE & FICHE) === */
+  .essentiel-box, .sec-block, .mini-acc, .yt-box { scroll-margin-top: 76px; }
+  .toc-box {
+    background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 14px; margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .toc-head {
+    padding: 10px 13px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; cursor: pointer; user-select: none; font-size: 13.5px; font-weight: 800; color: var(--primary);
+  }
+  .toc-chev { font-size: 11px; color: var(--muted); transition: transform .18s ease; }
+  .toc-box.open .toc-chev { transform: rotate(180deg); }
+  .toc-body { display: none; border-top: 1px dashed var(--border); padding: 6px 8px 8px; }
+  .toc-box.open .toc-body { display: flex; flex-direction: column; gap: 3px; }
+  .toc-btn {
+    width: 100%; text-align: left; border: none; background: transparent; color: var(--text);
+    padding: 7px 9px; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .toc-btn:hover, .toc-btn:active { background: var(--primary-soft); color: var(--primary); }
+  .toc-btn.toc-sub { padding-left: 22px; font-weight: 600; font-size: 12.5px; color: var(--muted); }
+  .toc-btn.toc-sub:hover, .toc-btn.toc-sub:active { color: var(--primary); }
 
 </style>
 </head>
@@ -2397,6 +2422,20 @@ function renderHome() {
     </div>
   `;
 
+  if (CHAPTERS.length > 3) {
+    html += `
+      <div class="toc-box" id="homeToc">
+        <div class="toc-head" onclick="document.getElementById('homeToc').classList.toggle('open')">
+          <span>📑 Accès direct aux chapitres (${CHAPTERS.length})</span>
+          <span class="toc-chev">▼</span>
+        </div>
+        <div class="toc-body">
+          ${CHAPTERS.map(c => `<button type="button" class="toc-btn" onclick="openChapter('${c.id}')"><span>${c.icon} Ch. ${c.num} — ${c.shortTitle}</span><span style="font-size:11.5px;color:var(--muted);flex-shrink:0;">${STATE.seen[c.id]?'✅':'▸'}</span></button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   html += `
     <div class="filter-bar">
       <input type="search" class="search-inp" id="chapSearch" placeholder="🔍 Chercher un chapitre, une notion, une formule…" value="${homeQuery.replace(/"/g,'&quot;')}" oninput="homeQuery=this.value;renderHome();const i=document.getElementById('chapSearch');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}">
@@ -2685,6 +2724,14 @@ window.openYtModal = function(vidId, title, url) {
 
   // Reset host cleanly
   destroyYtPlayer();
+
+  // En local (file:// ou content://), YouTube bloque le lecteur intégré (Erreur 153)
+  const isLocalFile = location.protocol === 'file:' || location.protocol === 'content:' || !location.origin || location.origin === 'null';
+  if (isLocalFile) {
+    showYtFallback('En ouverture locale (fichier téléchargé), YouTube bloque le lecteur intégré. Il fonctionnera automatiquement une fois en ligne !');
+    return;
+  }
+
   const host = document.getElementById('ytPlayerHost');
   if (host) host.innerHTML = '<div id="ytInnerPlayer"></div>';
 
@@ -2700,7 +2747,7 @@ window.openYtModal = function(vidId, title, url) {
         width: '100%',
         height: '100%',
         videoId: vidId,
-        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, origin: window.location.origin },
         events: {
           onReady: function(ev) {
             clearTimeout(_ytLoadTimer);
@@ -2758,7 +2805,7 @@ function renderYoutubeBlock(chId) {
   const vids = (typeof CHAPTER_VIDEOS !== 'undefined' && CHAPTER_VIDEOS[chId]) ? CHAPTER_VIDEOS[chId] : [];
   if (!vids.length) return '';
   const online = navigator.onLine !== false;
-  return `<div class="yt-box" data-yt-box="1">
+  return `<div class="yt-box" id="sec_videos" data-yt-box="1">
     <div class="yt-box-head">
       <span class="yt-box-title">🎬 ${vids.length > 1 ? 'Vidéos bilan du chapitre' : 'Vidéo bilan du chapitre'}</span>
       <span class="yt-net-badge ${online ? 'online' : ''}" data-yt-badge="1">${online ? '▶ Lecteur intégré' : '📵 Connexion requise'}</span>
@@ -2795,12 +2842,42 @@ function syncYoutubeOnlineState() {
 window.addEventListener('online', syncYoutubeOnlineState);
 window.addEventListener('offline', syncYoutubeOnlineState);
 
+
+window.jumpToId = function(targetId, tocId, openAccId) {
+  if (tocId) {
+    const t = document.getElementById(tocId);
+    if (t) t.classList.remove('open');
+  }
+  if (openAccId) {
+    const acc = document.getElementById(openAccId);
+    if (acc) acc.classList.add('open');
+  }
+  const el = document.getElementById(targetId);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
 function renderFiche(ch) {
   const body = document.getElementById('tabBody');
   let html = '';
 
+  const hasVids = (typeof CHAPTER_VIDEOS !== 'undefined' && CHAPTER_VIDEOS[ch.id] && CHAPTER_VIDEOS[ch.id].length);
+  html += `<div class="toc-box" id="chapToc">
+    <div class="toc-head" onclick="document.getElementById('chapToc').classList.toggle('open')">
+      <span>📑 Plan du chapitre (accès rapide)</span>
+      <span class="toc-chev">▼</span>
+    </div>
+    <div class="toc-body">
+      ${(ch.essentiel && ch.essentiel.length) ? `<button type="button" class="toc-btn" onclick="jumpToId('sec_essentiel','chapToc')"><span>⭐ L'essentiel à maîtriser</span></button>` : ''}
+      ${ch.sections.map((sec, si) =>
+        `<button type="button" class="toc-btn" onclick="jumpToId('sec_${si}','chapToc')"><span>${sec.title}</span></button>` +
+        sec.minis.map((m, mi) => `<button type="button" class="toc-btn toc-sub" onclick="jumpToId('acc_m_${si}_${mi}','chapToc','acc_m_${si}_${mi}')"><span>↳ ${m.title}</span></button>`).join('')
+      ).join('')}
+      ${hasVids ? `<button type="button" class="toc-btn" onclick="jumpToId('sec_videos','chapToc')"><span>🎬 Vidéos bilan du chapitre</span></button>` : ''}
+    </div>
+  </div>`;
+
   if (ch.essentiel && ch.essentiel.length) {
-    html += `<div class="essentiel-box">
+    html += `<div class="essentiel-box" id="sec_essentiel">
       <h3>⭐ L'essentiel à maîtriser pour le Brevet</h3>
       <div class="ess-hint">👆 Touche les mots <span class="hint-pill">mis en relief</span> pour afficher leur définition ou explication.</div>
       <ul>${ch.essentiel.map(e => `<li>${enrichCours(enrichEssentiel(e))}</li>`).join('')}</ul>
@@ -2813,7 +2890,7 @@ function renderFiche(ch) {
   </div>`;
 
   ch.sections.forEach((sec, si) => {
-    html += `<div class="sec-block">
+    html += `<div class="sec-block" id="sec_${si}">
       <div style="margin-bottom:6px;">
         <strong style="font-size:14.5px;color:var(--primary);">${sec.title}</strong>
       </div>`;
