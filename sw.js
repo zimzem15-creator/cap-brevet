@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cap-brevet-3e-v47-complet';
+const CACHE_NAME = 'cap-brevet-3e-v1.4';
 const CORE_ASSETS = [
   './',
   './index.html',

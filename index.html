@@ -227,6 +227,39 @@
     #scrollTopBtn { right: 26px; bottom: 26px; width: 48px; height: 48px; font-size: 22px; }
   }
 
+
+  .app-ver {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted, #64748b);
+    opacity: 0.58;
+    margin: 18px 0 8px;
+    letter-spacing: 0.03em;
+    user-select: none;
+  }
+
+  .prio-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid #f59e0b;
+    border-radius: 16px; padding: 14px 15px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .prio-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border);
+    text-decoration: none; color: inherit; margin-top: 7px; font-size: 13px;
+  }
+  .prio-item:active { transform: scale(.985); }
+  .sim-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 15px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .sim-row {
+    display: flex; align-items: center; gap: 10px; margin: 7px 0; font-size: 12.5px;
+  }
+  .sim-row label { width: 130px; font-weight: 700; flex-shrink: 0; }
+  .sim-row input[type="range"] { flex: 1; padding: 0; }
+  .sim-row .sim-val { width: 64px; text-align: right; font-weight: 800; color: var(--primary); flex-shrink: 0; }
+
 </style>
 </head>
 <body>
@@ -285,6 +318,34 @@
       </div>
     </div>
   </div>
+
+  <div class="prio-card" id="prioBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong style="font-size:14.5px;">🎯 Priorités du jour (tes 3 chapitres à renforcer)</strong>
+      <span class="pill warn" style="font-size:11px;">Objectif Mention TB</span>
+    </div>
+    <div id="prioList" style="margin-top:6px;"></div>
+  </div>
+
+  <details class="sim-card" id="simDetails">
+    <summary style="cursor:pointer;font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;list-style:none;">
+      <span>🏆 Simulateur de points du Brevet (800 pts)</span>
+      <span id="simSummaryBadge" class="pill ok" style="font-size:11.5px;">Calculer →</span>
+    </summary>
+    <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);">
+      <div class="sim-row"><label>Contrôle continu</label><input type="range" id="simCC" min="0" max="400" step="10" value="320" oninput="updateSim()"><span class="sim-val" id="simCCv">320 / 400</span></div>
+      <div class="sim-row"><label>📚 Français</label><input type="range" id="simFr" min="0" max="100" step="5" value="75" oninput="updateSim()"><span class="sim-val" id="simFrv">75 / 100</span></div>
+      <div class="sim-row"><label>📐 Maths</label><input type="range" id="simMa" min="0" max="100" step="5" value="75" oninput="updateSim()"><span class="sim-val" id="simMav">75 / 100</span></div>
+      <div class="sim-row"><label>🏛️ Hist-Géo-EMC</label><input type="range" id="simHg" min="0" max="50" step="2.5" value="40" oninput="updateSim()"><span class="sim-val" id="simHgv">40 / 50</span></div>
+      <div class="sim-row"><label>🔬 Sciences</label><input type="range" id="simSc" min="0" max="50" step="2.5" value="40" oninput="updateSim()"><span class="sim-val" id="simScv">40 / 50</span></div>
+      <div class="sim-row"><label>🎤 Oral du Brevet</label><input type="range" id="simOr" min="0" max="100" step="5" value="90" oninput="updateSim()"><span class="sim-val" id="simOrv">90 / 100</span></div>
+      <div style="margin-top:12px;padding:11px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);text-align:center;">
+        <div style="font-size:16px;font-weight:900;">Total : <span id="simTotal" style="color:var(--primary);">640</span> / 800</div>
+        <div class="prog-track" style="margin:7px 0;"><div class="prog-fill" id="simBar" style="width:80%"></div></div>
+        <div id="simVerdict" style="font-size:13px;font-weight:800;"></div>
+      </div>
+    </div>
+  </details>
 
   <div class="sec-label">Matières disponibles</div>
   <div class="subj-list" id="readyList"></div>
@@ -606,8 +667,115 @@
     location.href = bestSubj.file;
   };
 
+
+  const CHAPTER_TITLES = {"./brevet-methode.html": {"m1": "Réviser efficacement pour le Brevet"}, "./brevet-histoire.html": {"h1": "La Première Guerre mondiale (1914-1918)", "h1f1": "Démocraties et régimes totalitaires (1919-1939)", "h2f1": "La Seconde Guerre mondiale (1939-1945)", "h3f1": "La France défaite et occupée (1940-1944)", "h4f1": "Décolonisation et nouveaux États", "h5f1": "La Guerre froide (1947-1991)", "h6f1": "La construction européenne", "h7f1": "Le monde après 1989", "h8f1": "Refonder la République (1944-1947)", "h9f1": "La Ve République (de 1958 à nos jours)", "h10f1": "Société française (1950-1980)"}, "./brevet-geo.html": {"g1": "Les aires urbaines en France", "g1f1": "Les espaces productifs", "g2f1": "Les espaces de faible densité", "g3f1": "Aménager le territoire français", "g4f1": "Les territoires ultra-marins (DROM-COM)", "g5f1": "L’Union européenne, un nouveau territoire", "g6f1": "La France et l’Europe dans le monde"}, "./brevet-emc.html": {"ch1": "République & Citoyenneté", "c1f1": "Institutions & Justice", "c2f1": "Médias & Esprit critique", "c3f1": "Défense & Engagement"}, "./brevet-francais.html": {"fr1": "Classes grammaticales & Fonctions", "fr1f1": "La phrase complexe (Propositions)", "fr2f1": "Temps, Modes & Voix passive", "fr3f1": "Orthographe, Accords & Homophones", "fr4f1": "Lexique & Figures de style", "fr5f1": "Se raconter (Autobiographie)", "fr6f1": "Dénoncer & S’engager (Satire, Dystopie)", "fr7f1": "Poésie & Progrès scientifiques", "fr8f1": "Méthode Brevet (Questions, Dictée, Rédac)"}, "./brevet-maths.html": {"ma1": "Arithmétique & Nombres premiers", "ma1f1": "Puissances & Écriture scientifique", "ma2f1": "Calcul littéral & Identités", "ma3f1": "Équations & Équation produit nul", "ma4f1": "Proportionnalité & Pourcentages", "ma5f1": "Statistiques", "ma6f1": "Probabilités", "ma7f1": "Notion de fonction", "ma8f1": "Fonctions linéaires et affines", "ma9f1": "Théorème de Pythagore", "ma10f1": "Théorème de Thalès", "ma11f1": "Trigonométrie", "ma12f1": "Transformations & Espace (Volumes)", "ma13f1": "Scratch & Tableur (Brevet)", "ma14f1": "Boîte à outils : Aires, Angles & Calculs"}, "./brevet-sciences.html": {"sc1": "Atomes, Ions, pH & Matière (Chimie)", "sc1f1": "Forces, Poids, Mouvements & Énergie (Mécanique)", "sc2f1": "Électricité & Signaux (Son, Lumière)", "sc3f1": "Génétique, Reproduction & Évolution", "sc4f1": "Immunité, Microbes & Vaccins", "sc5f1": "Terre, Risques, Climat & Écosystèmes", "sc6f1": "Chaîne d’information, Énergie & Matériaux", "sc7f1": "Réseaux informatiques, Cyber & Écoconception", "sc8f1": "Algorigrammes, Programmation & Méthode Brevet", "sc9f1": "Système nerveux, Nutrition & Effort"}, "./brevet-oral.html": {"or1": "Règles, Barème & Choix du sujet", "or1f1": "Plan, Diaporama & Posture", "or2f1": "Entretien (10 min), Questions & Jour J"}};
+
+  function renderPriorities() {
+    const box = document.getElementById('prioList');
+    if (!box) return;
+    const candidates = [];
+    SUBJECTS.forEach(s => {
+      if (!s.ready || s.id === 'methode') return;
+      try {
+        const d = JSON.parse(safeStorage.get(s.key) || '{}');
+        const map = CHAPTER_TITLES[s.file] || {};
+        // 1. Chapters with QCM score < 80%
+        if (d.quiz) {
+          Object.entries(d.quiz).forEach(([cid, q]) => {
+            if (q && q.total > 0) {
+              const pct = Math.round((q.best / q.total) * 100);
+              if (pct < 80) {
+                candidates.push({
+                  rank: pct,
+                  file: s.file, chId: cid, tab: 'quiz',
+                  subj: s.title, icon: s.icon,
+                  title: map[cid] || cid,
+                  badge: `QCM ${q.best}/${q.total} (${pct}%)`
+                });
+              }
+            }
+          });
+        }
+        // 2. Chapters seen in class but no QCM done yet
+        if (d.seen) {
+          Object.entries(d.seen).forEach(([cid, val]) => {
+            if (val && (!d.quiz || !d.quiz[cid])) {
+              candidates.push({
+                rank: 85,
+                file: s.file, chId: cid, tab: 'quiz',
+                subj: s.title, icon: s.icon,
+                title: map[cid] || cid,
+                badge: 'Vu • QCM à faire'
+              });
+            }
+          });
+        }
+      } catch {}
+    });
+    candidates.sort((a, b) => a.rank - b.rank);
+    const top3 = candidates.slice(0, 3);
+    if (!top3.length) {
+      box.innerHTML = `<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">✨ Aucun chapitre faible détecté ! Fais un QCM ou coche « Vu » sur tes chapitres en cours pour afficher tes 3 priorités automatiques.</div>`;
+      return;
+    }
+    box.innerHTML = top3.map(it => `
+      <a class="prio-item" href="${it.file}?ch=${it.chId}&tab=${it.tab}">
+        <div style="min-width:0;">
+          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.icon} ${it.subj} — ${it.title}</div>
+        </div>
+        <span class="pill warn" style="flex-shrink:0;font-size:11px;">${it.badge} →</span>
+      </a>
+    `).join('');
+  }
+
+  const SIM_KEY = 'cap_brevet_sim_v1';
+  function loadSim() {
+    try {
+      const s = JSON.parse(safeStorage.get(SIM_KEY) || 'null');
+      if (s) {
+        ['CC','Fr','Ma','Hg','Sc','Or'].forEach(k => {
+          const el = document.getElementById('sim' + k);
+          if (el && s[k] !== undefined) el.value = s[k];
+        });
+      }
+    } catch {}
+  }
+  window.updateSim = function() {
+    const vals = {
+      CC: parseFloat(document.getElementById('simCC').value) || 0,
+      Fr: parseFloat(document.getElementById('simFr').value) || 0,
+      Ma: parseFloat(document.getElementById('simMa').value) || 0,
+      Hg: parseFloat(document.getElementById('simHg').value) || 0,
+      Sc: parseFloat(document.getElementById('simSc').value) || 0,
+      Or: parseFloat(document.getElementById('simOr').value) || 0
+    };
+    safeStorage.set(SIM_KEY, JSON.stringify(vals));
+    document.getElementById('simCCv').textContent = vals.CC + ' / 400';
+    document.getElementById('simFrv').textContent = vals.Fr + ' / 100';
+    document.getElementById('simMav').textContent = vals.Ma + ' / 100';
+    document.getElementById('simHgv').textContent = vals.Hg + ' / 50';
+    document.getElementById('simScv').textContent = vals.Sc + ' / 50';
+    document.getElementById('simOrv').textContent = vals.Or + ' / 100';
+    const tot = Math.round((vals.CC + vals.Fr + vals.Ma + vals.Hg + vals.Sc + vals.Or) * 10) / 10;
+    document.getElementById('simTotal').textContent = String(tot).replace('.', ',');
+    document.getElementById('simBar').style.width = Math.min(100, Math.round((tot / 800) * 100)) + '%';
+    const v = document.getElementById('simVerdict');
+    const b = document.getElementById('simSummaryBadge');
+    let txt = '', col = 'var(--ok)', badge = `${tot}/800`;
+    if (tot >= 640) { txt = `🏆 Mention Très Bien décrochée (+${tot - 640} pts d'avance) !`; col = 'var(--ok)'; badge = `🏆 TB (${tot}/800)`; }
+    else if (tot >= 560) { txt = `⭐ Mention Bien — il ne manque que ${640 - tot} pts pour la Mention Très Bien !`; col = 'var(--primary)'; badge = `⭐ Bien (${tot}/800)`; }
+    else if (tot >= 480) { txt = `👍 Mention Assez Bien — encore ${640 - tot} pts pour viser le Très Bien.`; col = 'var(--warn)'; badge = `AB (${tot}/800)`; }
+    else if (tot >= 400) { txt = `✅ Admis sans mention — vise +${480 - tot} pts pour la mention Assez Bien.`; col = 'var(--muted)'; badge = `Admis (${tot}/800)`; }
+    else { txt = `⚠️ En dessous de 400 pts (manque ${400 - tot} pts pour être admis).`; col = '#dc2626'; badge = `${tot}/800`; }
+    v.textContent = txt; v.style.color = col;
+    if (b) b.textContent = badge;
+  };
+
   render();
   renderActiveAlert();
+  renderPriorities();
+  loadSim();
+  updateSim();
 })();
 </script>
 
@@ -659,5 +827,7 @@
 })();
 </script>
 
+
+<div class="app-ver">Cap Brevet • v1.4</div>
 </body>
 </html>
