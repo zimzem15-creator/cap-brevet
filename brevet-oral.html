@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cap Brevet 3ème — Oral du Brevet</title>
 <meta name="theme-color" content="#7c3aed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -236,7 +237,9 @@
     padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--text); font-size: 13.5px;
   }
-  .fiche-ul { margin: 4px 0 8px; padding-left: 18px; }
+  .prose-text p { margin: 0 0 9px; line-height: 1.62; }
+  .prose-text p:last-child { margin-bottom: 4px; }
+  .fiche-ul { margin: 6px 0 10px; padding-left: 18px; }
   .fiche-ul li { margin-bottom: 5px; line-height: 1.45; }
 
   #xpToast {
@@ -258,6 +261,57 @@
   .search-inp:focus { outline: none; border-color: var(--primary); }
   .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
+
+  /* === VIDÉOS BILAN YOUTUBE (LECTEUR POP-UP INTÉGRÉ) === */
+.yt-box { margin-top: 16px; padding: 14px; border-radius: 15px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+.yt-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.yt-box-title { font-size: 14px; font-weight: 800; color: var(--text); }
+.yt-net-badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: rgba(220,38,38,.12); color: #dc2626; }
+.yt-net-badge.online { background: rgba(22,163,74,.12); color: #16a34a; }
+.yt-list { display: flex; flex-direction: column; gap: 8px; }
+.yt-link { width: 100%; text-align: left; font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); transition: transform .12s ease, opacity .15s ease; }
+.yt-link:active { transform: scale(.985); }
+.yt-link-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.yt-play { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: #dc2626; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
+.yt-info { min-width: 0; }
+.yt-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+.yt-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.yt-arrow { flex-shrink: 0; font-size: 12px; color: var(--primary); font-weight: 800; white-space: nowrap; }
+.yt-link.yt-offline { opacity: .48; pointer-events: none; filter: grayscale(1); }
+
+/* Modale lecteur vidéo YouTube */
+#ytModal {
+  display: none; position: fixed; inset: 0; z-index: 1100;
+  background: rgba(11, 18, 32, 0.94); padding: 14px;
+  align-items: center; justify-content: center; flex-direction: column;
+}
+#ytModal.open { display: flex; }
+.yt-modal-card {
+  width: 100%; max-width: 780px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+.yt-modal-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border-bottom: 1px solid var(--border);
+}
+.yt-modal-title { font-size: 13.5px; font-weight: 800; line-height: 1.25; min-width: 0; }
+.yt-player-wrap {
+  position: relative; width: 100%; padding-top: 56.25%; background: #000;
+}
+.yt-player-wrap iframe, #ytPlayerHost {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+#ytPlayerFallback {
+  display: none; position: absolute; inset: 0; background: #0f172a; color: #f8fafc;
+  padding: 20px; text-align: center; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+#ytPlayerFallback.show { display: flex; }
+.yt-modal-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 9px 14px; font-size: 12px; color: var(--muted); background: var(--surface-2);
+}
+.yt-ext-link { color: var(--muted); text-decoration: underline; font-weight: 600; font-size: 11.5px; }
 
   /* === NOUVELLE CHARTE GRAPHIQUE UNIFIÉE : LECTURE ZEN & STRUCTURE COLORÉE === */
   :root {
@@ -680,6 +734,29 @@
   }
 
 
+  /* === V47 : PLAN REPLIABLE (SOMMAIRE & FICHE) === */
+  .essentiel-box, .sec-block, .mini-acc, .yt-box { scroll-margin-top: 76px; }
+  .toc-box {
+    background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 14px; margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .toc-head {
+    padding: 10px 13px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; cursor: pointer; user-select: none; font-size: 13.5px; font-weight: 800; color: var(--primary);
+  }
+  .toc-chev { font-size: 11px; color: var(--muted); transition: transform .18s ease; }
+  .toc-box.open .toc-chev { transform: rotate(180deg); }
+  .toc-body { display: none; border-top: 1px dashed var(--border); padding: 6px 8px 8px; }
+  .toc-box.open .toc-body { display: flex; flex-direction: column; gap: 3px; }
+  .toc-btn {
+    width: 100%; text-align: left; border: none; background: transparent; color: var(--text);
+    padding: 7px 9px; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .toc-btn:hover, .toc-btn:active { background: var(--primary-soft); color: var(--primary); }
+  .toc-btn.toc-sub { padding-left: 22px; font-weight: 600; font-size: 12.5px; color: var(--muted); }
+  .toc-btn.toc-sub:hover, .toc-btn.toc-sub:active { color: var(--primary); }
+
   .app-ver {
     text-align: center;
     font-size: 11px;
@@ -710,6 +787,26 @@
     <button class="btn primary" onclick="closeSvgZoom()">✕ Fermer</button>
   </div>
   <div id="svgModalBox"></div>
+</div>
+
+<div id="ytModal" onclick="if(event.target===this)closeYtModal()">
+  <div class="yt-modal-card">
+    <div class="yt-modal-top">
+      <div class="yt-modal-title" id="ytModalTitle">🎬 Vidéo bilan</div>
+      <button class="btn sm primary" onclick="closeYtModal()">✕ Fermer</button>
+    </div>
+    <div class="yt-player-wrap">
+      <div id="ytPlayerHost"></div>
+      <div id="ytPlayerFallback">
+        <div style="font-size:14px;font-weight:700;" id="ytFallbackMsg">La lecture intégrée est bloquée pour cette vidéo.</div>
+        <a id="ytFallbackBtn" class="btn primary" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">▶ Ouvrir sur YouTube</a>
+      </div>
+    </div>
+    <div class="yt-modal-foot">
+      <span>✅ Fermeture automatique à la fin (+5 XP)</span>
+      <a id="ytExtLink" class="yt-ext-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>
+    </div>
+  </div>
 </div>
 
 <div id="notionModal" onclick="if(event.target===this)closeNotionModal()">
@@ -858,12 +955,8 @@ const CHAPTERS = [
           {
             star: true,
             title: 'Comment le jury attribue les 100 points (grille officielle)',
-            text: `<ul class="fiche-ul">
-      <li><strong>50 points — Maîtrise de l'expression orale</strong> → voix audible et articulée, débit calme, regard vers les <strong>deux jurés</strong>, posture droite, vocabulaire précis (niveau de langue courant/soutenu), capacité à <strong>parler sans lire ses notes</strong> et à dialoguer en entretien.</li>
-      <li><strong>50 points — Maîtrise du sujet présenté</strong> → clarté de la <strong>problématique</strong> et du plan, précision des connaissances et des exemples, explication de la <strong>démarche personnelle</strong> (recherches, sources, difficultés surmontées) et <strong>recul critique</strong>.</li>
-      <li><strong>Individuel vs Groupe (2 ou 3)</strong> → en individuel : <strong>5 min exposé + 10 min entretien</strong>. En groupe : <strong>10 min exposé + 15 min entretien</strong>, mais attention : la <strong>note reste strictement individuelle</strong> (il faut répartir équitablement le temps de parole).</li>
-      <li><strong>Option langue vivante</strong> → si tu présentes une partie de l'oral dans une langue étrangère étudiée au collège (anglais, espagnol, allemand…), tu montres une aisance valorisée par le jury (vérifie les modalités auprès de ton collège).</li>
-    </ul>`,
+            text: `<p>L'épreuve orale du Brevet compte pour <strong>100 points</strong>, répartis à parts égales entre la forme et le fond. La première moitié (<strong>50 points</strong>) évalue la <strong>maîtrise de l'expression orale</strong> : voix audible et bien articulée, débit calme, regard alterné vers les <strong>deux jurés</strong>, posture droite, vocabulaire précis (registre courant ou soutenu) et surtout capacité à <strong>parler sans lire ses notes</strong> puis à dialoguer naturellement durant l'entretien.</p>
+<p>La seconde moitié (<strong>50 points</strong>) récompense la <strong>maîtrise du sujet présenté</strong> : clarté de la <strong>problématique</strong> et du plan, exactitude des connaissances et des exemples, explication de ta <strong>démarche personnelle</strong> (recherches, sources, difficultés surmontées) et <strong>recul critique</strong>. Tu peux passer seul (<strong>5 min d'exposé + 10 min d'entretien</strong>) ou en groupe de 2 ou 3 élèves (<strong>10 min d'exposé + 15 min d'entretien</strong>), mais attention : la <strong>note reste strictement individuelle</strong>, ce qui oblige à répartir équitablement le temps de parole. Enfin, présenter une partie de ton oral en <strong>langue vivante</strong> (anglais, espagnol, allemand…) est une option valorisée par le jury si tu vérifies d'abord les modalités dans ton collège.</p>`,
             keywords: ['100 points', '50 expression orale', '50 maîtrise du sujet', '5 min + 10 min', 'Note individuelle'],
             memo: 'Même si tu as un petit trou sur un détail technique, un oral clair, souriant et structuré assure déjà presque tous les 50 points d’expression !',
             trap: 'En binôme, ne jamais laisser un camarade parler 8 minutes pendant que l’autre ne parle que 2 minutes : la note est individuelle !',
@@ -877,13 +970,14 @@ const CHAPTERS = [
           {
             star: true,
             title: 'Stage, EPI, PEAC, Citoyen ou Santé : quel sujet te correspond le mieux ?',
-            text: `<ul class="fiche-ul">
-      <li><strong>Parcours Avenir (le plus courant)</strong> → ton <strong>stage d'observation de 3e</strong>, la découverte d'un métier ou d'une entreprise. <em>Exemple gagnant :</em> « Comment une boulangerie artisanale s'organise-t-elle au quotidien et quels savoir-faire demande ce métier ? »</li>
-      <li><strong>EPI (Enseignement Pratique Interdisciplinaire)</strong> → un projet mené dans 2 matières au collège (ex : Techno + SVT sur l'énergie solaire, Histoire + Français sur les lettres de Poilus).</li>
-      <li><strong>PEAC (Parcours d'Éducation Artistique et Culturelle) &amp; Histoire des arts</strong> → étude d'une œuvre engagée (tableau <em>Guernica</em> de Picasso, chanson <em>Né en 17 à Leidenstadt</em>, film, bande dessinée, monument).</li>
-      <li><strong>Parcours Citoyen</strong> → engagement, valeurs de la République, laïcité, lutte contre le harcèlement, médias/fake news, défense ou rôle de délégué / éco-délégué.</li>
-      <li><strong>Parcours Santé</strong> → alimentation, sommeil, écrans, sport et santé, prévention des addictions ou gestes qui sauvent (PSC1).</li>
-    </ul>`,
+            text: `<p>Pour décrocher une excellente note, le meilleur sujet est celui qui t'intéresse vraiment et que tu maîtrises sur le bout des doigts. L'épreuve s'appuie obligatoirement sur un projet mené au collège, rattaché à l'un des cinq cadres officiels :</p>
+<ul class="fiche-ul">
+  <li><strong>Parcours Avenir (le plus courant) :</strong> ton <strong>stage d'observation de 3<sup>e</sup></strong>, la découverte d'un métier ou le fonctionnement d'une entreprise (ex : <em>« Comment une boulangerie artisanale s'organise-t-elle au quotidien et quels savoir-faire demande ce métier ? »</em>).</li>
+  <li><strong>EPI (Enseignement Pratique Interdisciplinaire) :</strong> un projet croisant deux matières du collège (ex : Techno + SVT sur l'énergie solaire, Histoire + Français sur les lettres de Poilus).</li>
+  <li><strong>PEAC &amp; Histoire des arts :</strong> l'analyse d'une œuvre engagée ou marquante (tableau <em>Guernica</em> de Picasso, chanson <em>Né en 17 à Leidenstadt</em>, film, bande dessinée, monument).</li>
+  <li><strong>Parcours Citoyen :</strong> l'engagement, les valeurs de la République, la laïcité, la lutte contre le harcèlement, l'éducation aux médias (fake news), la défense ou ton rôle de délégué / éco-délégué.</li>
+  <li><strong>Parcours Santé :</strong> l'alimentation, le sommeil, les écrans, le sport et la santé, la prévention des addictions ou les gestes qui sauvent (PSC1).</li>
+</ul>`,
             keywords: ['Parcours Avenir stage', 'EPI', 'PEAC Histoire des arts', 'Parcours Citoyen', 'Parcours Santé'],
             memo: 'Le meilleur sujet n’est pas le plus « compliqué », c’est celui que tu comprends à fond et sur lequel tu as un vrai vécu à raconter.',
             trap: 'Évite de choisir un sujet imposé qui ne t’intéresse pas du tout : le jury repère en 30 secondes si tu es impliqué ou si tu subis ton exposé.',
@@ -896,13 +990,8 @@ const CHAPTERS = [
         minis: [
           {
             title: 'Passer d’un thème vague à une problématique qui accroche le jury',
-            text: `<ul class="fiche-ul">
-      <li><strong>Thème ≠ Problématique</strong> → un thème est trop large (ex : « Mon stage chez un vétérinaire » ou « Guernica »). Une <strong>problématique</strong> est une <strong>question ouverte</strong> (qui commence par <em>Comment… ? En quoi… ? Pourquoi… ?</em>) à laquelle tout ton exposé va répondre.</li>
-      <li><strong>Avant / Après (exemples concrets)</strong> →
-        <br>• <em>Trop vague :</em> « Mon stage en pharmacie » → <strong>Problématique :</strong> « En quoi le métier de pharmacien associe-t-il conseil de santé, rigueur scientifique et gestion au quotidien ? »
-        <br>• <em>Trop vague :</em> « La Seconde Guerre mondiale dans l'art » → <strong>Problématique :</strong> « Comment Picasso dénonce-t-il la violence de la guerre totale dans son tableau <em>Guernica</em> ? »</li>
-      <li><strong>Règle d'or</strong> → chaque partie de ton plan doit apporter un élément de réponse direct à ta problématique, et ta conclusion y répond clairement.</li>
-    </ul>`,
+            text: `<p>C'est l'erreur la plus fréquente des candidats : confondre un <strong>thème</strong> (trop large, comme « Mon stage chez un vétérinaire » ou « Guernica ») avec une vraie <strong>problématique</strong>. Une problématique est une <strong>question ouverte</strong> — commençant généralement par <em>Comment… ?</em>, <em>En quoi… ?</em> ou <em>Pourquoi… ?</em> — qui donne un fil conducteur précis à tout ton exposé.</p>
+<p>Deux transformations concrètes montrent la différence : au lieu du thème vague <em>« Mon stage en pharmacie »</em>, formule <strong>« En quoi le métier de pharmacien associe-t-il conseil de santé, rigueur scientifique et gestion au quotidien ? »</strong> ; au lieu de <em>« La Seconde Guerre mondiale dans l'art »</em>, demande <strong>« Comment Picasso dénonce-t-il la violence de la guerre totale dans son tableau <em>Guernica</em> ? »</strong>. Garde toujours cette règle d'or en tête : chaque grande partie de ton plan doit apporter un élément de réponse direct à ta problématique, et ta conclusion doit y répondre clairement.</p>`,
             keywords: ['Problématique', 'Question ouverte', 'Thème vs problématique'],
             memo: 'Une bonne problématique commence par « Comment… ? », « En quoi… ? » ou « Dans quelle mesure… ? » (jamais une question à laquelle on répond par Oui/Non).',
             trap: 'Ne pas faire un « catalogue » sans fil conducteur (ex : I. La date, II. Les couleurs, III. L’auteur) : relie toujours tes observations à ta problématique !',
@@ -948,10 +1037,6 @@ const CHAPTERS = [
       {
         title: 'Question jury : « Pourquoi avez-vous choisi ce sujet plutôt qu’un autre ? »',
         plan: 'Réponse modèle : « J’ai choisi ce sujet dans le cadre du [Parcours / EPI] parce qu’il m’a particulièrement marqué cette année [donner une raison concrète ou personnelle]. Il m’a permis de découvrir [compétence / métier / œuvre] et de me poser la problématique suivante… »'
-      },
-      {
-        title: 'Question jury 2 : « En quoi votre sujet s’inscrit-il dans le parcours éducatif (ou l’EPI) que vous avez choisi ? »',
-        plan: 'Réponse modèle : Rappeler le nom exact du parcours (Avenir, Citoyen, PEAC, Santé) ou les 2 matières de l’EPI, puis montrer par 1 exemple concret ce que ce cadre t’a permis d’apprendre (découverte d’un métier, analyse d’une œuvre, engagement citoyen).'
       }
     ]
   },
@@ -977,11 +1062,12 @@ const CHAPTERS = [
           {
             star: true,
             title: 'Introduction (1 min), Développement (3 min) et Conclusion (1 min)',
-            text: `<ul class="fiche-ul">
-      <li><strong>0:00 → 1:00 | Introduction (4 étapes)</strong> → 1) Saluer : <em>« Bonjour Mesdames / Messieurs, je m'appelle… »</em> • 2) Présenter le sujet et le parcours choisi (pourquoi ce choix) • 3) Annoncer la <strong>problématique</strong> • 4) Annoncer le plan : <em>« Dans un premier temps, je présenterai… puis dans un second temps… »</em>.</li>
-      <li><strong>1:00 → 4:00 | Développement (2 ou 3 parties)</strong> → alterner <strong>explications</strong>, <strong>exemples concrets</strong> (photos, objets, schémas, anecdotes de stage ou analyse précise d'une œuvre) et <strong>démarche personnelle</strong> (comment tu as travaillé). Marquer chaque étape par des <strong>transitions orales</strong> : <em>« Après avoir vu…, intéressons-nous maintenant à… »</em>.</li>
-      <li><strong>4:00 → 5:00 | Conclusion (3 étapes)</strong> → 1) Répondre clairement à la problématique • 2) Faire un <strong>bilan personnel</strong> (ce que tu as appris, compétences, impact sur ton orientation) • 3) Proposer une <strong>ouverture</strong> (lien avec l'actualité, une autre œuvre ou ton futur projet) et terminer par : <em>« Je vous remercie de votre attention, je suis prêt à répondre à vos questions. »</em></li>
-    </ul>`,
+            text: `<p>En passant seul, ton exposé dure <strong>5 minutes</strong> : un minutage équilibré en trois temps empêche de parler trop vite ou d'être coupé par le jury.</p>
+<ul class="fiche-ul">
+  <li><strong>0:00 → 1:00 | Introduction (4 étapes) :</strong> salue poliment le jury (<em>« Bonjour Mesdames / Messieurs, je m'appelle… »</em>), présente ton sujet et le parcours choisi en expliquant pourquoi il t'a intéressé, annonce ta <strong>problématique</strong> puis ton plan (<em>« Dans un premier temps…, puis dans un second temps… »</em>).</li>
+  <li><strong>1:00 → 4:00 | Développement (2 ou 3 parties) :</strong> alterne explications claires, <strong>exemples concrets</strong> (photos, schémas, anecdotes de stage ou analyse précise d'une œuvre) et récit de ta <strong>démarche personnelle</strong>. Marque chaque étape par une <strong>transition orale</strong> (<em>« Après avoir vu…, intéressons-nous maintenant à… »</em>).</li>
+  <li><strong>4:00 → 5:00 | Conclusion (3 étapes) :</strong> réponds nettement à ta problématique, dresse un <strong>bilan personnel</strong> (ce que tu as appris, les compétences développées, l'impact sur ton orientation) et propose une <strong>ouverture</strong> (lien avec l'actualité, une autre œuvre ou ton futur projet), avant de conclure : <em>« Je vous remercie de votre attention, je suis prêt à répondre à vos questions. »</em></li>
+</ul>`,
             keywords: ['Plan I-D-C', 'Transitions orales', 'Bilan personnel', 'Ouverture'],
             memo: 'Vise 4 min 30 à 4 min 50 en répétition : avec le stress du jour J, on parle parfois un peu plus vite ou un peu plus lentement, ça te garde pile dans les 5 min !',
             trap: 'Ne jamais terminer par un « Voilà, c’est fini… » gêné ! Prépare ta dernière phrase par cœur (« Je vous remercie de votre attention… »).',
@@ -995,12 +1081,8 @@ const CHAPTERS = [
           {
             star: true,
             title: 'Règle du 3×5, PDF de secours et cartes mots-clés',
-            text: `<ul class="fiche-ul">
-      <li><strong>Diaporama épuré (5 à 7 diapos max)</strong> → 1 diapo titre (sujet + problématique + nom) + 1 diapo par grande idée + 1 diapo conclusion/sources. Appliquer la <strong>règle du 3×5</strong> : pas plus de 3 à 5 lignes courtes par diapo, police grande (≥ 24 pt), fond clair ou sobre, fort contraste.</li>
-      <li><strong>Visuels commentés</strong> → privilégier <strong>photos, schémas, frises, cartes ou chiffres clés</strong> que tu commentes à l'oral (un diaporama est un <em>support visuel</em>, pas un prompteur !).</li>
-      <li><strong>PDF de secours obligatoire</strong> → enregistrer sa présentation en format classique (.pptx / .odp) <strong>ET en PDF</strong> sur sa clé USB (et sur l'ENT/mail en secours) : un PDF ne déforme jamais les polices ni les images.</li>
-      <li><strong>Fiches bristol (mots-clés uniquement)</strong> → 2 petites fiches cartonnées numérotées (recto seul) avec le plan en gros, les transitions, 3 dates/chiffres exacts et la phrase de conclusion.</li>
-    </ul>`,
+            text: `<p>Un bon support visuel valorise immédiatement ton exposé, à condition de rester sobre et lisible. Limite ton <strong>diaporama à 5 à 7 diapositives maximum</strong> : une diapo titre (sujet, problématique, nom), une diapo par grande idée et une diapo conclusion/sources. Applique la <strong>règle du 3×5</strong> : pas plus de 3 à 5 lignes courtes par diapo, une police grande (≥ 24 pt), un fond clair ou sobre et un fort contraste. Privilégie les <strong>visuels commentés</strong> (photos, schémas, frises, cartes ou chiffres clés), car un diaporama est un <em>support visuel</em>, jamais un prompteur à lire.</p>
+<p>Pour éviter tout stress technique le jour J, enregistre systématiquement ta présentation dans son format classique (.pptx ou .odp) <strong>ET en PDF de secours</strong> sur ta clé USB (plus une copie sur l'ENT ou par mail) : un fichier PDF ne déforme jamais les polices ni les images. Enfin, remplace les feuilles A4 rédigées par <strong>2 petites fiches bristol numérotées</strong> (recto seul) contenant uniquement tes mots-clés, tes transitions, quelques dates ou chiffres exacts et ta phrase de conclusion.</p>`,
             keywords: ['Diaporama mots-clés', 'Règle du 3×5', 'PDF de secours', 'Fiches bristol'],
             memo: 'Si le jury lit ta diapo au lieu de t’écouter, c’est qu’il y a trop de texte dessus !',
             trap: 'Évite les animations gadgets qui tournent dans tous les sens et les polices fantaisies illisibles au fond de la salle.',
@@ -1013,11 +1095,8 @@ const CHAPTERS = [
         minis: [
           {
             title: 'Maîtriser son corps, sa voix et réagir à un trou de mémoire',
-            text: `<ul class="fiche-ul">
-      <li><strong>Posture « R – V – S »</strong> → <strong>R</strong>egarder alternativement les <strong>deux membres du jury</strong> (pas uniquement le prof qu'on connaît !) • <strong>V</strong>oix posée, articulée, en faisant de vraies pauses d'1 seconde entre les parties • <strong>S</strong>e tenir droit (assis ou debout selon le choix, mains posées ou gestes naturels, sans jouer avec un stylo).</li>
-      <li><strong>Gérer le stress avant d'entrer</strong> → le trac est normal et disparaît au bout de 30 secondes. Avant d'entrer, faire <strong>3 respirations lentes</strong> (inspirer 4 s, expirer 6 s) et relâcher les épaules.</li>
-      <li><strong>En cas de trou de mémoire</strong> → ne jamais paniquer ni dire « j'ai oublié » : marquer une pause calme de 2 secondes (le jury pense que tu réfléchis), jeter un œil discret à ta fiche bristol et enchaîner naturellement.</li>
-    </ul>`,
+            text: `<p>Avant même de noter le contenu, le jury est sensible à ta présence. Appuie-toi sur la posture <strong>« R – V – S »</strong> : <strong>R</strong>egarde alternativement les <strong>deux membres du jury</strong> (et pas seulement le professeur que tu connais), adopte une <strong>V</strong>oix posée et articulée en marquant de vraies pauses d'une seconde entre les parties, et tiens-toi droit (<strong>S</strong>tature calme, assis ou debout, mains posées ou gestes naturels, sans jouer avec un stylo).</p>
+<p>Le trac avant d'entrer est parfaitement normal et disparaît presque toujours après trente secondes : juste avant de frapper à la porte, fais <strong>3 respirations lentes</strong> (inspirer 4 secondes, expirer 6 secondes) et relâche les épaules. En cas de <strong>trou de mémoire</strong> pendant l'exposé, ne panique surtout pas et évite de dire « j'ai oublié » : marque une pause sereine de deux secondes (le jury aura simplement l'impression que tu réfléchis), jette un coup d'œil discret à ta fiche bristol et reprends le fil naturellement.</p>`,
             keywords: ['Posture R-V-S', 'Regard vers les deux jurés', 'Respiration anti-stress', 'Trou de mémoire'],
             memo: 'Posture « R – V – S » : Regarder le jury • Voix claire et calme • Sourire / Se tenir droit.',
             trap: 'Ne JAMAIS tourner le dos au jury pour lire l’écran projeté derrière toi : regarde ton diaporama sur l’écran d’ordinateur devant toi ou pointe brièvement puis reviens vers le jury.',
@@ -1063,10 +1142,6 @@ const CHAPTERS = [
       {
         title: 'Question jury : « Si c’était à refaire, que changeriez-vous dans votre projet ? »',
         plan: 'Réponse modèle (recul critique = bonus !) : « Avec le recul, j’aurais mieux réparti mon temps de recherche au début [ou : j’aurais interrogé un autre professionnel / approfondi tel aspect], mais cette difficulté m’a appris à mieux m’organiser et à anticiper. »'
-      },
-      {
-        title: 'Question jury 2 : « Pourquoi avez-vous choisi cette image / ce graphique sur votre diapositive n°3 ? »',
-        plan: 'Réponse modèle : Expliquer le lien direct entre le visuel et ta problématique (« J’ai choisi cette photo/ce chiffre parce qu’il illustre concrètement… »), puis ajouter un détail que tu n’avais pas eu le temps de dire pendant les 5 minutes !'
       }
     ]
   },
@@ -1092,12 +1167,8 @@ const CHAPTERS = [
           {
             star: true,
             title: 'Écoute active, réponses développées et gestion des questions pièges',
-            text: `<ul class="fiche-ul">
-      <li><strong>Écouter jusqu'au bout</strong> → ne jamais couper la parole à un juré. Si tu n'as pas compris la question, demande calmement : <em>« Pourriez-vous reformuler votre question s'il vous plaît ? »</em> (ce n'est jamais pénalisé !).</li>
-      <li><strong>Développer en 3 temps</strong> → éviter les réponses en 2 mots. Construire : <strong>1) Réponse directe</strong> + <strong>2) Explication (« parce que… »)</strong> + <strong>3) Exemple concret</strong>.</li>
-      <li><strong>Rester honnête si on bloque</strong> → si tu ne sais pas, n'invente rien ! Reconnais-le avec naturel et rebondis : <em>« Je ne connais pas ce chiffre exact, mais je sais que… »</em>.</li>
-      <li><strong>Citer des sources fiables</strong> → ne jamais répondre « sur Internet / Google ». Nomme précisément : livre ou revue du CDI, site officiel (<em>Lumni, Onisep, musée…</em>), entretien avec un professionnel, cours de 3e.</li>
-    </ul>`,
+            text: `<p>L'entretien de <strong>10 minutes</strong> n'est pas un piège mais une vraie conversation pour vérifier que tu maîtrises ton sujet et que tu sais rebondir. Commence par <strong>écouter chaque question jusqu'au bout</strong> sans couper la parole ; si une formulation t'échappe, demande calmement <em>« Pourriez-vous reformuler votre question s'il vous plaît ? »</em> — ce réflexe n'est jamais pénalisé.</p>
+<p>Évite les réponses sèches en deux mots et construis toujours tes interventions en <strong>3 temps</strong> : <strong>1) une réponse directe</strong>, <strong>2) une explication</strong> (<em>« parce que… »</em>) et <strong>3) un exemple concret</strong>. Si tu bloques sur un détail précis, reste honnête sans inventer et rebondis sur ce que tu sais : <em>« Je ne connais pas ce chiffre exact, mais je sais que… »</em>. Enfin, lorsque le jury t'interroge sur tes recherches, ne réponds jamais « sur Internet » ou « sur Google » : cite des <strong>sources fiables et précises</strong> (livre ou revue du CDI, site officiel comme <em>Lumni</em> ou <em>Onisep</em>, site de musée, entretien avec un professionnel ou cours de 3<sup>e</sup>).</p>`,
             keywords: ['Entretien', 'Dialogue bienveillant', 'Réponse développée', 'Honnêteté si on ne sait pas', 'Sources fiables'],
             memo: 'L’entretien dure 2 fois plus longtemps que l’exposé (10 min vs 5 min) : c’est là qu’on passe de 70/100 à 95/100 !',
             trap: 'Dire « J’ai trouvé ça sur Google / Wikipédia » sans préciser : cite toujours des sources précises (CDI, livre, site officiel, interview, visite).',
@@ -1111,16 +1182,17 @@ const CHAPTERS = [
           {
             star: true,
             title: 'Les 8 questions incontournables à préparer avant le jour J',
-            text: `<ul class="fiche-ul">
-      <li><strong>1. « Pourquoi avoir choisi ce sujet ? »</strong> → donner une raison personnelle et sincère (curiosité, lien avec un projet d'avenir, émotion face à une œuvre).</li>
-      <li><strong>2. « Quelles difficultés avez-vous rencontrées ? »</strong> → citer une vraie difficulté (tri des sources, synthèse en 5 min, trac, prise de contact) et surtout <strong>comment tu l'as résolue</strong>.</li>
-      <li><strong>3. « Quelles sources avez-vous utilisées et comment les avez-vous vérifiées ? »</strong> → citer 2 ou 3 sources précises et expliquer que tu as croisé les informations (esprit critique / EMC).</li>
-      <li><strong>4. « Pouvez-vous définir tel mot ou préciser tel exemple de votre diaporama ? »</strong> → connaître la définition exacte de <strong>CHAQUE mot écrit sur tes diapos</strong> !</li>
-      <li><strong>5. « Quel lien pouvez-vous faire avec un cours de 3e ? »</strong> → préparer au moins 1 passerelle concrète (Histoire, Français, EMC, Sciences, Arts).</li>
-      <li><strong>6. « Si vous aviez eu plus de temps, qu'auriez-vous approfondi ? »</strong> → montrer une piste d'ouverture pertinente.</li>
-      <li><strong>7. « Qu'est-ce que ce projet / stage vous a appris pour votre orientation ? »</strong> → compétences acquises (autonomie, rigueur, travail d'équipe) + confirmation ou élimination d'une piste de métier.</li>
-      <li><strong>8. « Si vous passiez seul / en groupe, comment avez-vous organisé le travail ? »</strong> → expliquer la répartition des tâches et l'entraide.</li>
-    </ul>`,
+            text: `<p>Même si chaque oral est unique, les jurys posent presque toujours les mêmes grandes questions pour évaluer ton recul personnel. Prépare des pistes de réponse claires pour ces <strong>8 classiques</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>1. « Pourquoi avoir choisi ce sujet ? »</strong> → donne une raison personnelle et sincère (curiosité, projet d'avenir, émotion face à une œuvre).</li>
+  <li><strong>2. « Quelles difficultés avez-vous rencontrées ? »</strong> → cite une vraie difficulté (tri des sources, synthèse en 5 min, trac, prise de contact) et explique surtout <strong>comment tu l'as résolue</strong>.</li>
+  <li><strong>3. « Quelles sources avez-vous utilisées et comment les avez-vous vérifiées ? »</strong> → nomme 2 ou 3 sources précises et montre que tu as croisé les informations.</li>
+  <li><strong>4. « Pouvez-vous définir tel mot ou préciser tel exemple de votre diaporama ? »</strong> → connais la définition exacte de <strong>CHAQUE mot écrit sur tes diapos</strong>.</li>
+  <li><strong>5. « Quel lien pouvez-vous faire avec un cours de 3<sup>e</sup> ? »</strong> → prépare au moins une passerelle concrète (Histoire, Français, EMC, Sciences ou Arts).</li>
+  <li><strong>6. « Si vous aviez eu plus de temps, qu'auriez-vous approfondi ? »</strong> → propose une piste d'ouverture pertinente.</li>
+  <li><strong>7. « Qu'est-ce que ce projet / stage vous a appris pour votre orientation ? »</strong> → mets en avant les compétences acquises (autonomie, rigueur, travail d'équipe) et l'effet sur tes choix de métier.</li>
+  <li><strong>8. « Si vous passiez seul / en groupe, comment avez-vous organisé le travail ? »</strong> → détaille la répartition des tâches, le calendrier et l'entraide.</li>
+</ul>`,
             keywords: ['Questions du jury', 'Recul critique', 'Passerelle disciplinaire', 'Définir chaque mot du diaporama'],
             memo: 'Piège classique : ne JAMAIS écrire un mot savant sur ton diaporama si tu n’es pas capable de l’expliquer simplement au jury !',
             trap: 'Répondre « Aucune difficulté, tout était facile » : cela paraît peu crédible. Expliquer comment on a surmonté un obstacle rapporte toujours des points.',
@@ -1133,12 +1205,8 @@ const CHAPTERS = [
         minis: [
           {
             title: 'De la répétition chronométrée jusqu’à la sortie de la salle',
-            text: `<ul class="fiche-ul">
-      <li><strong>J - 7 | Finaliser</strong> → terminer le plan, le diaporama (sauvegardé en <strong>PDF de secours</strong>) et les 2 fiches bristol numérotées.</li>
-      <li><strong>J - 3 | Répéter 3 fois à voix haute</strong> → utiliser l'onglet <strong>⏱️ Chrono &amp; Jury</strong> : 1re fois seul devant un miroir, 2e fois devant un parent ou un ami qui pose 5 questions, 3e fois en conditions réelles (debout ou assis, sans s'arrêter). Ajuster pour tomber entre <strong>4 min 30 et 5 min</strong>.</li>
-      <li><strong>La veille | Préparer son sac (checklist)</strong> → <strong>convocation</strong> + <strong>pièce d'identité</strong> + <strong>clé USB</strong> (avec version normale + PDF) + <strong>fiches bristol</strong> + tenue propre et confortable + bonne nuit de sommeil.</li>
-      <li><strong>Jour J | Entrée et sortie</strong> → arriver 15 min en avance, entrer avec le sourire, saluer, brancher calmement son support, dérouler son exposé puis dialoguer, et remercier avant de quitter la salle.</li>
-    </ul>`,
+            text: `<p>Une préparation étalée sur la dernière semaine supprime l'essentiel du stress. À <strong>J − 7</strong>, finalise ton plan, ton diaporama (avec sa copie <strong>PDF de secours</strong>) et tes deux fiches bristol numérotées. À <strong>J − 3</strong>, répète <strong>3 fois à voix haute</strong> avec l'onglet <strong>⏱️ Chrono &amp; Jury</strong> : une première fois seul devant un miroir, une deuxième fois devant un parent ou un ami qui te pose cinq questions, puis une troisième fois en conditions réelles sans t'arrêter, en ajustant ton débit pour tenir entre <strong>4 min 30 et 5 min</strong>.</p>
+<p><strong>La veille</strong>, prépare ton sac à l'avance : <strong>convocation</strong>, <strong>pièce d'identité</strong>, <strong>clé USB</strong> (version normale + PDF), <strong>fiches bristol</strong>, tenue propre et confortable, suivis d'une vraie nuit de sommeil. Le <strong>Jour J</strong>, arrive 15 minutes en avance, entre avec le sourire, salue le jury, branche calmement ton support, déroule ton exposé puis dialogue avec aisance, et remercie les jurés avant de quitter la salle.</p>`,
             keywords: ['Chrono 5 minutes', 'Répétitions à voix haute', 'Checklist Jour J', 'Convocation et pièce d’identité'],
             memo: 'Répéter dans sa tête ne suffit pas : seul le passage à VOIX HAUTE révèle la vraie durée et les phrases trop longues !',
             trap: 'Oublier sa convocation ou sa pièce d’identité le jour de l’épreuve officielle crée un stress inutile dès l’entrée : prépare tout la veille au soir.',
@@ -1297,6 +1365,7 @@ function enrichHtmlTerms(htmlStr, termList, skipKey) {
       const wrapped = `<span class="${cls}" onclick="event.stopPropagation();openNotionModal('${safeKey}')">${m[0]}</span>`;
       txt = txt.slice(0, m.index) + wrapped + txt.slice(m.index + m[0].length);
       parts.splice(i, 1, ...txt.split(/(<[^>]+>)/g));
+      if (m.index > 0) i--;
       break;
     }
   }
@@ -1407,6 +1476,20 @@ function renderHome() {
       </div>
     </div>
   `;
+
+  if (CHAPTERS.length > 3) {
+    html += `
+      <div class="toc-box" id="homeToc">
+        <div class="toc-head" onclick="document.getElementById('homeToc').classList.toggle('open')">
+          <span>📑 Accès direct aux chapitres (${CHAPTERS.length})</span>
+          <span class="toc-chev">▼</span>
+        </div>
+        <div class="toc-body">
+          ${CHAPTERS.map(c => `<button type="button" class="toc-btn" onclick="openChapter('${c.id}')"><span>${c.icon} Ch. ${c.num} — ${c.shortTitle}</span><span style="font-size:11.5px;color:var(--muted);flex-shrink:0;">${STATE.seen[c.id]?'✅':'▸'}</span></button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
 
   html += `
     <div class="filter-bar">
@@ -1519,12 +1602,216 @@ window.switchTab = function(t) {
 };
 
 // ================= TAB 1: ESSENTIEL + ACCORDÉONS + CLOZE/RACONTER REPLIÉS =================
+const CHAPTER_VIDEOS = {"or1": [{"t": "Brevet : préparer l’oral (règles, barème, conseils)", "c": "Lumni (Tak Tik)", "d": "2 min 25", "u": "https://www.youtube.com/watch?v=BpCeH4MJXnQ"}, {"t": "Comment choisir son sujet et sa problématique ?", "c": "Les rouages du français", "d": "7 min 33", "u": "https://www.youtube.com/watch?v=w3Q72vgTigE"}], "or2": [{"t": "Oral du Brevet : 6 erreurs à absolument éviter !", "c": "NOVELCLASS", "d": "3 min 22", "u": "https://www.youtube.com/watch?v=R741rlWnLYc"}, {"t": "3 gestes à éviter devant le jury", "c": "e-profs", "d": "0 min 28", "u": "https://www.youtube.com/watch?v=ZEzbJ76d5HE"}], "or3": [{"t": "9 conseils pour réussir l’oral et gérer le stress", "c": "eduscience", "d": "7 min 19", "u": "https://www.youtube.com/watch?v=F2CF5zamDAc"}, {"t": "Comment se présenter et dialoguer devant un jury", "c": "Expertmemoire", "d": "4 min 52", "u": "https://www.youtube.com/watch?v=xlNqHC-L1qM"}]};
+
+let _ytApiLoading = false, _ytApiReady = false, _ytPending = null, _ytPlayer = null, _ytLoadTimer = null;
+const _ytWatched = {};
+
+function extractYtId(url) {
+  const m = String(url || '').match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+function loadYtApi(cb) {
+  if (_ytApiReady && window.YT && window.YT.Player) { cb(); return; }
+  _ytPending = cb;
+  if (_ytApiLoading) return;
+  _ytApiLoading = true;
+  const prevReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function() {
+    _ytApiReady = true;
+    if (typeof prevReady === 'function') prevReady();
+    if (_ytPending) { const fn = _ytPending; _ytPending = null; fn(); }
+  };
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.async = true;
+  s.onerror = function() {
+    _ytApiLoading = false;
+    showYtFallback('Impossible de charger le lecteur intégré (réseau ou bloqueur).');
+  };
+  document.head.appendChild(s);
+}
+
+function showYtFallback(msg) {
+  const fb = document.getElementById('ytPlayerFallback');
+  const m = document.getElementById('ytFallbackMsg');
+  if (m && msg) m.textContent = msg;
+  if (fb) fb.classList.add('show');
+}
+
+window.openYtModal = function(vidId, title, url) {
+  if (navigator.onLine === false) return;
+  if (typeof stopAudio === 'function') stopAudio();
+  const modal = document.getElementById('ytModal');
+  const tEl = document.getElementById('ytModalTitle');
+  const ext = document.getElementById('ytExtLink');
+  const fbBtn = document.getElementById('ytFallbackBtn');
+  const fb = document.getElementById('ytPlayerFallback');
+  if (!modal || !vidId) return;
+
+  tEl.textContent = '🎬 ' + title;
+  ext.href = url;
+  fbBtn.href = url;
+  fb.classList.remove('show');
+  modal.classList.add('open');
+
+  // Reset host cleanly
+  destroyYtPlayer();
+
+  // En local (file:// ou content://), YouTube bloque le lecteur intégré (Erreur 153)
+  const isLocalFile = location.protocol === 'file:' || location.protocol === 'content:' || !location.origin || location.origin === 'null';
+  if (isLocalFile) {
+    showYtFallback('En ouverture locale (fichier téléchargé), YouTube bloque le lecteur intégré. Il fonctionnera automatiquement une fois en ligne !');
+    return;
+  }
+
+  const host = document.getElementById('ytPlayerHost');
+  if (host) host.innerHTML = '<div id="ytInnerPlayer"></div>';
+
+  clearTimeout(_ytLoadTimer);
+  _ytLoadTimer = setTimeout(() => {
+    if (!_ytPlayer) showYtFallback('Le lecteur intégré met du temps à répondre.');
+  }, 5000);
+
+  loadYtApi(() => {
+    if (!modal.classList.contains('open')) return;
+    try {
+      _ytPlayer = new window.YT.Player('ytInnerPlayer', {
+        width: '100%',
+        height: '100%',
+        videoId: vidId,
+        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, origin: window.location.origin },
+        events: {
+          onReady: function(ev) {
+            clearTimeout(_ytLoadTimer);
+            try { ev.target.playVideo(); } catch {}
+          },
+          onStateChange: function(ev) {
+            if (ev.data === 0 || (window.YT && window.YT.PlayerState && ev.data === window.YT.PlayerState.ENDED)) {
+              closeYtModal();
+              if (!_ytWatched[vidId]) {
+                _ytWatched[vidId] = true;
+                if (typeof addXP === 'function') addXP(5, 'Vidéo bilan terminée');
+              }
+            }
+          },
+          onError: function() {
+            clearTimeout(_ytLoadTimer);
+            showYtFallback('Le créateur a désactivé la lecture intégrée pour cette vidéo.');
+          }
+        }
+      });
+    } catch {
+      clearTimeout(_ytLoadTimer);
+      showYtFallback('Impossible de démarrer le lecteur intégré.');
+    }
+  });
+};
+
+function destroyYtPlayer() {
+  clearTimeout(_ytLoadTimer);
+  if (_ytPlayer) {
+    try { _ytPlayer.stopVideo(); } catch {}
+    try { _ytPlayer.destroy(); } catch {}
+    _ytPlayer = null;
+  }
+  const host = document.getElementById('ytPlayerHost');
+  if (host) host.innerHTML = '';
+}
+
+window.closeYtModal = function() {
+  destroyYtPlayer();
+  const modal = document.getElementById('ytModal');
+  if (modal) modal.classList.remove('open');
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('ytModal');
+    if (modal && modal.classList.contains('open')) closeYtModal();
+    const nm = document.getElementById('notionModal');
+    if (nm && nm.classList.contains('open')) closeNotionModal();
+  }
+});
+
+function renderYoutubeBlock(chId) {
+  const vids = (typeof CHAPTER_VIDEOS !== 'undefined' && CHAPTER_VIDEOS[chId]) ? CHAPTER_VIDEOS[chId] : [];
+  if (!vids.length) return '';
+  const online = navigator.onLine !== false;
+  return `<div class="yt-box" id="sec_videos" data-yt-box="1">
+    <div class="yt-box-head">
+      <span class="yt-box-title">🎬 ${vids.length > 1 ? 'Vidéos bilan du chapitre' : 'Vidéo bilan du chapitre'}</span>
+      <span class="yt-net-badge ${online ? 'online' : ''}" data-yt-badge="1">${online ? '▶ Lecteur intégré' : '📵 Connexion requise'}</span>
+    </div>
+    <div class="yt-list">
+      ${vids.map((v, idx) => {
+        const vidId = extractYtId(v.u);
+        const safeT = v.t.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        return `<button type="button" class="yt-link ${online ? '' : 'yt-offline'}" data-yt-link="1" onclick="openYtModal('${vidId}', '${safeT}', '${v.u}')">
+          <div class="yt-link-left">
+            <div class="yt-play">▶</div>
+            <div class="yt-info">
+              <div class="yt-title">${v.t}</div>
+              <div class="yt-meta">${v.c} • ${v.d}</div>
+            </div>
+          </div>
+          <span class="yt-arrow">Voir ▸</span>
+        </button>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function syncYoutubeOnlineState() {
+  const online = navigator.onLine !== false;
+  document.querySelectorAll('[data-yt-badge]').forEach(b => {
+    b.textContent = online ? '▶ Lecteur intégré' : '📵 Connexion requise';
+    b.classList.toggle('online', online);
+  });
+  document.querySelectorAll('[data-yt-link]').forEach(a => {
+    a.classList.toggle('yt-offline', !online);
+  });
+}
+window.addEventListener('online', syncYoutubeOnlineState);
+window.addEventListener('offline', syncYoutubeOnlineState);
+
+
+window.jumpToId = function(targetId, tocId, openAccId) {
+  if (tocId) {
+    const t = document.getElementById(tocId);
+    if (t) t.classList.remove('open');
+  }
+  if (openAccId) {
+    const acc = document.getElementById(openAccId);
+    if (acc) acc.classList.add('open');
+  }
+  const el = document.getElementById(targetId);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
 function renderFiche(ch) {
   const body = document.getElementById('tabBody');
   let html = '';
 
+  const hasVids = (typeof CHAPTER_VIDEOS !== 'undefined' && CHAPTER_VIDEOS[ch.id] && CHAPTER_VIDEOS[ch.id].length);
+  html += `<div class="toc-box" id="chapToc">
+    <div class="toc-head" onclick="document.getElementById('chapToc').classList.toggle('open')">
+      <span>📑 Plan du chapitre (accès rapide)</span>
+      <span class="toc-chev">▼</span>
+    </div>
+    <div class="toc-body">
+      ${(ch.essentiel && ch.essentiel.length) ? `<button type="button" class="toc-btn" onclick="jumpToId('sec_essentiel','chapToc')"><span>⭐ L'essentiel à maîtriser</span></button>` : ''}
+      ${ch.sections.map((sec, si) =>
+        `<button type="button" class="toc-btn" onclick="jumpToId('sec_${si}','chapToc')"><span>${sec.title}</span></button>` +
+        sec.minis.map((m, mi) => `<button type="button" class="toc-btn toc-sub" onclick="jumpToId('acc_m_${si}_${mi}','chapToc','acc_m_${si}_${mi}')"><span>↳ ${m.title}</span></button>`).join('')
+      ).join('')}
+      ${hasVids ? `<button type="button" class="toc-btn" onclick="jumpToId('sec_videos','chapToc')"><span>🎬 Vidéos bilan du chapitre</span></button>` : ''}
+    </div>
+  </div>`;
+
   if (ch.essentiel && ch.essentiel.length) {
-    html += `<div class="essentiel-box">
+    html += `<div class="essentiel-box" id="sec_essentiel">
       <h3>⭐ L'essentiel à maîtriser pour le Brevet</h3>
       <div class="ess-hint">👆 Touche les mots <span class="hint-pill">mis en relief</span> pour afficher un conseil ou un exemple concret.</div>
       <ul>${ch.essentiel.map(e => `<li>${enrichCours(enrichEssentiel(e))}</li>`).join('')}</ul>
@@ -1537,7 +1824,7 @@ function renderFiche(ch) {
   </div>`;
 
   ch.sections.forEach((sec, si) => {
-    html += `<div class="sec-block">
+    html += `<div class="sec-block" id="sec_${si}">
       <div style="margin-bottom:6px;">
         <strong style="font-size:14.5px;color:var(--primary);">${sec.title}</strong>
       </div>`;
@@ -1596,6 +1883,7 @@ function renderFiche(ch) {
     });
     html += `</div>`;
   });
+  html += renderYoutubeBlock(ch.id);
   body.innerHTML = html;
 }
 
@@ -1953,7 +2241,7 @@ function getFrVoices() {
     return fr.sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0));
   } catch { return []; }
 }
-function stripHtml(s) { const d = document.createElement('div'); d.innerHTML = s.replace(/<\/li>/g, '. '); return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+function stripHtml(s) { const d = document.createElement('div'); d.innerHTML = s.replace(/<\/(?:li|p)>/g, '. '); return (d.textContent || '').replace(/\s+/g, ' ').replace(/\.\s*\./g, '.').trim(); }
 function buildAudioText(ch, mode) {
   let parts = [`Chapitre ${ch.num} : ${ch.title}.`];
   ch.sections.forEach(s => {
@@ -2404,7 +2692,6 @@ window.validateOralSim = function() {
 })();
 </script>
 
-
-<div class="app-ver">Cap Brevet • v1.4</div>
+<div class="app-ver">Cap Brevet • v51</div>
 </body>
 </html>
