@@ -1283,33 +1283,57 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Nombres premiers, décomposition et applications Brevet',
+        title: '1. Divisibilité, nombres premiers et décomposition',
         svg: 'arithmetique',
         minis: [
           {
             star: true,
-            title: 'Nombres premiers et décomposition en facteurs premiers',
-            text: `<p>En arithmétique, un <strong>nombre premier</strong> est un entier qui possède <strong>exactement deux diviseurs</strong> : <strong>1</strong> et <strong>lui-même</strong>. Il est indispensable de connaître le début de la liste par cœur : <strong>2, 3, 5, 7, 11, 13, 17, 19, 23, 29</strong> (attention : 1 n'est pas premier, et 2 est le seul nombre premier pair).</p>
-<p>Pour tester rapidement si un nombre est divisible sans poser la division, on s'appuie sur les <strong>critères de divisibilité</strong> : par <strong>2</strong> (dernier chiffre pair : 0, 2, 4, 6 ou 8), par <strong>3</strong> (somme des chiffres divisible par 3), par <strong>5</strong> (finit par 0 ou 5), par <strong>9</strong> (somme des chiffres divisible par 9) et par <strong>10</strong> (finit par 0).</p>
-<p>Tout entier supérieur ou égal à 2 peut se <strong>décomposer de façon unique en produit de facteurs premiers</strong> : on le divise successivement par les plus petits nombres premiers (2, puis 3, puis 5…) jusqu'à obtenir 1. Par exemple : <em>60 = 2 × 30 = 2 × 2 × 15 = </em><strong>2² × 3 × 5</strong>.</p>`,
-            keywords: ['Nombre premier', 'Exactement 2 diviseurs', 'Décomposition facteurs premiers', 'Critères de divisibilité'],
-            memo: 'Début des nombres premiers : « 2, 3, 5, 7, 11, 13, 17, 19 » (et 1 est exclu !).',
-            trap: 'Attention : 1 n’est PAS premier (1 seul diviseur), et 9 ou 15 ne sont PAS premiers (divisibles par 3).',
-            cloze: { template: 'Un nombre [0] possède exactement [1] diviseurs : 1 et lui-même. Le plus petit nombre premier est [2].', answers: ['premier', '2', '2'] }
+            title: 'Division euclidienne, diviseurs, multiples et critères de divisibilité',
+            text: `<p>Effectuer la <strong>division euclidienne</strong> d’un entier <em>a</em> (dividende) par un entier non nul <em>b</em> (diviseur), c’est trouver deux entiers uniques — le <strong>quotient</strong> <em>q</em> et le <strong>reste</strong> <em>r</em> — tels que <strong>a = b × q + r</strong> avec <strong>0 ≤ r &lt; b</strong>. Par exemple, 47 = 5 × 9 + 2 (quotient 9, reste 2).</p>
+<p>Lorsque le reste vaut <strong>r = 0</strong> (ex : 42 = 6 × 7), on dit que <strong>6 est un diviseur de 42</strong>, que <strong>42 est un multiple de 6</strong>, ou que 42 est divisible par 6.</p>
+<p>Pour tester rapidement la divisibilité sans calculatrice, utilise les <strong>critères de divisibilité</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>Par 2 :</strong> le dernier chiffre est pair (0, 2, 4, 6 ou 8).</li>
+  <li><strong>Par 3 :</strong> la somme des chiffres est un multiple de 3 (ex : 147 → 1 + 4 + 7 = 12, divisible par 3).</li>
+  <li><strong>Par 5 :</strong> le dernier chiffre est 0 ou 5.</li>
+  <li><strong>Par 9 :</strong> la somme des chiffres est un multiple de 9.</li>
+  <li><strong>Par 10 :</strong> le dernier chiffre est 0.</li>
+</ul>`,
+            keywords: ['Division euclidienne a = b×q + r', 'Diviseur et multiple', 'Critères de divisibilité 2, 3, 5, 9, 10'],
+            memo: 'Reste r = 0 ⇒ b divise a (a est un multiple de b). Toujours vérifier 0 ≤ r < b !',
+            trap: 'Ne pas confondre DIVISEUR (plus petit ou égal au nombre, ex : 6 divise 42) et MULTIPLE (plus grand ou égal, ex : 42 est un multiple de 6).',
+            cloze: { template: 'Dans une division euclidienne a = b × q + r, le reste r est toujours strictement inférieur au [0]. Si r = 0, alors b est un [1] de a et a est un [2] de b.', answers: ['diviseur', 'diviseur', 'multiple'] }
           },
           {
             star: true,
-            title: 'Fractions irréductibles, partages (PGCD) et engrenages (PPCM)',
-            text: `<p>La décomposition en facteurs premiers est l'outil idéal pour rendre une <strong>fraction irréductible</strong> : on décompose le numérateur et le dénominateur, puis on simplifie en barrant tous les facteurs premiers communs. Pour les <strong>opérations sur les fractions</strong>, on retient trois règles : pour <strong>+ et −</strong>, il faut mettre au <strong>même dénominateur</strong> ; pour <strong>×</strong>, on multiplie numérateurs entre eux et dénominateurs entre eux ; pour <strong>÷</strong>, on <strong>multiplie par l'inverse</strong> (<em>a/b ÷ c/d = a/b × d/c</em>).</p>
-<p>Deux grands types de problèmes du Brevet reposent directement sur l'arithmétique :</p>
+            title: 'Nombres premiers et décomposition en produit de facteurs premiers',
+            text: `<p>Un <strong>nombre premier</strong> est un entier naturel qui possède <strong>exactement deux diviseurs</strong> : <strong>1</strong> et <strong>lui-même</strong>. Il faut connaître par cœur le début de la liste : <strong>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31</strong>. Attention : <strong>1 n’est pas premier</strong> (il n’a qu’un seul diviseur) et <strong>2 est le seul nombre premier pair</strong>.</p>
+<p>Tout entier supérieur ou égal à 2 peut s’écrire de façon unique comme un <strong>produit de facteurs premiers</strong>. <strong>Méthode :</strong> on divise successivement le nombre par les nombres premiers dans l’ordre croissant (2, puis 3, puis 5, puis 7…) jusqu’à obtenir 1.</p>
+<p><strong>Exemple rédigé :</strong> décomposer 180.<br>180 ÷ 2 = 90 → 90 ÷ 2 = 45 → 45 ÷ 3 = 15 → 15 ÷ 3 = 5 → 5 ÷ 5 = 1.<br>Donc <strong>180 = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5</strong>.</p>`,
+            keywords: ['Nombre premier', '2, 3, 5, 7, 11, 13, 17, 19, 23, 29', 'Décomposition en facteurs premiers', '1 n’est pas premier'],
+            memo: 'Liste vitale : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 • Décomposer = diviser par 2, puis 3, puis 5… jusqu’à 1.',
+            trap: '9, 15, 21, 27 ou 51 ne sont PAS premiers (ils sont divisibles par 3) ! Et 1 n’est jamais un nombre premier.',
+            cloze: { template: 'Un nombre premier possède exactement [0] diviseurs : 1 et lui-même. Le seul nombre premier pair est [1]. La décomposition de 12 est 2² × [2].', answers: ['deux', '2', '3'] }
+          }
+        ]
+      },
+      {
+        title: '2. Applications incontournables au Brevet (Fractions, Partages, Engrenages)',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Rendre une fraction irréductible et problèmes de partages (PGCD)',
+            text: `<p>La décomposition en facteurs premiers est l’outil roi pour résoudre trois exercices classiques du Brevet :</p>
 <ul class="fiche-ul">
-  <li><strong>Problème de partage maximal (PGCD) :</strong> pour répartir des objets en paquets identiques sans reste (ex : bonbons ou fleurs), on cherche le <strong>plus grand diviseur commun (PGCD)</strong> en multipliant les facteurs premiers communs aux deux nombres.</li>
-  <li><strong>Problème de rendez-vous ou d'engrenages (PPCM) :</strong> pour savoir quand deux roues dentées ou deux bus se retrouvent ensemble au point de départ, on cherche le <strong>plus petit multiple commun (PPCM)</strong>.</li>
+  <li><strong>1. Rendre une fraction irréductible :</strong> on décompose le numérateur et le dénominateur, puis on simplifie par tous les facteurs premiers communs. <em>Exemple :</em> 60 / 84 = (2² × 3 × 5) / (2² × 3 × 7) = <strong>5 / 7</strong> (5 et 7 n’ont aucun diviseur commun autre que 1).</li>
+  <li><strong>2. Problèmes de paquets identiques (partage équitable sans reste) :</strong> pour trouver le <strong>nombre maximal de paquets</strong> identiques avec 60 chocolats et 84 biscuits, on cherche le <strong>plus grand diviseur commun (PGCD)</strong> en multipliant les facteurs premiers communs : ici 2² × 3 = <strong>12 paquets</strong>, contenant chacun 60 ÷ 12 = 5 chocolats et 84 ÷ 12 = 7 biscuits.</li>
+  <li><strong>3. Problèmes d’engrenages ou de retours simultanés (PPCM) :</strong> deux roues de 12 et 18 dents reviennent ensemble à leur position initiale au bout du <strong>plus petit multiple commun</strong> (ici 36 dents : la roue de 12 fait 3 tours, celle de 18 fait 2 tours).</li>
 </ul>`,
-            keywords: ['Fraction irréductible', 'PGCD partage', 'PPCM engrenages'],
-            memo: 'Partage / Paquets → Diviseur commun (PGCD) • Engrenages / Tours → Multiple commun (PPCM).',
-            trap: 'Dans un problème de partage, toujours vérifier qu’il ne reste rien et donner aussi la composition de CHAQUE paquet (en divisant par le nombre de paquets).',
-            cloze: { template: 'Pour faire le maximum de paquets identiques sans reste, on cherche le plus grand [0] commun. Pour des engrenages, on cherche un [1] commun.', answers: ['diviseur', 'multiple'] }
+            keywords: ['Fraction irréductible', 'Partage équitable sans reste', 'Plus grand diviseur commun PGCD', 'Engrenages PPCM'],
+            memo: 'Paquets identiques max = Diviseur commun (PGCD) • Retour simultané / engrenages = Multiple commun (PPCM).',
+            trap: 'Dans un problème de paquets, vérifie toujours la question finale : demande-t-on le nombre de PAQUETS (12) ou la composition de CHAQUE paquet (5 et 7) ?',
+            cloze: { template: 'Pour rendre une fraction [0], on simplifie par tous les facteurs premiers communs. Pour faire le nombre maximal de paquets identiques sans reste, on cherche le plus grand [1] commun.', answers: ['irréductible', 'diviseur'] }
           }
         ]
       }
@@ -1363,19 +1387,57 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Calculer avec les puissances et écrire en notation scientifique',
+        title: '1. Puissances d’un nombre et puissances de 10',
         svg: 'puissances',
         minis: [
           {
             star: true,
-            title: 'Règles de puissances et écriture scientifique',
-            text: `<p>Les <strong>puissances de 10</strong> permettent de manipuler facilement les très grands et les très petits nombres grâce à trois règles de calcul : on <strong>additionne</strong> les exposants pour un produit (<em>10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ</em>), on les <strong>soustrait</strong> pour un quotient (<em>10ᵃ / 10ᵇ = 10ᵃ⁻ᵇ</em>) et on les <strong>multiplie</strong> pour une puissance de puissance (<em>(10ᵃ)ᵇ = 10ᵃˣᵇ</em>). Par convention, <em>10⁰ = 1</em> et <em>10⁻ⁿ = 1 / 10ⁿ</em> (un exposant négatif donne un petit nombre positif, jamais un nombre négatif).</p>
-<p>L'<strong>écriture scientifique</strong> d'un nombre est de la forme <strong>a × 10ⁿ</strong> avec <strong>1 ≤ a &lt; 10</strong> (un seul chiffre non nul avant la virgule) : par exemple <em>380 000 = </em><strong>3,8 × 10⁵</strong> et <em>0,004 = </em><strong>4 × 10⁻³</strong>. En sciences comme en maths, on associe ces puissances aux <strong>préfixes utiles</strong> : kilo (10³), méga (10⁶), giga (10⁹), milli (10⁻³), micro (10⁻⁶) et nano (10⁻⁹).</p>
-<p>Enfin, pour calculer vite et sans erreur, il faut connaître les <strong>carrés parfaits</strong> (1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144) et respecter strictement l'ordre des priorités opératoires <strong>PEMDAS</strong> (Parenthèses, Exposants, Multiplications/Divisions, Additions/Soustractions).</p>`,
-            keywords: ['10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ', '10ᵃ / 10ᵇ = 10ᵃ⁻ᵇ', 'a⁰ = 1', 'Écriture scientifique', '1 ≤ a &lt; 10'],
-            memo: 'Grand nombre → exposant POSITIF (+) • Nombre 0,00… → exposant NÉGATIF (−).',
-            trap: 'Ne jamais écrire −10⁻³ = nombre négatif : 10⁻³ = 0,001 est POSITIF ! Attention aussi : (−3)² = +9 mais −3² = −9.',
-            cloze: { template: 'Dans l’écriture scientifique a × 10ⁿ, le nombre a doit être compris entre [0] inclus et [1] exclu. De plus, 10⁰ vaut toujours [2].', answers: ['1', '10', '1'] }
+            title: 'Définition d’une puissance et règles de calcul (puissances de 10)',
+            text: `<p>Pour tout nombre <em>a</em> et tout entier positif <em>n</em>, <strong>aⁿ = a × a × … × a</strong> (<em>n</em> facteurs égaux à <em>a</em>). Par convention, <strong>a⁰ = 1</strong> (pour a ≠ 0) et <strong>a¹ = a</strong>. Pour un exposant négatif, <strong>a⁻ⁿ = 1 / aⁿ</strong> : par exemple, 10⁻³ = 1 / 1 000 = <strong>0,001</strong>.</p>
+<p>Les <strong>puissances de 10</strong> obéissent à <strong>trois règles de calcul</strong> indispensables :</p>
+<ul class="fiche-ul">
+  <li><strong>Produit (on additionne les exposants) :</strong> 10ᵃ × 10ᵇ = <strong>10ᵃ⁺ᵇ</strong> (ex : 10⁴ × 10⁻² = 10² = 100).</li>
+  <li><strong>Quotient (on soustrait les exposants) :</strong> 10ᵃ / 10ᵇ = <strong>10ᵃ⁻ᵇ</strong> (ex : 10⁵ / 10⁻² = 10⁵⁻⁽⁻²⁾ = 10⁷).</li>
+  <li><strong>Puissance de puissance (on multiplie les exposants) :</strong> (10ᵃ)ᵇ = <strong>10ᵃˣᵇ</strong> (ex : (10³)² = 10⁶).</li>
+</ul>`,
+            keywords: ['Puissances de 10', 'Exposant négatif 10⁻ⁿ = 1/10ⁿ', '10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ', '10ᵃ / 10ᵇ = 10ᵃ⁻ᵇ', '(10ᵃ)ᵇ = 10ᵃˣᵇ'],
+            memo: 'Produit → on ADDITIONNE • Quotient → on SOUSTRAIT • Puissance de puissance → on MULTIPLIE.',
+            trap: 'Un exposant négatif ne donne JAMAIS un nombre négatif ! 10⁻³ = 0,001 (positif et petit), et surtout pas −1 000. Attention aussi : (−3)² = +9 mais −3² = −9 !',
+            cloze: { template: 'Pour multiplier deux puissances de 10, on [0] les exposants. Pour diviser, on les [1]. Attention : 10⁻² vaut [2] (un nombre positif).', answers: ['additionne', 'soustrait', '0,01'] }
+          },
+          {
+            star: true,
+            title: 'Écriture scientifique (a × 10ⁿ) et préfixes scientifiques',
+            text: `<p>L’<strong>écriture scientifique</strong> d’un nombre décimal positif est de la forme <strong>a × 10ⁿ</strong>, où <strong>1 ≤ a &lt; 10</strong> (un seul chiffre différent de zéro avant la virgule) et <em>n</em> est un entier relatif.</p>
+<ul class="fiche-ul">
+  <li><strong>Grands nombres (exposant positif) :</strong> 380 000 = <strong>3,8 × 10⁵</strong> (on décale la virgule de 5 rangs vers la gauche).</li>
+  <li><strong>Petits nombres (exposant négatif) :</strong> 0,0045 = <strong>4,5 × 10⁻³</strong> (on décale la virgule de 3 rangs vers la droite).</li>
+</ul>
+<p><strong>Calcul type Brevet :</strong> pour simplifier A = (4 × 10⁵ × 3 × 10⁻²) / (6 × 10⁴), on regroupe les nombres d’un côté et les puissances de 10 de l’autre : A = (4 × 3 / 6) × (10⁵⁻² / 10⁴) = 2 × 10³⁻⁴ = <strong>2 × 10⁻¹</strong>.</p>
+<p>En maths comme en sciences, maîtrise les <strong>préfixes</strong> : <strong>Giga (G) = 10⁹</strong>, <strong>Méga (M) = 10⁶</strong>, <strong>kilo (k) = 10³</strong>, <strong>milli (m) = 10⁻³</strong>, <strong>micro (µ) = 10⁻⁶</strong>, <strong>nano (n) = 10⁻⁹</strong>.</p>`,
+            keywords: ['Écriture scientifique a × 10ⁿ', '1 ≤ a < 10', 'Préfixes Giga Méga kilo', 'milli micro nano'],
+            memo: 'Écriture scientifique = 1 seul chiffre (de 1 à 9) avant la virgule × 10ⁿ.',
+            trap: '38 × 10⁴ et 0,38 × 10⁶ ne sont PAS des écritures scientifiques ! Il faut 3,8 × 10⁵ (car 1 ≤ 3,8 < 10).',
+            cloze: { template: 'Dans l’écriture scientifique a × 10ⁿ, le nombre a vérifie [0] ≤ a < 10. Ainsi 45 000 s’écrit 4,5 × [1] et 1 nanomètre vaut [2] m.', answers: ['1', '10⁴', '10⁻⁹'] }
+          }
+        ]
+      },
+      {
+        title: '2. Ordres de grandeur et comparaison avec les puissances',
+        svg: null,
+        minis: [
+          {
+            title: 'Comparer des grands/petits nombres et calculer un rapport',
+            text: `<p>L’écriture scientifique permet de <strong>comparer instantanément</strong> des nombres immenses ou minuscules sans compter les zéros :</p>
+<ul class="fiche-ul">
+  <li>On compare d’abord les <strong>exposants</strong> de 10 : 1,2 × 10⁸ &gt; 9,8 × 10⁷ (car 8 &gt; 7).</li>
+  <li>Si les exposants sont égaux, on compare les nombres <em>a</em> : 4,7 × 10⁻⁵ &gt; 2,3 × 10⁻⁵.</li>
+</ul>
+<p>Pour savoir <strong>combien de fois</strong> un objet est plus grand qu’un autre (très fréquent en Physique et au Brevet), on divise leurs tailles en écriture scientifique : par exemple, un atome (10⁻¹⁰ m) divisé par son noyau (10⁻¹⁵ m) donne 10⁻¹⁰ / 10⁻¹⁵ = 10⁻¹⁰⁻⁽⁻¹⁵⁾ = <strong>10⁵ = 100 000 fois plus grand</strong>.</p>`,
+            keywords: ['Comparer des écritures scientifiques', 'Ordre de grandeur', 'Quotient de puissances'],
+            memo: 'Pour comparer deux écritures scientifiques : regarde d’abord l’EXPOSANT de 10 !',
+            trap: 'Attention aux exposants négatifs : −3 est PLUS GRAND que −5, donc 10⁻³ > 10⁻⁵ (0,001 > 0,00001) !',
+            cloze: { template: 'Pour comparer deux écritures scientifiques, on compare d’abord leurs [0]. Attention : 10⁻³ est plus [1] que 10⁻⁵.', answers: ['exposants', 'grand'] }
           }
         ]
       }
@@ -1429,19 +1491,57 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Développer, factoriser et prouver avec x',
+        title: '1. Développer, réduire et utiliser les identités remarquables',
         svg: 'calcul_lit',
         minis: [
           {
             star: true,
-            title: 'Développer, factoriser et programmes de calcul',
-            text: `<p>En calcul littéral, <strong>développer</strong> et <strong>factoriser</strong> sont deux opérations inverses. <strong>Développer</strong> consiste à supprimer les parenthèses par <strong>simple distributivité</strong> (<em>k(a + b) = ka + kb</em>) ou <strong>double distributivité</strong> (<em>(a + b)(c + d) = ac + ad + bc + bd</em>), puis à <strong>réduire</strong> l'expression en regroupant les termes de même famille (les x², les x et les nombres seuls).</p>
-<p>Les <strong>3 identités remarquables</strong> accélèrent à la fois le développement et la factorisation : <strong>(a + b)² = a² + 2ab + b²</strong>, <strong>(a − b)² = a² − 2ab + b²</strong> et surtout <strong>(a − b)(a + b) = a² − b²</strong>, la plus utilisée pour factoriser au Brevet.</p>
-<p>Pour <strong>factoriser</strong> (transformer une somme en produit), on procède en deux temps : 1) chercher d'abord un <strong>facteur commun</strong> (<em>3x + 6 = 3(x + 2)</em>) ; 2) s'il n'y en a pas, reconnaître <strong>a² − b² = (a − b)(a + b)</strong> (ex : <em>x² − 25 = (x − 5)(x + 5)</em>). Enfin, dans un <strong>programme de calcul</strong>, pour <strong>prouver</strong> qu'une propriété est vraie pour tout nombre, il faut obligatoirement choisir la lettre <strong>x</strong> — un exemple numérique ne prouve jamais rien (alors qu'un seul contre-exemple suffit pour prouver qu'une affirmation est fausse).</p>`,
-            keywords: ['Distributivité', 'Facteur commun', 'a² − b² = (a−b)(a+b)', 'Programme de calcul avec x'],
-            memo: 'Pour prouver → on prend x. Pour réfuter (montrer que c’est faux) → 1 seul contre-exemple suffit !',
-            trap: 'Piège du signe « − » devant une parenthèse : −(2x − 5) = −2x + 5 (on change TOUS les signes). Et (x + 3)² ≠ x² + 9 (n’oublie pas le double produit +6x !).',
-            cloze: { template: 'Transformer un produit en somme, c’est [0]. L’identité remarquable a² − b² se factorise en (a − b)[1]. Pour prouver pour tout nombre, on utilise la lettre [2].', answers: ['développer', '(a + b)', 'x'] }
+            title: 'Simple distributivité, double distributivité et réduction',
+            text: `<p><strong>Développer</strong> une expression littérale, c’est transformer un <strong>produit en somme</strong> (supprimer les parenthèses en distribuant). <strong>Réduire</strong>, c’est regrouper les termes de même famille (les <em>x²</em> ensemble, les <em>x</em> ensemble, les nombres seuls ensemble).</p>
+<ul class="fiche-ul">
+  <li><strong>Simple distributivité :</strong> <strong>k(a + b) = ka + kb</strong>.<br><em>Exemple :</em> 3(2x − 5) = 6x − 15.</li>
+  <li><strong>Double distributivité :</strong> <strong>(a + b)(c + d) = ac + ad + bc + bd</strong>.<br><em>Exemple :</em> (2x + 3)(x − 4) = 2x² − 8x + 3x − 12 = <strong>2x² − 5x − 12</strong>.</li>
+  <li><strong>Signe « − » devant une parenthèse :</strong> il change tous les signes à l’intérieur : −(3x − 5) = −3x + 5.</li>
+</ul>`,
+            keywords: ['Développer produit en somme', 'Simple distributivité', 'Double distributivité', 'Réduire une expression'],
+            memo: 'Développer = produit → somme • Réduire = additionner séparément les x², les x et les nombres.',
+            trap: 'Ne jamais additionner des familles différentes : 2x² + 3x reste 2x² + 3x (surtout pas 5x³ !). Et x × x = x², alors que x + x = 2x !',
+            cloze: { template: 'Développer transforme un [0] en somme. Attention : x + x vaut [1], tandis que x × x vaut [2].', answers: ['produit', '2x', 'x²'] }
+          },
+          {
+            star: true,
+            title: 'Les 3 identités remarquables (développer et factoriser vite)',
+            text: `<p>Trois formules d’or sont à connaître par cœur dans les deux sens (surtout la 3<sup>e</sup>, incontournable au Brevet) :</p>
+<ul class="fiche-ul">
+  <li><strong>(a + b)² = a² + 2ab + b²</strong> (ex : (x + 5)² = x² + 10x + 25).</li>
+  <li><strong>(a − b)² = a² − 2ab + b²</strong> (ex : (3x − 2)² = 9x² − 12x + 4).</li>
+  <li><strong>(a + b)(a − b) = a² − b²</strong> (ex : (2x + 7)(2x − 7) = 4x² − 49).</li>
+</ul>
+<p><strong>Astuce calcul mental :</strong> ces identités servent aussi à calculer sans calculatrice : 101² = (100 + 1)² = 10 000 + 200 + 1 = 10 201 ; et 99 × 101 = (100 − 1)(100 + 1) = 10 000 − 1 = 9 999.</p>`,
+            keywords: ['Identités remarquables', '(a + b)² = a² + 2ab + b²', '(a − b)² = a² − 2ab + b²', '(a + b)(a − b) = a² − b²'],
+            memo: 'N’oublie jamais le double produit 2ab dans (a + b)² et (a − b)² !',
+            trap: 'Erreur n°1 au Brevet : (x + 3)² ≠ x² + 9 ! Il manque le double produit : (x + 3)² = x² + 6x + 9. Et (3x)² = 9x² (et non 3x²) !',
+            cloze: { template: '(a + b)² = a² + [0] + b². Et la différence de deux carrés a² − b² se factorise en (a + b)([1]).', answers: ['2ab', 'a − b'] }
+          }
+        ]
+      },
+      {
+        title: '2. Factoriser et démontrer avec un programme de calcul',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Factoriser (facteur commun ou a² − b²) et prouver pour tout x',
+            text: `<p><strong>Factoriser</strong> est l’opération inverse du développement : c’est transformer une <strong>somme en produit</strong>. Il y a deux réflexes à tester dans l’ordre :</p>
+<ul class="fiche-ul">
+  <li><strong>1. Chercher un facteur commun :</strong> <strong>ka + kb = k(a + b)</strong>.<br><em>Exemples :</em> 12x + 18 = 6(2x + 3) • (x + 1)(2x − 3) + (x + 1)(x + 5) = (x + 1)[(2x − 3) + (x + 5)] = <strong>(x + 1)(3x + 2)</strong>.</li>
+  <li><strong>2. Reconnaître a² − b² :</strong> s’il n’y a pas de facteur commun, repère une différence de deux carrés : <strong>a² − b² = (a + b)(a − b)</strong>.<br><em>Exemple :</em> 9x² − 25 = (3x)² − 5² = <strong>(3x + 5)(3x − 5)</strong>.</li>
+</ul>
+<p><strong>Programmes de calcul au Brevet :</strong> tester avec 2 ou 3 nombres permet de <em>conjecturer</em> un résultat, mais <strong>ne prouve jamais rien</strong> ! Pour <strong>démontrer</strong> qu’une propriété est vraie pour n’importe quel nombre, il faut choisir une lettre <strong>x</strong>, traduire chaque étape en expression littérale, puis développer et réduire.</p>`,
+            keywords: ['Factoriser somme en produit', 'Facteur commun', 'Différence de carrés a² − b²', 'Démontrer avec x', 'Programme de calcul'],
+            memo: 'Factoriser = 1) Facteur commun ? 2) Sinon a² − b² = (a + b)(a − b) • Prouver pour tout nombre = faire le calcul avec x !',
+            trap: 'Un exemple numérique ne prouve JAMAIS une règle générale (en revanche, un seul contre-exemple suffit pour prouver qu’une affirmation est fausse).',
+            cloze: { template: 'Factoriser transforme une somme en [0]. Pour prouver qu’un programme de calcul marche toujours, on applique le programme à la lettre [1].', answers: ['produit', 'x'] }
           }
         ]
       }
@@ -1499,23 +1599,72 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Les 3 types d’équations du Brevet',
+        title: '1. Équations du 1er degré et mise en équation',
         svg: 'droite_graduee',
         minis: [
           {
             star: true,
-            title: '1er degré, produit nul et x² = a',
-            text: `<p>Au Brevet, trois grands types d'équations et les inéquations sont à maîtriser parfaitement :</p>
+            title: 'Résoudre une équation du 1er degré (ax + b = cx + d)',
+            text: `<p>Résoudre une <strong>équation</strong>, c’est trouver toutes les valeurs de l’inconnue <em>x</em> qui rendent l’égalité vraie. On garde toujours l’égalité en équilibre en effectuant la <strong>même opération des deux côtés</strong> :</p>
+<ol class="fiche-ul">
+  <li>On rassemble tous les termes en <em>x</em> à gauche et tous les nombres seuls à droite (en ajoutant ou soustrayant).</li>
+  <li>On réduit chaque membre pour arriver à <em>ax = b</em>.</li>
+  <li>On divise les deux membres par <em>a</em> pour isoler <em>x = b / a</em>.</li>
+  <li>On <strong>vérifie</strong> mentalement en remplaçant <em>x</em> dans l’équation de départ !</li>
+</ol>
+<p><strong>Exemple rédigé :</strong> résoudre 5x − 7 = 2x + 8.<br>5x − 2x = 8 + 7 → 3x = 15 → x = 15 / 3 = <strong>5</strong>.<br><em>Vérification :</em> 5 × 5 − 7 = 18 et 2 × 5 + 8 = 18. La solution est 5.</p>`,
+            keywords: ['Équation du 1er degré', 'Isoler l’inconnue x', 'Même opération des deux côtés', 'Vérification'],
+            memo: '1) x à gauche, nombres à droite • 2) Réduire • 3) Diviser par le coefficient de x • 4) Vérifier !',
+            trap: 'Pour passer de 3x = 15 à x, on DIVISE par 3 (x = 15/3 = 5), on ne soustrait surtout pas 3 !',
+            cloze: { template: 'Pour résoudre 4x − 3 = 17, on ajoute 3 des deux côtés (4x = 20), puis on [0] par 4, ce qui donne x = [1].', answers: ['divise', '5'] }
+          },
+          {
+            title: 'Mettre un problème en équation (méthode en 4 étapes)',
+            text: `<p>Au Brevet, l’équation n’est pas toujours donnée directement : il faut la construire à partir d’un énoncé (âge, prix, périmètre, aire, comparaison de tarifs). Applique toujours ces <strong>4 étapes</strong> :</p>
+<ol class="fiche-ul">
+  <li><strong>Choix de l’inconnue :</strong> « Soit <em>x</em> le nombre cherché (ou le prix d’un billet…). »</li>
+  <li><strong>Mise en équation :</strong> traduire l’énoncé en une égalité contenant <em>x</em>.</li>
+  <li><strong>Résolution :</strong> résoudre l’équation proprement.</li>
+  <li><strong>Conclusion :</strong> vérifier la cohérence du résultat et rédiger une phrase réponse avec l’unité.</li>
+</ol>
+<p><em>Exemple :</em> deux tarifs de cinéma : Tarif A = 9 € la séance ; Tarif B = carte à 20 € + 5 € la séance. Pour quel nombre <em>x</em> de séances paie-t-on pareil ? On résout 9x = 20 + 5x → 4x = 20 → <strong>x = 5 séances</strong>.</p>`,
+            keywords: ['Mise en équation', 'Choix de l’inconnue x', 'Comparaison de tarifs', 'Phrase réponse'],
+            memo: 'Mise en équation = 1) Soit x… → 2) Égalité → 3) Résolution → 4) Phrase réponse.',
+            trap: 'N’oublie jamais de définir clairement ce que représente x dès la première ligne de ta copie !',
+            cloze: { template: 'Pour mettre un problème en équation, on commence par définir l’[0] x, puis on traduit l’énoncé en une [1] et on conclut par une phrase réponse.', answers: ['inconnue', 'égalité'] }
+          }
+        ]
+      },
+      {
+        title: '2. Équation produit nul, équation x² = a et inéquations',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Équation produit nul (A × B = 0) et équation x² = a',
+            text: `<p>Au Brevet, deux équations du second degré tombent très souvent :</p>
 <ul class="fiche-ul">
-  <li><strong>Équation du 1<sup>er</sup> degré :</strong> on regroupe les termes en <em>x</em> d'un côté et les nombres de l'autre en faisant la même opération des deux côtés : <em>5x − 4 = 2x + 8</em> → <em>3x = 12</em> → <strong>x = 4</strong>.</li>
-  <li><strong>Équation produit nul :</strong> « un produit de facteurs est nul si et seulement si l'un au moins de ses facteurs est nul ». On ne développe surtout pas : pour <em>(2x − 6)(x + 5) = 0</em>, on résout <strong>2x − 6 = 0</strong> OU <strong>x + 5 = 0</strong>, ce qui donne <strong>2 solutions : 3 et −5</strong>.</li>
-  <li><strong>Équation x² = a :</strong> si <em>a &gt; 0</em>, il existe toujours <strong>2 solutions opposées</strong> (√a et −√a) : par exemple <em>x² = 16</em> a pour solutions <strong>4 et −4</strong> (ne jamais oublier la solution négative !). Si <em>a &lt; 0</em>, il n'y a aucune solution réelle.</li>
-</ul>
-<p>Les <strong>inéquations</strong> se résolvent exactement comme les équations du 1<sup>er</sup> degré, à une règle près : si l'on multiplie ou divise les deux membres par un nombre <strong>négatif</strong>, on <strong>inverse le sens</strong> de l'inégalité (&lt; devient &gt;). Sur une <strong>droite graduée</strong>, le crochet est tourné vers les solutions pour ≤ ou ≥ (nombre inclus), et dos aux solutions pour &lt; ou &gt; (nombre exclu).</p>`,
-            keywords: ['Équation 1er degré', 'Équation produit nul', 'Facteur nul', 'x² = a deux solutions'],
-            memo: 'Produit = 0 → on casse en 2 petites équations séparées par « OU ».',
-            trap: 'Ne JAMAIS développer une équation produit nul (sinon on se retrouve bloqué avec du x² !). Et pour x² = 25, il y a DEUX solutions : 5 et −5.',
-            cloze: { template: 'Un produit de facteurs est nul si l’un au moins des facteurs est [0]. L’équation x² = 9 possède [1] solutions : 3 et [2].', answers: ['nul', '2', '−3'] }
+  <li><strong>Équation produit nul :</strong> <em>« Un produit de facteurs est nul si et seulement si au moins l’un de ses facteurs est nul. »</em><br>Si <strong>(2x − 6)(x + 4) = 0</strong>, alors 2x − 6 = 0 <strong>OU</strong> x + 4 = 0, donc 2x = 6 ou x = −4, soit <strong>x = 3 ou x = −4</strong> (2 solutions !).</li>
+  <li><strong>Équation x² = a :</strong>
+    <br>• Si <strong>a &gt; 0</strong> : <strong>deux solutions opposées</strong> : <strong>x = √a ou x = −√a</strong> (ex : x² = 25 → x = 5 ou x = −5).
+    <br>• Si <strong>a = 0</strong> : une seule solution, <strong>x = 0</strong>.
+    <br>• Si <strong>a &lt; 0</strong> : <strong>aucune solution</strong> (un carré est toujours positif ou nul !).</li>
+</ul>`,
+            keywords: ['Équation produit nul', 'Au moins un facteur est nul', 'x² = a : deux solutions √a et −√a', 'Un carré est toujours positif'],
+            memo: 'A × B = 0 ⇒ A = 0 OU B = 0 • x² = 25 ⇒ 2 solutions : 5 ET −5 !',
+            trap: 'Erreur classique : pour x² = 16, n’oublie jamais la solution négative (−4) ! Et pour (x + 2)(3x − 1) = 0, ne développe surtout pas !',
+            cloze: { template: 'Un produit est nul si au moins un de ses [0] est nul. L’équation x² = 9 possède deux solutions : 3 et [1]. L’équation x² = −4 n’a [2] solution.', answers: ['facteurs', '−3', 'aucune'] }
+          },
+          {
+            title: 'Inéquations du 1er degré et représentation sur une droite graduée',
+            text: `<p>Une <strong>inéquation</strong> utilise un symbole d’inégalité (&lt;, &gt;, ≤, ≥). Elle se résout exactement comme une équation, avec <strong>une seule règle piège</strong> à retenir absolument :</p>
+<p><strong>Quand on multiplie ou divise les deux membres par un nombre NÉGATIF, on CHANGE LE SENS de l’inégalité !</strong></p>
+<p><em>Exemple :</em> résoudre −3x + 4 ≤ 16.<br>−3x ≤ 16 − 4 → −3x ≤ 12 → on divise par −3 (négatif, donc ≤ devient ≥) : <strong>x ≥ −4</strong>.</p>
+<p>Sur la <strong>droite graduée</strong>, on colorie la partie des solutions et on oriente le crochet : <strong>tourné vers les solutions</strong> si la valeur est incluse (≤ ou ≥), et <strong>tourné vers l’extérieur</strong> si elle est exclue (&lt; ou &gt;).</p>`,
+            keywords: ['Inéquation', 'Diviser par un négatif inverse le sens', 'Droite graduée', 'Sens du crochet'],
+            memo: 'Inéquation : diviser par un NÉGATIF = INVERSER le signe (< devient >, ≤ devient ≥) !',
+            trap: 'Ajouter ou soustraire un nombre négatif ne change PAS le sens : seul le fait de MULTIPLIER ou DIVISER par un nombre négatif l’inverse !',
+            cloze: { template: 'Dans une inéquation, si l’on divise par un nombre [0], on [1] le sens de l’inégalité. Ainsi −2x < 10 donne x [2] −5.', answers: ['négatif', 'change', '>'] }
           }
         ]
       }
@@ -1569,19 +1718,54 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Pourcentages d’évolution, vitesses et échelles',
+        title: '1. Proportionnalité, produit en croix, échelles et ratios',
         svg: 'pourcentages',
         minis: [
           {
             star: true,
-            title: 'Coefficients multiplicateurs, vitesses et conversions',
-            text: `<p>En proportionnalité, les <strong>pourcentages d'évolution</strong> se traitent rapidement grâce au <strong>coefficient multiplicateur</strong> : augmenter de <em>t %</em> revient à multiplier par <em>1 + t/100</em> (ex : +15 % → <strong>× 1,15</strong>) et diminuer de <em>t %</em> revient à multiplier par <em>1 − t/100</em> (ex : −25 % → <strong>× 0,75</strong>). Attention : deux <strong>évolutions successives</strong> se <strong>multiplient</strong> entre elles (on n'additionne jamais les pourcentages), et pour retrouver un prix initial, on divise par le coefficient multiplicateur.</p>
-<p>La <strong>vitesse moyenne</strong> relie distance et durée par la formule <strong>v = d / t</strong> (d'où <em>d = v × t</em> et <em>t = d / v</em>). Pour obtenir une vitesse en km/h, il faut convertir les minutes en heures décimales en divisant par <strong>60</strong> (ex : 45 min = 45/60 = <strong>0,75 h</strong>).</p>
-<p>Enfin, deux autres applications de la proportionnalité reviennent souvent : l'<strong>échelle</strong> d'une carte ou d'un plan vaut <strong>Échelle = distance plan / distance réelle</strong> (exprimées dans la <strong>même unité</strong>), et partager une quantité selon un <strong>ratio</strong> (ex : 50 € selon le ratio <strong>2 : 3</strong>) consiste à faire 2 + 3 = <strong>5 parts</strong> égales (1 part = 10 €, soit 20 € et 30 €).</p>`,
-            keywords: ['Coefficient multiplicateur', '1 + t/100', '1 − t/100', 'v = d / t', 'Minutes en heures ÷ 60'],
-            memo: '1 h 15 = 1,25 h • 1 h 30 = 1,5 h • 1 h 45 = 1,75 h (toujours ÷ 60 !).',
-            trap: 'Une hausse de +20 % suivie d’une baisse de −20 % NE revient PAS au prix initial : 1,20 × 0,80 = 0,96 (soit −4 % au final !).',
-            cloze: { template: 'Pour appliquer une réduction de 20 %, on multiplie par [0]. Pour convertir 2 h 30 min en heures décimales, on écrit [1] h.', answers: ['0,80', '2,5'] }
+            title: 'Reconnaître la proportionnalité, produit en croix et ratio',
+            text: `<p>Deux grandeurs sont <strong>proportionnelles</strong> si l’on passe de l’une à l’autre en multipliant toujours par un même nombre : le <strong>coefficient de proportionnalité</strong>. Graphiquement, une situation de proportionnalité est représentée par des <strong>points alignés avec l’origine (0 ; 0)</strong>.</p>
+<p>Dans un tableau de proportionnalité, on trouve une valeur manquante (quatrième proportionnelle) grâce au <strong>produit en croix</strong> : si a / b = c / d, alors <strong>a × d = b × c</strong>.</p>
+<p>Le <strong>ratio</strong> (très fréquent au Brevet) exprime un partage proportionnel : dire que l’huile et le vinaigre sont dans le <strong>ratio 3 : 1</strong> signifie qu’il y a 3 parts d’huile pour 1 part de vinaigre (soit 4 parts au total). Pour 200 mL de vinaigrette, 1 part vaut 200 ÷ 4 = 50 mL, donc 150 mL d’huile et 50 mL de vinaigre.</p>`,
+            keywords: ['Coefficient de proportionnalité', 'Droite passant par l’origine', 'Produit en croix', 'Ratio'],
+            memo: 'Graphique proportionnel = droite passant par (0 ; 0) • Ratio 3 : 2 = 3 + 2 = 5 parts au total.',
+            trap: 'Une droite qui ne passe PAS par l’origine (0 ; 0) ne représente PAS une situation de proportionnalité !',
+            cloze: { template: 'Graphiquement, la proportionnalité se reconnaît à une droite passant par l’[0]. Dans un ratio 2 : 3, il y a au total [1] parts égales.', answers: ['origine', '5'] }
+          },
+          {
+            title: 'Échelles de cartes et grandeurs composées (vitesse, débit)',
+            text: `<p>L’<strong>échelle</strong> d’un plan ou d’une carte est le rapport <strong>Échelle = longueur sur le plan / longueur réelle</strong> (dans la <strong>même unité</strong> !). Par exemple, une échelle <strong>1 / 50 000</strong> signifie que 1 cm sur la carte représente 50 000 cm = 500 m en réalité.</p>
+<p>La proportionnalité régit aussi les <strong>grandeurs composées</strong> (quotients) :</p>
+<ul class="fiche-ul">
+  <li><strong>Vitesse moyenne :</strong> <strong>v = d / t</strong> (attention aux heures décimales : 2 h 15 min = 2,25 h ; 1 h 45 min = 1,75 h ; 30 min = 0,5 h).</li>
+  <li><strong>Débit :</strong> volume écoulé par unité de temps (L/min ou m³/h).</li>
+</ul>`,
+            keywords: ['Échelle plan / réalité', 'Même unité', 'Vitesse v = d / t', 'Heures décimales'],
+            memo: 'Échelle = Plan / Réalité (MÊME UNITÉ !) • 15 min = 0,25 h • 30 min = 0,5 h • 45 min = 0,75 h.',
+            trap: 'Ne jamais écrire 1 h 30 = 1,30 h ! 30 minutes = 30 / 60 = 0,5 h, donc 1 h 30 = 1,5 h.',
+            cloze: { template: 'L’échelle d’une carte est le quotient de la longueur sur le plan par la longueur [0] dans la même unité. En heures décimales, 1 h 15 min vaut [1] h.', answers: ['réelle', '1,25'] }
+          }
+        ]
+      },
+      {
+        title: '2. Pourcentages et coefficients multiplicateurs',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Appliquer un pourcentage, augmenter/diminuer et retrouver un prix initial',
+            text: `<p>Prendre <strong>t %</strong> d’une quantité, c’est la multiplier par <strong>t / 100</strong>. Pour calculer une proportion en pourcentage : <strong>(Partie / Total) × 100</strong>.</p>
+<p>Pour les <strong>évolutions</strong> (soldes, TVA, hausses), utilise impérativement le <strong>coefficient multiplicateur</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>Augmenter de t %</strong> revient à multiplier par <strong>1 + t / 100</strong> (ex : +20 % ⇒ × <strong>1,20</strong> ; +5 % ⇒ × <strong>1,05</strong>).</li>
+  <li><strong>Diminuer de t %</strong> revient à multiplier par <strong>1 − t / 100</strong> (ex : −30 % ⇒ × <strong>0,70</strong> ; −15 % ⇒ × <strong>0,85</strong>).</li>
+  <li><strong>Retrouver le prix initial avant soldes :</strong> on <strong>DIVISE</strong> par le coefficient multiplicateur ! <em>Exemple :</em> un pull coûte 56 € après −30 % (× 0,70). Prix initial = 56 ÷ 0,70 = <strong>80 €</strong>.</li>
+</ul>
+<p><strong>Évolutions successives :</strong> on <strong>multiplie</strong> les coefficients entre eux (on n’additionne jamais les pourcentages !). Une baisse de 20 % puis une hausse de 20 % donne × 0,80 × 1,20 = <strong>× 0,96</strong> (soit −4 % au final).</p>`,
+            keywords: ['Coefficient multiplicateur', 'Augmenter 1 + t/100', 'Diminuer 1 − t/100', 'Retrouver prix initial : diviser', 'Évolutions successives'],
+            memo: '+t % → × (1 + t/100) • −t % → × (1 − t/100) • Retrouver le prix d’avant → DIVISER par le coefficient !',
+            trap: 'Piège classique du Brevet : baisser de 20 % puis augmenter de 20 % NE ramène PAS au prix de départ (0,8 × 1,2 = 0,96 ⇒ −4 %) !',
+            cloze: { template: 'Diminuer un prix de 25 % revient à le multiplier par [0]. Pour retrouver un prix initial après une hausse de 10 %, on [1] le prix final par [2].', answers: ['0,75', 'divise', '1,10'] }
           }
         ]
       }
@@ -1635,23 +1819,56 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Moyenne, médiane et étendue : les 3 indicateurs du Brevet',
+        title: '1. Indicateurs de position : moyenne et médiane',
         svg: null,
         minis: [
           {
             star: true,
-            title: 'Calculer et interpréter les 3 indicateurs',
-            text: `<p>Pour résumer et comparer des séries de données chiffrées (notes, salaires, températures), les statistiques utilisent trois indicateurs complémentaires :</p>
+            title: 'Moyenne simple, moyenne pondérée et fréquence',
+            text: `<p>En statistiques, une série de données s’organise souvent en tableau avec les valeurs et leurs <strong>effectifs</strong> (nombre d’apparitions). La somme de tous les effectifs est l’<strong>effectif total N</strong>, et la <strong>fréquence</strong> d’une valeur vaut <strong>effectif / N</strong> (comprise entre 0 et 1, ou multipliée par 100 en %).</p>
 <ul class="fiche-ul">
-  <li><strong>La moyenne :</strong> somme des valeurs divisée par l'effectif total <em>N</em>. Dans un tableau d'effectifs, on calcule la moyenne pondérée : <em>(v₁×n₁ + v₂×n₂ + …) ÷ N</em>. Elle est sensible aux valeurs extrêmes.</li>
-  <li><strong>La médiane :</strong> valeur qui partage la série en deux groupes de même effectif (50 % / 50 %). <strong>Étape 1 obligatoire : toujours ranger les valeurs dans l'ordre croissant !</strong> Si <em>N</em> est <strong>impair</strong>, c'est la valeur centrale ; si <em>N</em> est <strong>pair</strong>, c'est la moyenne des deux valeurs centrales.</li>
-  <li><strong>L'étendue :</strong> différence <strong>Max − Min</strong>. Plus l'étendue est petite, plus la série est <strong>homogène</strong> (valeurs regroupées).</li>
+  <li><strong>Moyenne simple :</strong> somme de toutes les valeurs divisée par l’effectif total N.</li>
+  <li><strong>Moyenne pondérée (tableau d’effectifs ou coefficients) :</strong> on multiplie chaque valeur par son effectif (ou son coefficient), on additionne tout, puis on divise par la <strong>somme des effectifs</strong> (ou des coefficients).<br><em>Exemple :</em> 12 (coeff 2) et 15 (coeff 3) → (12 × 2 + 15 × 3) ÷ (2 + 3) = 69 ÷ 5 = <strong>13,8</strong>.</li>
+</ul>`,
+            keywords: ['Effectif total N', 'Fréquence = effectif / N', 'Moyenne simple', 'Moyenne pondérée'],
+            memo: 'Moyenne pondérée = Somme des (valeur × effectif) ÷ Effectif total N.',
+            trap: 'Pour une moyenne pondérée, ne divise JAMAIS par le nombre de colonnes du tableau, mais bien par l’EFFECTIF TOTAL (somme des effectifs ou coefficients) !',
+            cloze: { template: 'La [0] d’une valeur est le quotient de son effectif par l’effectif total N. Pour une moyenne [1], on divise par la somme des effectifs (ou coefficients).', answers: ['fréquence', 'pondérée'] }
+          },
+          {
+            star: true,
+            title: 'La médiane : méthode exacte (effectif pair ou impair) et interprétation',
+            text: `<p>La <strong>médiane</strong> est une valeur qui partage la série <strong>rangée dans l’ordre croissant</strong> en deux groupes de même effectif : <strong>au moins 50 %</strong> des valeurs lui sont inférieures ou égales, et <strong>au moins 50 %</strong> lui sont supérieures ou égales.</p>
+<p><strong>Étape 0 obligatoire :</strong> toujours <strong>ranger la série dans l’ordre croissant</strong> avant de chercher la médiane !</p>
+<ul class="fiche-ul">
+  <li><strong>Si l’effectif total N est IMPAIR</strong> (ex : N = 7) : la médiane est la valeur centrale exacte, au rang (N + 1) / 2 (ici la <strong>4<sup>e</sup> valeur</strong>).</li>
+  <li><strong>Si l’effectif total N est PAIR</strong> (ex : N = 8) : on prend la moyenne des deux valeurs centrales, la <strong>4<sup>e</sup> et la 5<sup>e</sup> valeur</strong>.</li>
 </ul>
-<p>Dans un tableau statistique, on calcule aussi la <strong>fréquence</strong> (<strong>fréquence = effectif / total</strong>, entre 0 et 1, ou en % en multipliant par 100) et on utilise une ligne d'<strong>Effectifs Cumulés Croissants (ECC)</strong> pour repérer rapidement la médiane.</p>`,
-            keywords: ['Moyenne pondérée', 'Médiane ordre croissant', 'Étendue Max − Min', 'Homogène'],
-            memo: 'Médiane = « Milieu après Mise en ordre » • Étendue = « Écart Max − Min ».',
-            trap: 'Oublier de ranger les valeurs dans l’ordre croissant avant de chercher la médiane est l’erreur n°1 au Brevet !',
-            cloze: { template: 'Avant de calculer la [0], il faut toujours ranger les données dans l’ordre [1]. L’[2] est égale à Max − Min.', answers: ['médiane', 'croissant', 'étendue'] }
+<p>Contrairement à la moyenne, la médiane est <strong>peu sensible aux valeurs extrêmes</strong> (un salaire très élevé fait bondir la moyenne, mais ne bouge pas la médiane).</p>`,
+            keywords: ['Médiane ordre croissant', 'Au moins 50 %', 'Effectif impair : valeur centrale', 'Effectif pair : demi-somme des 2 centrales'],
+            memo: 'Médiane = 1) RANGER dans l’ordre croissant • 2) Couper l’effectif en deux (50 % / 50 %).',
+            trap: 'Piège n°1 du Brevet : oublier de ranger la série dans l’ordre croissant avant de chercher la médiane !',
+            cloze: { template: 'Avant de calculer une médiane, il faut toujours ranger les valeurs dans l’ordre [0]. Si N = 9, la médiane est la [1]e valeur.', answers: ['croissant', '5'] }
+          }
+        ]
+      },
+      {
+        title: '2. Indicateur de dispersion (étendue) et comparaison de séries',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Calculer l’étendue et comparer deux séries statistiques au Brevet',
+            text: `<p>L’<strong>étendue</strong> mesure la <strong>dispersion</strong> (l’étalement) d’une série : <strong>Étendue = Valeur maximale − Valeur minimale</strong>. Plus l’étendue est petite, plus la série est <strong>homogène</strong> (valeurs regroupées) ; plus elle est grande, plus la série est <strong>hétérogène</strong> (dispersée).</p>
+<p><strong>Question classique du Brevet :</strong> <em>« Comparer les performances de deux classes ou deux sportifs. »</em> Pour obtenir tous les points, appuie-toi sur <strong>deux types d’indicateurs complémentaires</strong> :</p>
+<ul class="fiche-ul">
+  <li>La <strong>moyenne</strong> ou la <strong>médiane</strong> pour comparer le niveau global (ex : « la classe A a une moyenne plus élevée »).</li>
+  <li>L’<strong>étendue</strong> pour comparer la régularité (ex : « le coureur B a une étendue plus faible, ses temps sont donc plus réguliers »).</li>
+</ul>`,
+            keywords: ['Étendue = Max − Min', 'Dispersion homogène hétérogène', 'Comparer moyenne/médiane et étendue'],
+            memo: 'Étendue = Max − Min • Petite étendue = régulier / homogène • Grande étendue = dispersé / hétérogène.',
+            trap: 'Attention aux tableaux d’effectifs : l’étendue se calcule avec le Max et le Min des VALEURS étudiées (ex : les notes), JAMAIS avec les effectifs !',
+            cloze: { template: 'L’[0] vaut Valeur maximale moins Valeur minimale. Plus elle est petite, plus la série est [1] (régulière).', answers: ['étendue', 'homogène'] }
           }
         ]
       }
@@ -1704,19 +1921,55 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Calculer une probabilité simple ou à 2 épreuves',
+        title: '1. Expérience aléatoire, vocabulaire et calcul de probabilités',
         svg: 'arbre_proba',
         minis: [
           {
             star: true,
-            title: 'Équiprobabilité, contraire et expérience à 2 épreuves',
-            text: `<p>Une probabilité mesure les chances qu'un événement se réalise : c'est toujours un nombre compris entre <strong>0</strong> (événement impossible) et <strong>1</strong> (événement certain). En situation d'<strong>équiprobabilité</strong> (dé équilibré, boules indiscernables au toucher), chaque issue a la même chance de sortir et l'on applique la formule : <em>p(A) = nombre de cas favorables / nombre de cas possibles</em>.</p>
-<p>L'<strong>événement contraire</strong> (« ne pas obtenir A », noté Ā) vérifie la relation <strong>p(Ā) = 1 − p(A)</strong>, particulièrement pratique pour les questions contenant l'expression « au moins un ». Lorsqu'une expérience comporte <strong>2 épreuves</strong> (lancer 2 dés, tirer 2 boules), on organise toutes les issues dans un <strong>tableau à double entrée</strong> ou un <strong>arbre de probabilités</strong> : le long d'un chemin de l'arbre, on multiplie les probabilités. Attention aux tirages <strong>sans remise</strong> : le nombre total d'issues diminue de 1 au second tirage.</p>
-<p>Enfin, selon la <strong>loi des grands nombres</strong>, plus on répète une expérience aléatoire un grand nombre de fois, plus la <strong>fréquence observée</strong> se stabilise autour de la probabilité théorique.</p>`,
-            keywords: ['Entre 0 et 1', 'Cas favorables / possibles', 'Événement contraire 1 − p(A)', 'Arbre ou tableau', 'Avec ou sans remise'],
-            memo: 'Sur un arbre : le long d’une branche on MULTIPLIE ; pour réunir 2 chemins on ADDITIONNE.',
-            trap: 'Une probabilité ne peut JAMAIS être supérieure à 1 ni négative ! Si tu trouves 1,4 ou −0,2, c’est forcément faux.',
-            cloze: { template: 'Une probabilité est toujours comprise entre [0] et [1]. La probabilité de l’événement contraire de A vaut [2].', answers: ['0', '1', '1 − p(A)'] }
+            title: 'Issues, équiprobabilité, événement contraire et bornes (0 à 1)',
+            text: `<p>Une <strong>expérience aléatoire</strong> est une expérience dont on connaît tous les résultats possibles (les <strong>issues</strong>), sans pouvoir prévoir avec certitude lequel va se produire (lancer d’un dé, tirage d’une boule dans une urne).</p>
+<p>En situation d’<strong>équiprobabilité</strong> (toutes les issues ont la même chance de sortir), la probabilité d’un événement A vaut :</p>
+<p><strong>P(A) = Nombre d’issues favorables à A / Nombre total d’issues</strong>.</p>
+<ul class="fiche-ul">
+  <li><strong>Encadrement :</strong> une probabilité est toujours comprise entre <strong>0 et 1</strong> (0 ≤ P(A) ≤ 1). 0 = événement impossible ; 1 = événement certain.</li>
+  <li><strong>Somme des probabilités :</strong> la somme des probabilités de toutes les issues vaut toujours <strong>1</strong>.</li>
+  <li><strong>Événement contraire (non A) :</strong> <strong>P(non A) = 1 − P(A)</strong> (ex : si P(gagner) = 0,35, alors P(ne pas gagner) = 1 − 0,35 = 0,65).</li>
+</ul>`,
+            keywords: ['Expérience aléatoire issues', 'Équiprobabilité', '0 ≤ P(A) ≤ 1', 'Événement contraire P(non A) = 1 − P(A)'],
+            memo: 'P(A) = cas favorables / cas possibles • Toujours entre 0 et 1 • P(non A) = 1 − P(A).',
+            trap: 'Une probabilité ne peut JAMAIS être négative ni supérieure à 1 (ex : 1,2 ou 120 % est forcément faux !).',
+            cloze: { template: 'Une probabilité est toujours comprise entre [0] et 1. La probabilité de l’événement contraire « non A » vaut [1] − P(A).', answers: ['0', '1'] }
+          },
+          {
+            title: 'Lien entre fréquence et probabilité (loi des grands nombres)',
+            text: `<p>Lorsqu’on répète une expérience aléatoire un très grand nombre de fois (par exemple 10 000 lancers d’un dé sur tableur ou Scratch), la <strong>fréquence observée</strong> d’une issue (ex : obtenir un 6) <strong>se stabilise</strong> et se rapproche de sa <strong>probabilité théorique</strong> (1/6 ≈ 0,167).</p>
+<p>Attention toutefois : sur un petit nombre de lancers (ex : 10 lancers de pièce), on peut très bien obtenir 7 fois Pile et 3 fois Face sans que la pièce soit truquée : c’est la fluctuation d’échantillonnage. De plus, le hasard n’a <strong>pas de mémoire</strong> : après 5 « Pile » de suite, la probabilité d’obtenir « Face » au 6<sup>e</sup> lancer reste exactement <strong>1/2 (0,5)</strong>.</p>`,
+            keywords: ['Fréquence vs probabilité', 'Loi des grands nombres', 'Le hasard n’a pas de mémoire'],
+            memo: 'Sur un très grand nombre d’essais, la fréquence se stabilise autour de la probabilité • Le hasard n’a pas de mémoire.',
+            trap: 'Si un dé équilibré sort 4 fois de suite le chiffre 6, la probabilité d’obtenir 6 au 5e lancer reste toujours 1/6 (et non moins !).',
+            cloze: { template: 'Quand on répète une expérience un très grand nombre de fois, la [0] observée se rapproche de la [1] théorique.', answers: ['fréquence', 'probabilité'] }
+          }
+        ]
+      },
+      {
+        title: '2. Expériences à deux épreuves : tableau et arbre pondéré',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Tableau à double entrée et arbre des probabilités (avec ou sans remise)',
+            text: `<p>Pour une <strong>expérience à deux épreuves</strong> (lancer 2 dés, tirer 2 boules successivement), on utilise deux outils visuels infaillibles :</p>
+<ul class="fiche-ul">
+  <li><strong>Le tableau à double entrée :</strong> idéal pour lister toutes les issues équiprobables (ex : 2 dés → 6 × 6 = 36 cases).</li>
+  <li><strong>L’arbre pondéré des probabilités :</strong> on écrit la probabilité sur chaque branche.
+    <br>• <strong>Règle 1 (produit) :</strong> la probabilité d’un chemin complet est le <strong>PRODUIT</strong> des probabilités des branches suivies.
+    <br>• <strong>Règle 2 (somme) :</strong> si plusieurs chemins réalisent l’événement cherché, on <strong>ADDITIONNE</strong> leurs probabilités.</li>
+</ul>
+<p><strong>Piège Brevet — Avec ou sans remise :</strong> dans un tirage <strong>avec remise</strong>, les probabilités restent identiques au 2<sup>e</sup> tirage. Dans un tirage <strong>sans remise</strong>, il y a <strong>une boule en moins au total</strong> (et une en moins de la couleur déjà tirée) sur les branches du 2<sup>e</sup> niveau !</p>`,
+            keywords: ['Tableau à double entrée', 'Arbre pondéré', 'Produit sur un chemin', 'Somme de plusieurs chemins', 'Avec ou sans remise'],
+            memo: 'Arbre : on MULTIPLIE le long d’un chemin • On ADDITIONNE plusieurs chemins gagnants • Vérifier « avec » ou « sans remise » !',
+            trap: 'Au 2e tirage SANS remise dans une urne de 10 boules, le dénominateur passe de 10 à 9 !',
+            cloze: { template: 'Sur un arbre pondéré, la probabilité d’un chemin est le [0] des branches suivies. Dans un tirage [1] remise, le nombre total d’issues diminue de 1 au 2e tirage.', answers: ['produit', 'sans'] }
           }
         ]
       }
@@ -1770,22 +2023,62 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Image et antécédent (formule, tableau, graphique)',
+        title: '1. Image, antécédent et les 3 représentations d’une fonction',
         svg: null,
         minis: [
           {
             star: true,
-            title: 'Ne plus jamais confondre image et antécédent',
-            text: `<p>Une fonction <em>f</em> est un procédé mathématique qui, à un nombre de départ <em>x</em> (l'<strong>antécédent</strong>), associe un unique résultat <em>y = f(x)</em> (l'<strong>image</strong>). Il est crucial de bien distinguer les deux méthodes selon ce que l'énoncé demande :</p>
+            title: 'Comprendre une fonction : image (unique) vs antécédent(s)',
+            text: `<p>Une <strong>fonction</strong> <em>f</em> est une « machine mathématique » qui associe à chaque nombre de départ <em>x</em> un <strong>unique</strong> nombre d’arrivée noté <strong>f(x)</strong>. On écrit <strong>f : x ↦ f(x)</strong>.</p>
+<p>Il faut maîtriser parfaitement deux mots clés qui tombent systématiquement au Brevet :</p>
 <ul class="fiche-ul">
-  <li><strong>Chercher une image :</strong> sur un graphique, on la lit sur l'axe vertical (<strong>ordonnées</strong> <em>y</em>) ; par le calcul, on <strong>remplace x</strong> par la valeur donnée dans la formule (ex : pour <em>f(x) = 2x + 1</em>, l'image de 4 vaut <em>f(4) = 2×4 + 1 = </em><strong>9</strong>).</li>
-  <li><strong>Chercher un antécédent :</strong> sur un graphique, on le lit sur l'axe horizontal (<strong>abscisses</strong> <em>x</em>) ; par le calcul, on <strong>résout l'équation f(x) = y</strong> (ex : l'antécédent de 9 vérifie <em>2x + 1 = 9 ⇒ x = </em><strong>4</strong>).</li>
+  <li><strong>L’image de x :</strong> c’est le résultat <strong>f(x)</strong>. Un nombre <em>x</em> possède toujours <strong>une seule image</strong>.</li>
+  <li><strong>Un antécédent de y :</strong> c’est un nombre de départ <em>x</em> tel que <strong>f(x) = y</strong>. Un nombre <em>y</em> peut avoir <strong>0, 1 ou plusieurs antécédents</strong> !</li>
 </ul>
-<p>Dans un <strong>tableau de valeurs</strong>, la première ligne donne les <strong>antécédents (x)</strong> et la seconde ligne leurs <strong>images f(x)</strong>. Enfin, un point <em>A(x<sub>A</sub> ; y<sub>A</sub>)</em> appartient à la courbe représentative de <em>f</em> si et seulement si <strong>f(x<sub>A</sub>) = y<sub>A</sub></strong> (par exemple, pour <em>f(x) = 2x + 1</em>, <em>A(3 ; 7)</em> appartient à la courbe car <em>f(3) = 2×3 + 1 = 7</em>).</p>`,
-            keywords: ['Image axe y', 'Antécédent axe x', 'f(x) = y', 'Résoudre f(x) = y'],
-            memo: 'Astuce alphabétique « A – I » et « X – Y » : Antécédent = X (Avant) → Image = Y (Issue).',
-            trap: 'Ne pas confondre « l’image de 2 » (on calcule f(2)) et « l’antécédent de 2 » (on résout f(x) = 2) !',
-            cloze: { template: 'Sur un graphique, on lit l’antécédent sur l’axe [0] (abscisses) et l’image sur l’axe [1] (ordonnées). Pour trouver l’antécédent de 5, on résout [2].', answers: ['horizontal', 'vertical', 'f(x) = 5'] }
+<p><em>Exemple :</em> soit f(x) = x². L’image de 3 est f(3) = 9. Les antécédents de 9 sont <strong>3 et −3</strong> (car 3² = 9 et (−3)² = 9), tandis que −4 n’a <strong>aucun antécédent</strong>.</p>`,
+            keywords: ['Fonction f(x)', 'Image unique', 'Antécédent(s)', 'f : x ↦ f(x)'],
+            memo: 'x (départ) = Antécédent → [Machine f] → f(x) (arrivée) = Image.',
+            trap: 'Ne jamais inverser image et antécédent ! « Calculer l’image de 4 » = calculer f(4) ; « Chercher l’antécédent de 4 » = résoudre f(x) = 4.',
+            cloze: { template: 'Pour f(x) = 2x + 1, le nombre 7 est l’[0] de 3, et 3 est l’[1] de 7. Un nombre de départ possède toujours une [2] image.', answers: ['image', 'antécédent', 'seule'] }
+          },
+          {
+            star: true,
+            title: 'Calculer par formule et lire dans un tableau de valeurs',
+            text: `<p>Une fonction peut être donnée par une <strong>formule algébrique</strong> (ex : f(x) = 3x − 5) ou par un <strong>tableau de valeurs</strong> (première ligne : <em>x</em> ; deuxième ligne : <em>f(x)</em>) :</p>
+<ul class="fiche-ul">
+  <li><strong>Calculer une image par formule :</strong> on remplace <em>x</em> par le nombre donné (en mettant des parenthèses autour des nombres négatifs !). <em>Exemple :</em> si f(x) = x² − 2x, alors f(−3) = (−3)² − 2 × (−3) = 9 + 6 = <strong>15</strong>.</li>
+  <li><strong>Calculer un antécédent par formule :</strong> on résout l’équation <strong>f(x) = y</strong>. <em>Exemple :</em> pour f(x) = 3x − 5, l’antécédent de 7 vérifie 3x − 5 = 7 → 3x = 12 → <strong>x = 4</strong>.</li>
+  <li><strong>Lire dans un tableau :</strong> pour l’image, on lit <em>x</em> sur la 1<sup>re</sup> ligne et on descend sur la 2<sup>e</sup> ; pour l’antécédent, on cherche la valeur sur la 2<sup>e</sup> ligne et on remonte sur la 1<sup>re</sup>.</li>
+</ul>`,
+            keywords: ['Formule algébrique', 'Tableau de valeurs', 'Calcul d’image', 'Calcul d’antécédent f(x) = y'],
+            memo: 'Image de a ⇒ remplacer x par a • Antécédent de b ⇒ résoudre f(x) = b.',
+            trap: 'Quand tu calcules f(−2) pour f(x) = x², mets bien les parenthèses : (−2)² = +4 (et non −4) !',
+            cloze: { template: 'Dans un tableau de valeurs, les antécédents x se lisent sur la [0] ligne et les images f(x) sur la [1] ligne.', answers: ['première', 'deuxième'] }
+          }
+        ]
+      },
+      {
+        title: '2. Lecture graphique d’une fonction',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Lire images, antécédents et maximum/minimum sur une courbe',
+            text: `<p>Dans un repère, la <strong>courbe représentative</strong> de <em>f</em> est l’ensemble des points de coordonnées <strong>(x ; f(x))</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>Axe horizontal (abscisses, x) :</strong> c’est l’axe des <strong>antécédents</strong>.</li>
+  <li><strong>Axe vertical (ordonnées, y = f(x)) :</strong> c’est l’axe des <strong>images</strong>.</li>
+</ul>
+<p><strong>Méthode de lecture graphique :</strong></p>
+<ul class="fiche-ul">
+  <li><strong>Lire l’image de 2 :</strong> on part de 2 sur l’axe horizontal (abscisses), on rejoint la courbe verticalement, puis on lit la valeur sur l’axe vertical (ordonnées).</li>
+  <li><strong>Lire les antécédents de 3 :</strong> on part de 3 sur l’axe vertical (ordonnées), on trace mentalement l’horizontale jusqu’à croiser la courbe (parfois en plusieurs points !), puis on descend lire les abscisses correspondantes.</li>
+</ul>
+<p>On peut aussi lire graphiquement les <strong>extrema</strong> : le point le plus haut donne le <strong>maximum</strong> de la fonction, et le point le plus bas donne le <strong>minimum</strong>.</p>`,
+            keywords: ['Abscisses = antécédents', 'Ordonnées = images', 'Lecture graphique', 'Maximum et minimum'],
+            memo: 'Astuce alphabétique : A comme Abscisse = Antécédent (horizontal) • I/O : Image sur l’Ordonnée (vertical).',
+            trap: 'Une lecture graphique donne toujours une valeur approchée : au Brevet, laisse les pointillés de lecture visibles sur le graphique !',
+            cloze: { template: 'Sur un graphique, les antécédents se lisent sur l’axe horizontal des [0] et les images sur l’axe vertical des [1].', answers: ['abscisses', 'ordonnées'] }
           }
         ]
       }
@@ -1839,19 +2132,57 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Reconnaître, tracer et déterminer une fonction linéaire ou affine',
+        title: '1. Fonctions linéaires et fonctions affines : formules et représentations',
         svg: 'fonctions',
         minis: [
           {
             star: true,
-            title: 'Tracer une droite et lire a et b graphiquement',
-            text: `<p>Deux familles de fonctions ont pour représentation graphique une droite : une <strong>fonction linéaire</strong> <em>f(x) = ax</em> traduit une situation de <strong>proportionnalité</strong> et sa droite passe toujours par l'origine <em>(0 ; 0)</em> ; une <strong>fonction affine</strong> <em>g(x) = ax + b</em> a pour pente le <strong>coefficient directeur</strong> <em>a</em> et coupe l'axe des <strong>ordonnées</strong> en l'<strong>ordonnée à l'origine</strong> <em>b</em>.</p>
-<p>Pour <strong>déterminer a et b</strong>, deux méthodes existent. Graphiquement, <em>b = g(0)</em> se lit directement à l'intersection de la droite avec l'axe vertical, et <em>a</em> correspond à la variation verticale (montée + ou descente −) lorsqu'on avance de +1 vers la droite. Par le calcul, à partir de deux points connus, la pente vaut <strong>a = (y₂ − y₁) / (x₂ − x₁)</strong> ; on retrouve ensuite <em>b</em> en remplaçant <em>x</em> et <em>y</em> par les coordonnées d'un point dans <em>g(x) = ax + b</em> (ex : si <em>a = 3</em> et <em>g(1) = 5</em>, alors <em>3×1 + b = 5 ⇒ b = 2</em>).</p>
-<p>Pour <strong>tracer une droite</strong> dans un repère, il suffit de calculer les coordonnées de <strong>2 points</strong> (par exemple pour <em>x = 0</em>, qui donne <em>b</em>, puis pour <em>x = 2</em>) et de les relier soigneusement à la règle.</p>`,
-            keywords: ['Fonction linéaire ax', 'Fonction affine ax + b', 'Origine (0;0)', 'Ordonnée à l’origine b', 'Coefficient directeur a'],
-            memo: 'Linéaire = passe par l’Origine (Proportionnalité). Affine = « a » c’est l’Allure (pente), « b » c’est le Banc de départ (axe y).',
-            trap: 'Si a &lt; 0, la droite DESCEND (fonction décroissante). Si a = 0, g(x) = b est une droite HORIZONTALE (fonction constante).',
-            cloze: { template: 'Une fonction [0] a pour forme f(x) = ax et sa droite passe par l’[1]. Dans g(x) = ax + b, b s’appelle l’[2] à l’origine.', answers: ['linéaire', 'origine', 'ordonnée'] }
+            title: 'Fonction linéaire f(x) = ax : proportionnalité et pourcentages',
+            text: `<p>Une <strong>fonction linéaire</strong> est une fonction de la forme <strong>f(x) = ax</strong>, où <em>a</em> est un nombre fixé appelé <strong>coefficient directeur</strong> (ou coefficient de proportionnalité).</p>
+<ul class="fiche-ul">
+  <li><strong>Lien avec la proportionnalité :</strong> toute fonction linéaire traduit une situation de proportionnalité — en particulier les <strong>pourcentages</strong> ! Augmenter de 20 % correspond à la fonction linéaire f(x) = 1,20x ; diminuer de 15 % à f(x) = 0,85x.</li>
+  <li><strong>Représentation graphique :</strong> c’est une <strong>droite passant par l’origine O(0 ; 0)</strong>. Il suffit donc de trouver <strong>un seul autre point</strong> (ex : pour f(x) = 2x, le point A(3 ; 6)) pour la tracer.</li>
+  <li><strong>Retrouver a :</strong> si l’on connaît un point A(x<sub>A</sub> ; y<sub>A</sub>) (avec x<sub>A</sub> ≠ 0), alors <strong>a = f(x<sub>A</sub>) / x<sub>A</sub> = y<sub>A</sub> / x<sub>A</sub></strong>.</li>
+</ul>`,
+            keywords: ['Fonction linéaire f(x) = ax', 'Droite passant par l’origine', 'Coefficient directeur a', 'Proportionnalité et pourcentages'],
+            memo: 'Linéaire = f(x) = ax = Proportionnalité = Droite passant par O(0 ; 0).',
+            trap: 'f(x) = 3x² et f(x) = 2x + 1 ne sont PAS des fonctions linéaires (la première n’est pas une droite, la seconde ne passe pas par l’origine).',
+            cloze: { template: 'Une fonction linéaire s’écrit f(x) = [0] et sa représentation graphique est une droite passant par l’[1]. Diminuer de 30 % correspond à f(x) = [2]x.', answers: ['ax', 'origine', '0,70'] }
+          },
+          {
+            star: true,
+            title: 'Fonction affine f(x) = ax + b : tracer la droite et lire a et b',
+            text: `<p>Une <strong>fonction affine</strong> est de la forme <strong>f(x) = ax + b</strong> (attention : toute fonction linéaire est un cas particulier de fonction affine avec b = 0, et f(x) = b est une fonction constante, droite horizontale).</p>
+<ul class="fiche-ul">
+  <li><strong>Représentation graphique :</strong> c’est une <strong>droite</strong> qui coupe l’axe vertical des ordonnées au point <strong>(0 ; b)</strong> : <strong>b</strong> est l’<strong>ordonnée à l’origine</strong>.</li>
+  <li><strong>Rôle du coefficient directeur a (la pente) :</strong> quand <em>x</em> augmente de 1, <em>f(x)</em> varie de <em>a</em>. Si <strong>a &gt; 0</strong>, la droite <strong>monte</strong> (fonction croissante) ; si <strong>a &lt; 0</strong>, elle <strong>descend</strong> (décroissante) ; si <strong>a = 0</strong>, elle est horizontale.</li>
+  <li><strong>Tracer une droite affine :</strong> on calcule <strong>deux points</strong> (ex : x = 0 donne b, puis x = 3 donne f(3)), on les place et on relie à la règle.</li>
+</ul>`,
+            keywords: ['Fonction affine f(x) = ax + b', 'Ordonnée à l’origine b', 'Coefficient directeur a (pente)', 'Croissante si a > 0', 'Décroissante si a < 0'],
+            memo: 'f(x) = ax + b → b = départ sur l’axe vertical (x = 0) • a = pente (monte si a > 0, descend si a < 0).',
+            trap: 'Pour lire graphiquement a, pars d’un point précis de la droite, avance de +1 vers la droite et regarde de combien tu montes (+) ou descends (−) pour retrouver la droite !',
+            cloze: { template: 'Dans f(x) = ax + b, le nombre b s’appelle l’[0] à l’origine et le nombre a est le [1] directeur. Si a < 0, la droite [2].', answers: ['ordonnée', 'coefficient', 'descend'] }
+          }
+        ]
+      },
+      {
+        title: '2. Déterminer une fonction affine et comparer deux tarifs',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Retrouver l’expression ax + b par le calcul et point d’intersection',
+            text: `<p>Au Brevet, deux savoir-faire classiques reviennent très souvent sur les fonctions affines :</p>
+<ul class="fiche-ul">
+  <li><strong>1. Trouver a et b à partir de deux points A(x<sub>A</sub> ; y<sub>A</sub>) et B(x<sub>B</sub> ; y<sub>B</sub>) :</strong>
+    <br>On calcule d’abord la pente avec la formule : <strong>a = (y<sub>B</sub> − y<sub>A</sub>) / (x<sub>B</sub> − x<sub>A</sub>)</strong> (variation verticale divisée par variation horizontale). Ensuite, on remplace <em>x</em> et <em>y</em> par les coordonnées de A dans y<sub>A</sub> = a × x<sub>A</sub> + b pour trouver <strong>b</strong>.</li>
+  <li><strong>2. Comparer deux tarifs (point d’intersection) :</strong>
+    <br>Graphiquement, le point où deux droites se croisent indique le moment où les deux tarifs sont <strong>égaux</strong> (en dessous, la droite la plus basse est la moins chère). Par le calcul, on résout l’équation <strong>f(x) = g(x)</strong> !</li>
+</ul>`,
+            keywords: ['Formule a = (yB − yA) / (xB − xA)', 'Calcul de b', 'Point d’intersection', 'Résoudre f(x) = g(x)'],
+            memo: 'Pente a = (yB − yA) / (xB − xA) (les y EN HAUT, les x EN BAS !) • Intersection de deux droites ⇔ résoudre f(x) = g(x).',
+            trap: 'Erreur classique : ne pas inverser la formule de a ! C’est toujours la différence des ORDONNÉES (y) divisée par la différence des ABSCISSES (x).',
+            cloze: { template: 'La pente entre A et B vaut a = (yB − yA) / ([0]). Pour trouver le point d’intersection des droites de f et g par le calcul, on résout [1].', answers: ['xB − xA', 'f(x) = g(x)'] }
           }
         ]
       }
@@ -1909,18 +2240,58 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Calculer une longueur et prouver un angle droit',
+        title: '1. Théorème de Pythagore : calculer une longueur',
         svg: 'pythagore',
         minis: [
           {
             star: true,
-            title: 'Rédaction parfaite de Pythagore (direct et réciproque)',
-            text: `<p>Au Brevet, la rédaction du théorème de <strong>Pythagore</strong> rapporte des points à elle seule. Dans le <strong>sens direct</strong> (pour calculer une longueur), on cite toujours l'angle droit avant la formule : « <em>Dans le triangle ABC rectangle en A, d'après le théorème de Pythagore : BC² = AB² + AC²</em>. » On additionne pour trouver l'hypoténuse, on soustrait pour un côté de l'angle droit, puis on prend la racine carrée √.</p>
-<p>Pour prouver qu'un triangle est rectangle (<strong>réciproque</strong>), on n'écrit jamais le signe « = » dès la première ligne. On repère le plus grand côté (ex : [BC]) puis on effectue <strong>deux calculs séparés</strong> : « <strong>D'une part</strong> : BC² = … ; <strong>D'autre part</strong> : AB² + AC² = … ». Si les deux résultats sont égaux, on conclut : « <em>D'après la <strong>réciproque</strong> du théorème de Pythagore, le triangle ABC est rectangle en A</em> » (s'ils sont différents, il n'est pas rectangle d'après la contraposée). Pense toujours au réflexe « <strong>quel outil de géométrie choisir</strong> » : 2 côtés + angle droit → Pythagore ; angle aigu → trigonométrie ; droites parallèles → Thalès.</p>`,
-            keywords: ['Triangle rectangle', 'Hypoténuse', 'BC² = AB² + AC²', 'Réciproque séparément', 'Contraposée'],
-            memo: 'Réciproque = « Plus grand côté, D’une part, D’autre part, Donc ! » (jamais écrire = avant d’avoir vérifié !).',
-            trap: 'Erreur fatale en réciproque : écrire dès la 1re ligne « BC² = AB² + AC² » alors qu’on ne sait pas encore si c’est égal ! Toujours faire 2 calculs séparés.',
-            cloze: { template: 'Dans un triangle rectangle en A, le plus grand côté s’appelle l’[0]. Pour prouver qu’un triangle est rectangle, on utilise la [1] de Pythagore.', answers: ['hypoténuse', 'réciproque'] }
+            title: 'Calculer l’hypoténuse ou un côté de l’angle droit (rédaction Brevet)',
+            text: `<p>Le <strong>théorème de Pythagore</strong> s’applique <strong>uniquement dans un triangle rectangle</strong>. Le côté le plus long, situé en face de l’angle droit, s’appelle l’<strong>hypoténuse</strong>.</p>
+<p><strong>Énoncé :</strong> Si un triangle ABC est rectangle en A, alors le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés : <strong>BC² = AB² + AC²</strong>.</p>
+<ul class="fiche-ul">
+  <li><strong>Cas 1 — On cherche l’hypoténuse (on ADDITIONNE) :</strong> AB = 6 cm, AC = 8 cm.<br>BC² = 6² + 8² = 36 + 64 = 100 → BC = √100 = <strong>10 cm</strong>.</li>
+  <li><strong>Cas 2 — On cherche un côté de l’angle droit (on SOUSTRAIT) :</strong> BC = 13 cm, AB = 5 cm.<br>AC² = BC² − AB² = 13² − 5² = 169 − 25 = 144 → AC = √144 = <strong>12 cm</strong>.</li>
+</ul>
+<p><strong>Rédaction exigée au Brevet :</strong> <em>« Le triangle ABC est rectangle en A. D’après le théorème de Pythagore, on a : BC² = AB² + AC²… »</em></p>`,
+            keywords: ['Triangle rectangle', 'Hypoténuse', 'BC² = AB² + AC²', 'Additionner pour hypoténuse', 'Soustraire pour un petit côté', 'Racine carrée √'],
+            memo: 'On cherche le PLUS GRAND côté (hypoténuse) ⇒ ADDITION (+) • On cherche un PETIT côté ⇒ SOUSTRACTION (−) • Ne pas oublier √ à la fin !',
+            trap: 'Ne jamais écrire BC = 100 puis BC = 10 ! C’est BC² = 100, donc BC = √100 = 10 cm. Et toujours préciser quel sommet porte l’angle droit !',
+            cloze: { template: 'Dans un triangle ABC rectangle en A, le côté le plus long [BC] est l’[0]. On écrit BC² = AB² + [1], puis on prend la [2] carrée pour trouver BC.', answers: ['hypoténuse', 'AC²', 'racine'] }
+          }
+        ]
+      },
+      {
+        title: '2. Prouver si un triangle est rectangle ou non (Réciproque & Contraposée)',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Réciproque (égalité) et contraposée (inégalité) : rédiger séparément !',
+            text: `<p>Lorsque l’on connaît les <strong>3 longueurs</strong> d’un triangle et qu’on veut savoir s’il est rectangle, on applique une méthode en 3 étapes strictes (au Brevet, on ne doit <strong>JAMAIS</strong> écrire l’égalité avant de l’avoir vérifiée !) :</p>
+<ol class="fiche-ul">
+  <li><strong>Repérer le plus grand côté</strong> (ex : [EF] = 10 cm) et calculer son carré <strong>séparément</strong> :<br><em>D’une part :</em> EF² = 10² = <strong>100</strong>.</li>
+  <li><strong>Calculer la somme des carrés des deux autres côtés</strong> (ex : DE = 6 cm, DF = 8 cm) :<br><em>D’autre part :</em> DE² + DF² = 6² + 8² = 36 + 64 = <strong>100</strong>.</li>
+  <li><strong>Comparer et conclure :</strong>
+    <br>• Si <strong>EF² = DE² + DF²</strong> : <em>« D’après la <strong>réciproque</strong> du théorème de Pythagore, le triangle DEF est rectangle en D. »</em>
+    <br>• Si <strong>EF² ≠ DE² + DF²</strong> : <em>« D’après la <strong>contraposée</strong> (ou conséquence) du théorème de Pythagore, le triangle DEF n’est pas rectangle. »</em></li>
+</ol>`,
+            keywords: ['D’une part / D’autre part', 'Réciproque de Pythagore', 'Contraposée de Pythagore', 'Plus grand côté'],
+            memo: 'Toujours séparer « D’une part » (plus grand côté au carré) et « D’autre part » (somme des 2 autres carrés) !',
+            trap: 'Interdit d’écrire « EF² = DE² + DF² » dès la première ligne quand on ne sait pas encore si c’est égal !',
+            cloze: { template: 'Pour tester si un triangle est rectangle, on calcule [0] le carré du plus grand côté et la somme des carrés des deux autres. S’il y a égalité, on conclut grâce à la [1] de Pythagore.', answers: ['séparément', 'réciproque'] }
+          },
+          {
+            title: 'Carrés parfaits utiles et valeur exacte vs valeur arrondie',
+            text: `<p>Pour gagner du temps au Brevet, connais les principaux <strong>carrés parfaits</strong> : 1² = 1, 2² = 4, 3² = 9, 4² = 16, 5² = 25, 6² = 36, 7² = 49, 8² = 64, 9² = 81, 10² = 100, 11² = 121, 12² = 144, 13² = 169, 15² = 225.</p>
+<p>Lorsque le résultat sous la racine n’est pas un carré parfait (ex : BC² = 50), distingue bien :</p>
+<ul class="fiche-ul">
+  <li>La <strong>valeur exacte :</strong> BC = <strong>√50 cm</strong> (utilisée si on doit réutiliser cette longueur dans un calcul suivant !).</li>
+  <li>La <strong>valeur approchée (arrondie) :</strong> BC <strong>≈ 7,1 cm</strong> (au dixième près, avec le symbole <strong>≈</strong> et non =).</li>
+</ul>`,
+            keywords: ['Carrés parfaits', 'Valeur exacte √50', 'Valeur arrondie ≈', 'Symbole ≈'],
+            memo: 'Exacte = √50 (symbole =) • Arrondie = 7,1 (symbole ≈) • Toujours réutiliser la valeur exacte dans la question suivante !',
+            trap: 'Écrire « √50 = 7,1 » fait perdre un demi-point de rigueur : il faut écrire « √50 ≈ 7,1 » !',
+            cloze: { template: 'Si AB² = 20, la valeur exacte est AB = [0] et une valeur arrondie au dixième s’écrit avec le symbole [1] (AB ≈ 4,5).', answers: ['√20', '≈'] }
           }
         ]
       }
@@ -1978,19 +2349,55 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Configurations de Thalès et réciproque',
+        title: '1. Théorème de Thalès : calculer une longueur',
         svg: 'thales',
         minis: [
           {
             star: true,
-            title: 'Rédaction type Brevet de Thalès et sa réciproque',
-            text: `<p>Dans le <strong>sens direct</strong> (calculer une longueur), on commence toujours par vérifier les deux conditions d'application : « <em>Les droites (BM) et (CN) sont sécantes en A et <strong>(MN) // (BC)</strong>. D'après le théorème de Thalès : <strong>AM/AB = AN/AC = MN/BC</strong></em>. » On remplace ensuite par les valeurs connues et on calcule la longueur manquante par un <strong>produit en croix</strong>.</p>
-<p>Pour démontrer que deux droites sont parallèles (<strong>réciproque</strong> de Thalès), on calcule <strong>séparément</strong> les rapports <em>AM/AB</em> et <em>AN/AC</em> en <strong>valeurs exactes</strong> (fractions ou produits en croix, jamais d'arrondis !). Si les rapports sont égaux <strong>ET</strong> que les points A, M, B et A, N, C sont <strong>alignés dans le même ordre</strong>, on conclut que <strong>(MN) // (BC)</strong>.</p>
-<p>Cette propriété est directement liée aux <strong>triangles semblables</strong> : deux triangles qui possèdent leurs <strong>angles égaux deux à deux</strong> ont les longueurs de leurs côtés <strong>proportionnelles</strong> (l'un est un agrandissement ou une réduction de l'autre).</p>`,
-            keywords: ['Droites sécantes', 'Droites parallèles', 'AM/AB = AN/AC = MN/BC', 'Produit en croix', 'Alignés dans le même ordre'],
-            memo: 'Thalès = « Petit sur Grand depuis le point commun A » + Produit en croix.',
-            trap: 'En réciproque de Thalès : 1) Ne jamais comparer des valeurs arrondies (utiliser les fractions ou les produits en croix) ! 2) Ne jamais oublier la phrase « alignés dans le même ordre ».',
-            cloze: { template: 'Pour appliquer Thalès, il faut des droites [0]. On écrit alors AM/AB = AN/AC = [1]. Pour la réciproque, les points doivent être alignés dans le même [2].', answers: ['parallèles', 'MN/BC', 'ordre'] }
+            title: 'Les 2 configurations (triangle et papillon) et les 3 rapports égaux',
+            text: `<p>Le <strong>théorème de Thalès</strong> permet de calculer une longueur lorsque l’on repère <strong>deux droites parallèles</strong> coupées par deux droites sécantes en un point commun (le sommet principal). Il existe deux configurations possibles : la <strong>configuration emboîtée (triangle)</strong> et la <strong>configuration croisée (papillon)</strong>.</p>
+<p><strong>Conditions obligatoires à rédiger au Brevet :</strong></p>
+<ol class="fiche-ul">
+  <li>Les droites (BM) et (CN) sont <strong>sécantes en A</strong> (ou les points A, M, B et A, N, C sont alignés).</li>
+  <li>Les droites <strong>(MN) et (BC) sont parallèles</strong>.</li>
+</ol>
+<p>Alors, d’après le théorème de Thalès, les longueurs des deux triangles sont proportionnelles : <strong>AM / AB = AN / AC = MN / BC</strong> (en partant toujours du sommet commun A : <em>Petit triangle en haut / Grand triangle en bas</em>). On calcule ensuite la longueur manquante par un <strong>produit en croix</strong>.</p>`,
+            keywords: ['Configuration triangle ou papillon', 'Droites sécantes en A', 'Droites parallèles', 'AM/AB = AN/AC = MN/BC', 'Produit en croix'],
+            memo: 'Thalès = toujours partir du SOMMET COMMUN (ex : A) : Petit / Grand = Petit / Grand = Parallèle / Parallèle !',
+            trap: 'Erreur fatale : écrire AM / MB au lieu de AM / AB ! Il faut toujours prendre les côtés ENTIERS des triangles partant du sommet commun A.',
+            cloze: { template: 'Pour appliquer le théorème de Thalès, il faut des droites sécantes et deux droites [0]. On écrit les 3 rapports égaux en partant du sommet [1], puis on fait un produit en [2].', answers: ['parallèles', 'commun', 'croix'] }
+          }
+        ]
+      },
+      {
+        title: '2. Prouver le parallélisme (Réciproque/Contraposée) et triangles semblables',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Réciproque et contraposée de Thalès (tester si deux droites sont parallèles)',
+            text: `<p>Pour démontrer que deux droites (MN) et (BC) sont <strong>parallèles</strong> (ou non), on procède comme pour Pythagore en calculant <strong>séparément</strong> deux rapports partant du sommet commun A :</p>
+<ol class="fiche-ul">
+  <li><em>D’une part :</em> on calcule la valeur exacte (en fraction irréductible ou décimal exact) de <strong>AM / AB</strong>.</li>
+  <li><em>D’autre part :</em> on calcule la valeur exacte de <strong>AN / AC</strong>.</li>
+  <li><strong>Comparer et conclure :</strong>
+    <br>• Si <strong>AM / AB = AN / AC</strong> ET si les points <strong>A, M, B et A, N, C sont alignés dans le même ordre</strong> : <em>« D’après la <strong>réciproque</strong> du théorème de Thalès, les droites (MN) et (BC) sont parallèles. »</em>
+    <br>• Si <strong>AM / AB ≠ AN / AC</strong> : <em>« D’après la <strong>contraposée</strong> du théorème de Thalès, les droites (MN) et (BC) ne sont pas parallèles. »</em></li>
+</ol>`,
+            keywords: ['D’une part / D’autre part', 'Alignés dans le même ordre', 'Réciproque de Thalès', 'Contraposée de Thalès'],
+            memo: 'Réciproque de Thalès = 1) Deux rapports ÉGAUX (en valeurs exactes !) + 2) Points alignés DANS LE MÊME ORDRE !',
+            trap: 'Ne jamais comparer des valeurs arrondies (ex : 0,66 ≈ 0,67) ! Compare toujours les FRACTIONS (ou fais les produits en croix AM × AC et AB × AN).',
+            cloze: { template: 'Pour la réciproque de Thalès, il faut vérifier que deux rapports sont [0] et que les points sont alignés dans le même [1].', answers: ['égaux', 'ordre'] }
+          },
+          {
+            title: 'Triangles semblables et agrandissement / réduction',
+            text: `<p>Deux triangles sont <strong>semblables</strong> lorsqu’ils ont les <strong>mêmes angles deux à deux</strong> (il suffit d’ailleurs de vérifier que deux angles sont égaux, car la somme des angles d’un triangle vaut toujours 180° !).</p>
+<p><strong>Propriété clé :</strong> si deux triangles sont semblables, alors les longueurs de leurs côtés homologues sont <strong>proportionnelles</strong> (l’un est un <strong>agrandissement</strong> ou une <strong>réduction</strong> de l’autre, de rapport <em>k</em>).</p>
+<p>En particulier, une configuration de Thalès forme toujours deux triangles semblables ! Et si les longueurs sont multipliées par <em>k</em>, les angles ne changent pas, mais les <strong>aires sont multipliées par k²</strong> et les <strong>volumes par k³</strong>.</p>`,
+            keywords: ['Triangles semblables', 'Mêmes angles deux à deux', 'Côtés proportionnels', 'Rapport k (aires × k², volumes × k³)'],
+            memo: 'Triangles semblables = mêmes angles ⇔ côtés proportionnels (comme dans Thalès !).',
+            trap: 'Pour prouver que deux triangles sont semblables, inutile de calculer les 3 angles : 2 angles égaux suffisent (car le 3e vaut 180° − somme des 2 autres).',
+            cloze: { template: 'Deux triangles qui ont les mêmes angles deux à deux sont [0] : les longueurs de leurs côtés sont alors [1].', answers: ['semblables', 'proportionnelles'] }
           }
         ]
       }
@@ -2048,23 +2455,63 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Choisir la bonne formule et rédiger sans faute',
+        title: '1. Les 3 rapports trigonométriques dans un triangle rectangle (CAH SOH TOA)',
         svg: 'trigo',
         minis: [
           {
             star: true,
-            title: 'Méthode CAH-SOH-TOA : longueur ou angle',
-            text: `<p>La trigonométrie ne s'applique que dans un <strong>triangle rectangle</strong> et suit une méthode en trois étapes simples :</p>
+            title: 'Repérer les 3 côtés et choisir la bonne formule (Cos, Sin, Tan)',
+            text: `<p>La <strong>trigonométrie</strong> s’applique <strong>uniquement dans un triangle rectangle</strong>. Avant d’écrire la moindre formule, on repère les 3 côtés par rapport à l’angle aigu étudié (par exemple l’angle B̂) :</p>
+<ul class="fiche-ul">
+  <li><strong>Hypoténuse (H) :</strong> toujours en face de l’angle droit (le plus grand côté).</li>
+  <li><strong>Côté opposé (O) :</strong> juste en face de l’angle aigu B̂ (il ne touche pas le sommet B).</li>
+  <li><strong>Côté adjacent (A) :</strong> le côté de l’angle droit qui touche l’angle B̂.</li>
+</ul>
+<p>Les 3 formules se retiennent grâce au mot magique <strong>CAH – SOH – TOA</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>cos(angle) = Adjacent / Hypoténuse</strong> (CAH)</li>
+  <li><strong>sin(angle) = Opposé / Hypoténuse</strong> (SOH)</li>
+  <li><strong>tan(angle) = Opposé / Adjacent</strong> (TOA)</li>
+</ul>`,
+            keywords: ['Triangle rectangle', 'Hypoténuse Opposé Adjacent', 'CAH SOH TOA', 'Cosinus Sinus Tangente'],
+            memo: 'CAH SOH TOA : Cos = Adj/Hyp • Sin = Opp/Hyp • Tan = Opp/Adj • Calculatrice impérativement en mode DEGRÉS (D / DEG) !',
+            trap: 'Vérifie TOUJOURS que ta calculatrice est en mode DEGRÉS (DEG) avant l’épreuve ! En radians, tous tes résultats de trigo seront faux !',
+            cloze: { template: 'Dans un triangle rectangle, cos = Adjacent / [0], sin = [1] / Hypoténuse et tan = Opposé / [2].', answers: ['Hypoténuse', 'Opposé', 'Adjacent'] }
+          }
+        ]
+      },
+      {
+        title: '2. Calculer une longueur ou la mesure d’un angle au Brevet',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Méthode 1 : calculer une longueur (produit en croix)',
+            text: `<p>Quand on connaît <strong>un angle aigu</strong> et <strong>une longueur</strong> dans un triangle rectangle, on choisit la formule (cos, sin ou tan) qui relie le côté connu et le côté cherché, puis on met le rapport trigonométrique <strong>sur 1</strong> pour faire un produit en croix :</p>
+<ul class="fiche-ul">
+  <li><strong>Inconnue en HAUT (numérateur) ⇒ on MULTIPLIE :</strong><br><em>Exemple :</em> cos(35°) = AB / 10 → AB = 10 × cos(35°) <strong>≈ 8,2 cm</strong>.</li>
+  <li><strong>Inconnue en BAS (dénominateur) ⇒ on DIVISE :</strong><br><em>Exemple :</em> sin(40°) = 6 / BC → BC = 6 ÷ sin(40°) <strong>≈ 9,3 cm</strong>.</li>
+</ul>
+<p><em>Contrôle rapide :</em> si tu calcules l’hypoténuse, vérifie toujours que ton résultat est bien <strong>plus grand</strong> que l’autre côté !</p>`,
+            keywords: ['Calculer une longueur', 'Produit en croix', 'Inconnue en haut : multiplier', 'Inconnue en bas : diviser'],
+            memo: 'Inconnue au numérateur ⇒ × • Inconnue au dénominateur ⇒ ÷ • Vérifie que l’hypoténuse reste le plus grand côté !',
+            trap: 'Ne jamais arrondir cos(35°) en cours de calcul : tape directement « 10 × cos(35) » sur la calculatrice et arrondis seulement le résultat final !',
+            cloze: { template: 'Si cos(30°) = AB / 8, alors AB = 8 [0] cos(30°). Si sin(50°) = 5 / BC, alors BC = 5 [1] sin(50°).', answers: ['×', '÷'] }
+          },
+          {
+            star: true,
+            title: 'Méthode 2 : calculer un angle (touches arccos, arcsin, arctan)',
+            text: `<p>Quand on connaît <strong>deux longueurs</strong> d’un triangle rectangle et qu’on cherche la mesure d’un angle aigu :</p>
 <ol class="fiche-ul">
-  <li><strong>Nommer les 3 côtés</strong> par rapport à l'angle aigu étudié : l'<strong>hypoténuse</strong> (en face de l'angle droit), le côté <strong>opposé</strong> (en face de l'angle) et le côté <strong>adjacent</strong> (qui touche l'angle).</li>
-  <li><strong>Choisir la formule</strong> selon les 2 côtés impliqués (1 connu + 1 cherché) grâce au mémo <strong>CAH – SOH – TOA</strong> (Cos = Adj/Hyp, Sin = Opp/Hyp, Tan = Opp/Adj).</li>
-  <li><strong>Calculer :</strong> utiliser le <strong>produit en croix</strong> (en écrivant « / 1 » sous cos, sin ou tan) pour trouver une longueur, ou les touches inverses <strong>arccos</strong>, <strong>arcsin</strong>, <strong>arctan</strong> pour trouver un angle, calculatrice réglée en mode <strong>DEGRÉS</strong>.</li>
+  <li>On identifie les deux côtés connus (O, A ou H) par rapport à l’angle cherché pour choisir cos, sin ou tan.</li>
+  <li>On écrit la fraction exacte : par exemple, dans ABC rectangle en A, <strong>tan(B̂) = AC / AB = 4 / 5 = 0,8</strong>.</li>
+  <li>On utilise la touche <strong>seconde</strong> de la calculatrice : <strong>arccos</strong> (cos⁻¹), <strong>arcsin</strong> (sin⁻¹) ou <strong>arctan</strong> (tan⁻¹).<br>Ici : B̂ = arctan(4 / 5) <strong>≈ 39°</strong> (arrondi au degré près).</li>
 </ol>
-<p><strong>Mini-exemples types :</strong> pour une <em>longueur</em>, dans ABC rectangle en A avec BC = 10 cm (hypoténuse) et B̂ = 30°, on utilise <strong>SOH</strong> : <em>sin(30°) = AC / 10 ⇒ AC = 10 × sin(30°) = </em><strong>5 cm</strong>. Pour un <em>angle</em>, avec AC = 6 cm (opposé) et AB = 8 cm (adjacent), on utilise <strong>TOA</strong> : <em>tan(B̂) = 6 / 8 = 0,75 ⇒ B̂ = </em><strong>arctan</strong><em>(0,75) ≈ </em><strong>37°</strong>.</p>`,
-            keywords: ['Triangle rectangle', 'Hypoténuse Opposé Adjacent', 'CAH SOH TOA', 'Mode degrés', 'arccos arcsin arctan'],
-            memo: '« CAH – SOH – TOA » (Casse-toi !) : Cos = A/H, Sin = O/H, Tan = O/A.',
-            trap: 'Vérifier que la calculatrice n’est PAS en Radians (RAD) ! Et ne jamais arrondir trop tôt en cours de calcul.',
-            cloze: { template: 'Dans un triangle rectangle, le sinus vaut côté [0] divisé par [1]. Pour trouver un angle à partir de sa tangente, on utilise la touche [2].', answers: ['opposé', 'hypoténuse', 'arctan'] }
+<p><em>Bon à savoir :</em> pour tout angle aigu, <strong>0 &lt; cos(angle) &lt; 1</strong> et <strong>0 &lt; sin(angle) &lt; 1</strong> (si ta fraction dépasse 1 pour un cos ou un sin, tu as inversé le numérateur et le dénominateur !).</p>`,
+            keywords: ['Calculer un angle', 'arccos / cos⁻¹', 'arcsin / sin⁻¹', 'arctan / tan⁻¹', '0 < cos et sin < 1'],
+            memo: 'Pour trouver un ANGLE ⇒ touche SECONDE : arccos / arcsin / arctan (cos⁻¹ / sin⁻¹ / tan⁻¹).',
+            trap: 'Si la calculatrice affiche « Erreur » avec arccos ou arcsin, c’est que tu as mis un nombre > 1 (tu as inversé l’hypoténuse et l’autre côté) !',
+            cloze: { template: 'Pour trouver la mesure d’un angle connaissant tan(B̂) = 3/4, on utilise la touche [0] de la calculatrice. Le cosinus et le sinus d’un angle aigu sont toujours inférieurs à [1].', answers: ['arctan', '1'] }
           }
         ]
       }
@@ -2118,34 +2565,79 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Formules de volumes, agrandissement et transformations',
+        title: '1. Les 5 transformations du plan (dont l’homothétie)',
         svg: 'volumes',
         minis: [
           {
             star: true,
-            title: 'Volumes, conversions et agrandissement/réduction',
-            text: `<p>Toutes les formules de volumes du Brevet se regroupent en trois familles faciles à retenir : pour les <strong>solides droits</strong> (pavé droit, prisme, cylindre), <strong>V = Aire de la base × h</strong> ; pour les <strong>solides pointus</strong> (pyramide, cône), on divise par 3 : <strong>V = (Aire de la base × h) / 3</strong> ; enfin, pour une <strong>sphère / boule</strong> de rayon <em>r</em>, l'aire vaut <strong>4πr²</strong> et le volume <strong>(4/3)πr³</strong>.</p>
-<p>En géométrie dans l'espace, deux autres notions sont classiques : les <strong>sections planes</strong> (couper un pavé parallèlement à une face donne un <strong>rectangle</strong>, un cylindre parallèlement à sa base donne un <strong>disque</strong>, une pyramide ou un cône parallèlement à sa base donne une <strong>réduction</strong> de la base, et une sphère donne un <strong>cercle</strong>) et le <strong>repérage sur la Terre</strong> par <strong>latitude</strong> (Nord/Sud, de 0° à 90° par rapport à l'<strong>Équateur</strong>) et <strong>longitude</strong> (Est/Ouest, de 0° à 180° par rapport au <strong>méridien de Greenwich</strong>).</p>
-<p>Côté <strong>conversions vitales</strong>, retiens par cœur : <strong>1 dm³ = 1 L</strong>, <strong>1 m³ = 1 000 L</strong> et <strong>1 cm³ = 1 mL</strong> (en <strong>conversions aires et volumes</strong>, on décale de 2 zéros par colonne en m² et de 3 zéros par colonne en m³).</p>`,
-            keywords: ['Base × h', '(Base × h)/3', '(4/3)πr³', 'k k² k³', '1 dm³ = 1 L', 'Homothétie translation rotation'],
-            memo: '« Pointu = divisé par 3 ! » • « 1 dm³ = 1 L » • « Longueur k, Aire k², Volume k³ ».',
-            trap: 'Si on double le rayon d’une boule (k = 2), son volume n’est PAS multiplié par 2 mais par 2³ = 8 ! Attention aussi à ne pas confondre rayon et diamètre.',
-            cloze: { template: 'Le volume d’une pyramide ou d’un cône vaut (Base × h) divisé par [0]. Si on multiplie les longueurs par 3, le volume est multiplié par [1]. Et 1 dm³ égale [2] L.', answers: ['3', '27', '1'] }
+            title: 'Symétries, translation et rotation : les 4 isométries',
+            text: `<p>Au Brevet, quatre transformations du plan conservent intégralement les longueurs, les angles et les aires (ce sont des <strong>isométries</strong>) :</p>
+<ul class="fiche-ul">
+  <li><strong>Symétrie axiale (pliage) :</strong> définie par une <strong>droite (axe)</strong>.</li>
+  <li><strong>Symétrie centrale (demi-tour) :</strong> définie par un <strong>point (centre)</strong> — équivaut à une rotation de 180°.</li>
+  <li><strong>Translation (glissement sans tourner) :</strong> définie par une <strong>flèche (direction, sens et longueur)</strong>, par exemple « la translation qui transforme A en B ».</li>
+  <li><strong>Rotation (faire tourner) :</strong> définie par <strong>3 éléments obligatoires</strong> : un <strong>centre</strong>, un <strong>angle</strong> et un <strong>sens</strong> (horaire = sens des aiguilles d’une montre, ou antihoraire).</li>
+</ul>`,
+            keywords: ['Symétrie axiale et centrale', 'Translation glissement', 'Rotation centre angle sens', 'Conservation des longueurs et aires'],
+            memo: 'Rotation = 3 infos à citer (Centre + Angle + Sens) • Translation = glisser sans tourner.',
+            trap: 'Dans un pavage au Brevet, ne confonds pas translation (la figure garde exactement la même orientation) et rotation (la figure a tourné) !',
+            cloze: { template: 'Une [0] fait glisser une figure sans la tourner. Pour définir une [1], il faut préciser le centre, l’angle et le [2].', answers: ['translation', 'rotation', 'sens'] }
           },
           {
-            title: 'Les 5 transformations du plan (reconnaître au Brevet)',
-            text: `<p>Au Brevet, on demande souvent de reconnaître la transformation géométrique qui permet de passer d'une figure (ou d'un motif de pavage) à une autre. Les quatre premières conservent exactement les longueurs et les angles :</p>
+            star: true,
+            title: 'L’homothétie : agrandissement, réduction et effet sur aires/volumes',
+            text: `<p>L’<strong>homothétie</strong> est la seule transformation de 3<sup>e</sup> qui <strong>modifie la taille</strong> d’une figure (tout en conservant les angles et le parallélisme). Elle est définie par un <strong>centre O</strong> et un <strong>rapport k</strong> :</p>
 <ul class="fiche-ul">
-  <li><strong>Symétrie axiale :</strong> effet miroir (pliage) par rapport à une droite.</li>
-  <li><strong>Symétrie centrale :</strong> demi-tour (rotation de 180°) autour d'un point.</li>
-  <li><strong>Translation :</strong> glissement en ligne droite défini par une flèche (même direction, même sens, même longueur).</li>
-  <li><strong>Rotation :</strong> fait tourner la figure autour d'un <strong>centre</strong>, selon un <strong>angle</strong> et un <strong>sens</strong> (horaire ou antihoraire).</li>
+  <li>Si <strong>k &gt; 1</strong> (ou k &lt; −1) : c’est un <strong>agrandissement</strong>.</li>
+  <li>Si <strong>0 &lt; k &lt; 1</strong> (ou −1 &lt; k &lt; 0) : c’est une <strong>réduction</strong>.</li>
+  <li>Si <strong>k &lt; 0</strong> : la figure image est en plus <strong>retournée</strong> de l’autre côté du centre O.</li>
 </ul>
-<p>La cinquième, l'<strong>homothétie</strong>, réalise un agrandissement (<em>|k| &gt; 1</em>) ou une réduction (<em>|k| &lt; 1</em>) à partir d'un centre : elle conserve les angles mais multiplie les longueurs par |k| (et si <em>k &lt; 0</em>, la figure est retournée de l'autre côté du centre).</p>`,
-            keywords: ['Translation glissement', 'Rotation centre angle sens', 'Homothétie rapport k'],
-            memo: 'Translation = Glisser • Rotation = Tourner • Homothétie = Zoomer.',
-            trap: 'Une homothétie conserve les ANGLES (la forme), mais pas les longueurs (sauf si k = 1 ou −1).',
-            cloze: { template: 'Une [0] fait glisser une figure. Une [1] la fait tourner autour d’un centre. Une [2] réalise un agrandissement ou une réduction.', answers: ['translation', 'rotation', 'homothétie'] }
+<p><strong>Règle d’or du Brevet (agrandissement / réduction de rapport k) :</strong></p>
+<ul class="fiche-ul">
+  <li>Les <strong>longueurs</strong> sont multipliées par <strong>k</strong>.</li>
+  <li>Les <strong>aires</strong> sont multipliées par <strong>k²</strong> (ex : si les côtés doublent, l’aire est multipliée par 2² = <strong>4</strong> !).</li>
+  <li>Les <strong>volumes</strong> sont multipliés par <strong>k³</strong> (ex : si les côtés doublent, le volume est multiplié par 2³ = <strong>8</strong> !).</li>
+</ul>`,
+            keywords: ['Homothétie centre O rapport k', 'Agrandissement vs réduction', 'k négatif figure retournée', 'Longueurs × k', 'Aires × k²', 'Volumes × k³'],
+            memo: 'Rapport k : Longueurs × k • Aires × k² • Volumes × k³ • Angles : inchangés !',
+            trap: 'Piège classique : si un cube a ses arêtes multipliées par 3, son volume n’est PAS multiplié par 3, mais par 3³ = 27 !',
+            cloze: { template: 'Dans un agrandissement de rapport k = 2, les longueurs sont multipliées par 2, les aires par [0] et les volumes par [1]. Si k est négatif, la figure est [2].', answers: ['4', '8', 'retournée'] }
+          }
+        ]
+      },
+      {
+        title: '2. Géométrie dans l’espace : volumes, sections et sphère terrestre',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Les formules de volumes à connaître et conversions (L, dm³, cm³)',
+            text: `<p>Pour ne jamais confondre les formules de volumes, classe-les en <strong>3 familles simples</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>Solides « droits » (Prisme, Pavé, Cube, Cylindre) :</strong> <strong>V = Aire de la base × hauteur</strong>.<br><em>Exemples :</em> Pavé = L × l × h • Cylindre = <strong>π × R² × h</strong>.</li>
+  <li><strong>Solides « pointus » (Pyramide, Cône de révolution) :</strong> <strong>V = (Aire de la base × hauteur) ÷ 3</strong>.<br><em>Exemple :</em> Cône = <strong>(π × R² × h) ÷ 3</strong>.</li>
+  <li><strong>La Boule (de rayon R) :</strong> <strong>V = (4 / 3) × π × R³</strong> (et l’aire de la sphère vaut <strong>4 × π × R²</strong>).</li>
+</ul>
+<p><strong>Conversions vitales au Brevet :</strong> <strong>1 L = 1 dm³ = 1 000 cm³</strong> et <strong>1 m³ = 1 000 L</strong> (en volume, on décale de <strong>3 rangs par unité</strong> !).</p>`,
+            keywords: ['Solides droits : B × h', 'Solides pointus : (B × h) / 3', 'Volume boule 4/3 π R³', '1 L = 1 dm³', '1 m³ = 1 000 L'],
+            memo: 'Droit = B × h • Pointu (pyramide/cône) = (B × h) ÷ 3 • Boule = 4/3 π R³ • 1 L = 1 dm³.',
+            trap: 'Attention : l’énoncé donne souvent le DIAMÈTRE au lieu du RAYON ! Divise toujours le diamètre par 2 avant de calculer π × R² ou 4/3 × π × R³.',
+            cloze: { template: 'Le volume d’une pyramide ou d’un cône vaut (Aire de la base × hauteur) divisé par [0]. En conversions, 1 dm³ correspond exactement à [1] litre.', answers: ['3', '1'] }
+          },
+          {
+            title: 'Sections de solides et repérage sur la Terre (latitude / longitude)',
+            text: `<p>Couper un solide par un plan donne une figure géométrique appelée <strong>section</strong> :</p>
+<ul class="fiche-ul">
+  <li>Section d’un <strong>pavé</strong> parallèlement à une face ou une arête : un <strong>rectangle</strong>.</li>
+  <li>Section d’un <strong>cylindre</strong> parallèlement à sa base : un <strong>cercle</strong> (parallèlement à son axe : un rectangle).</li>
+  <li>Section d’une <strong>pyramide</strong> ou d’un <strong>cône</strong> parallèlement à sa base : une <strong>réduction de la base</strong> (rapport k = petite hauteur / grande hauteur).</li>
+  <li>Section d’une <strong>sphère</strong> par un plan : un <strong>cercle</strong>.</li>
+</ul>
+<p>Sur la <strong>sphère terrestre</strong>, on repère tout point par deux angles : sa <strong>latitude</strong> (Nord ou Sud par rapport à l’<strong>Équateur</strong>, de 0° à 90°) et sa <strong>longitude</strong> (Est ou Ouest par rapport au <strong>méridien de Greenwich</strong>, de 0° à 180°). Par exemple, Paris se situe vers (49° N ; 2° E).</p>`,
+            keywords: ['Sections de solides', 'Réduction de la base', 'Latitude Nord/Sud Équateur', 'Longitude Est/Ouest Greenwich'],
+            memo: 'Latitude = Nord/Sud (Équateur, sur les parallèles) • Longitude = Est/Ouest (Greenwich, sur les méridiens).',
+            trap: 'Ne pas inverser latitude et longitude : la latitude est toujours Nord ou Sud (entre 0° et 90°), et la longitude est Est ou Ouest (entre 0° et 180°).',
+            cloze: { template: 'La section d’un cône parallèlement à sa base est une [0] de sa base. Sur Terre, la [1] se mesure Nord/Sud par rapport à l’Équateur et la [2] Est/Ouest par rapport à Greenwich.', answers: ['réduction', 'latitude', 'longitude'] }
           }
         ]
       }
@@ -2198,18 +2690,57 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Lire un script Scratch et écrire une formule de tableur',
+        title: '1. Algorithmique et programmation sur Scratch',
         svg: 'scratch',
         minis: [
           {
             star: true,
-            title: 'Scratch (boucles, angles, variables) et Tableur',
-            text: `<p>En programmation <strong>Scratch</strong>, le piège le plus fréquent concerne le tracé des polygones réguliers : le lutin tourne toujours de l'<strong>angle extérieur</strong>, égal à <strong>180° − angle intérieur</strong> (soit <em>360° ÷ nombre de côtés</em>). Ainsi, pour tracer un triangle équilatéral, il doit tourner de <strong>120°</strong> (et non 60°), pour un carré de <strong>90°</strong>, et pour un hexagone de <strong>60°</strong>. Face à un script utilisant des <strong>variables</strong>, le meilleur réflexe est de suivre pas à pas la valeur de chaque variable dans un petit tableau au brouillon.</p>
-<p>Sur un <strong>tableur</strong>, toute formule commence obligatoirement par le signe <strong>« = »</strong>, utilise <strong>*</strong> pour multiplier, <strong>/</strong> pour diviser et <strong>:</strong> pour désigner une plage de cellules (ex : <strong>=SOMME(A1:A5)</strong>). En <strong>recopie tableur</strong> vers le bas ou la droite, les dollars bloquent une cellule fixe (<strong>$B$2</strong>), et la fonction <strong>=SI(</strong>condition ; valeur_si_vrai ; valeur_si_faux) permet de tester une condition.</p>`,
-            keywords: ['Angle extérieur 360/n', 'Triangle 120°', 'Variable mettre/ajouter', 'Tableur signe ='],
-            memo: 'Scratch polygone = 360 ÷ nombre de côtés • Tableur = toujours commencer par « = ».',
-            trap: 'Pour tracer un triangle équilatéral, le lutin doit tourner de 120° (et JAMAIS de 60°, sinon il trace un hexagone !). Et en tableur, oublier « = » fait perdre le point.',
-            cloze: { template: 'Pour tracer un triangle équilatéral en Scratch, on répète 3 fois : avancer puis tourner de [0] degrés. Dans un tableur, toute formule commence par le signe [1].', answers: ['120', '='] }
+            title: 'Orientation du lutin, tracé de polygones et angle de rotation',
+            text: `<p>Sur <strong>Scratch</strong>, le lutin se déplace dans un repère centré en <strong>(0 ; 0)</strong> (<em>x</em> horizontal, <em>y</em> vertical). Au départ, « s’orienter à 90° » le fait regarder vers la <strong>droite</strong> (0° = haut, −90° = gauche, 180° = bas).</p>
+<p><strong>Piège n°1 du Brevet — Tracer un polygone régulier :</strong> pour tracer un polygone fermé à <em>n</em> côtés, le lutin doit tourner au total de <strong>360°</strong>. À chaque sommet, il tourne donc de l’<strong>angle extérieur = 360° ÷ n</strong> (et non l’angle intérieur !) :</p>
+<ul class="fiche-ul">
+  <li><strong>Carré (4 côtés) :</strong> répéter 4 fois [avancer de <em>c</em> ; tourner de <strong>90°</strong>].</li>
+  <li><strong>Triangle équilatéral (3 côtés) :</strong> répéter 3 fois [avancer de <em>c</em> ; tourner de <strong>120°</strong>] (car 360 ÷ 3 = 120, et 180 − 60 = 120° !).</li>
+  <li><strong>Hexagone régulier (6 côtés) :</strong> répéter 6 fois [avancer de <em>c</em> ; tourner de <strong>60°</strong>].</li>
+</ul>`,
+            keywords: ['Repère Scratch (0 ; 0)', 'Polygone régulier 360° ÷ n', 'Triangle équilatéral : tourner de 120°', 'Angle extérieur'],
+            memo: 'Polygone régulier à n côtés sur Scratch ⇒ tourner de 360 ÷ n ! (Triangle = 120°, Carré = 90°, Hexagone = 60°).',
+            trap: 'Erreur ultra-classique au Brevet : pour un triangle équilatéral (angles intérieurs de 60°), le lutin doit tourner de 120° (et surtout PAS de 60°) !',
+            cloze: { template: 'Pour tracer un polygone régulier à n côtés sur Scratch, on tourne de 360 ÷ [0]. Pour un triangle équilatéral, on tourne donc de [1]°.', answers: ['n', '120'] }
+          },
+          {
+            star: true,
+            title: 'Variables, blocs personnalisés et suivi d’un programme de calcul',
+            text: `<p>Sur Scratch, un programme utilise souvent des <strong>variables</strong> (ex : <code>x</code>, <code>résultat</code>, <code>côté</code>) et des <strong>blocs personnalisés</strong> (sous-programmes, ex : un bloc <code>Carré</code> appelé dans une boucle pour dessiner une frise).</p>
+<ul class="fiche-ul">
+  <li><strong>Mettre vs Ajouter :</strong> <code>mettre x à 5</code> remplace la valeur par 5 ; <code>ajouter 5 à x</code> additionne 5 à la valeur précédente (<em>x ← x + 5</em>).</li>
+  <li><strong>Instructions conditionnelles :</strong> <code>si ... alors ... sinon ...</code> permet au programme de choisir entre deux actions selon un test.</li>
+  <li><strong>Méthode infaillible au Brevet :</strong> quand on te demande ce que dit le lutin pour un nombre de départ donné, fais un petit <strong>tableau de suivi</strong> ligne par ligne avec la valeur de chaque variable après chaque bloc !</li>
+</ul>`,
+            keywords: ['Variables Scratch', 'Mettre vs Ajouter', 'Bloc personnalisé', 'Tableau de suivi'],
+            memo: 'Toujours noter la valeur de chaque variable ligne par ligne : « mettre » écrase, « ajouter » additionne.',
+            trap: 'Attention à l’ordre des blocs dans une boucle : si « ajouter 20 à côté » est AVANT le tracé, la 1re figure est déjà agrandie !',
+            cloze: { template: 'Sur Scratch, le bloc [0] écrase l’ancienne valeur d’une variable, tandis que le bloc [1] l’augmente de la valeur indiquée.', answers: ['mettre', 'ajouter'] }
+          }
+        ]
+      },
+      {
+        title: '2. Maîtriser les formules de tableur au Brevet',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Écrire une formule (=), fonctions SOMME/MOYENNE et étirement',
+            text: `<p>Dans un <strong>tableur</strong> (Calc, Excel), chaque cellule est repérée par sa colonne (lettre) et sa ligne (nombre), par exemple <strong>B2</strong>. Au Brevet, trois règles rapportent des points faciles :</p>
+<ul class="fiche-ul">
+  <li><strong>1. Le signe « = » obligatoire :</strong> toute formule commence impérativement par <strong>=</strong> (ex : <code>=3*A2+5</code> ou <code>=B2*B2</code> pour le carré). Sans « = », la formule vaut 0 point !</li>
+  <li><strong>2. Les fonctions intégrées :</strong> <code>=SOMME(B2:B10)</code> additionne toutes les cellules de B2 jusqu’à B10 ; <code>=MOYENNE(B2:B10)</code> calcule leur moyenne ; <code>=MAX(...)</code> et <code>=MIN(...)</code> donnent le maximum et le minimum.</li>
+  <li><strong>3. Étirer (recopier) une formule :</strong> quand on tire une formule vers le bas, les numéros de ligne augmentent automatiquement (<code>=2*A2</code> devient <code>=2*A3</code>, <code>=2*A4</code>…). Pour <strong>bloquer une cellule fixe</strong> lors de l’étirement (ex : un taux de TVA en C1), on utilise le symbole <strong>$</strong> : <code>=$C$1*A2</code>.</li>
+</ul>`,
+            keywords: ['Formule commence par =', 'SOMME(B2:B10)', 'MOYENNE(B2:B10)', 'Étirer une formule', 'Symbole $ cellule bloquée'],
+            memo: 'Tableur : TOUJOURS commencer par « = » • Multiplication = * • Plage = « : » (ex : B2:B10) • Bloquer une cellule = $.',
+            trap: 'Ne jamais écrire « x » pour multiplier dans un tableur : utilise l’étoile * (ex : =3*A2+1, et non 3xA2+1) !',
+            cloze: { template: 'Toute formule de tableur doit commencer par le signe [0]. Pour additionner de B2 à B8, on écrit = [1](B2:B8), et pour multiplier on utilise le symbole [2].', answers: ['=', 'SOMME', '*'] }
           }
         ]
       }
@@ -2262,19 +2793,61 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Aires, périmètres, angles et calculs de base',
+        title: '1. Calcul numérique de base : relatifs, fractions et priorités',
         svg: 'aires_angles',
         minis: [
           {
             star: true,
-            title: 'Aires, périmètres et propriétés des angles',
-            text: `<p>Cette boîte à outils rassemble les rappels de 5<sup>e</sup> et 4<sup>e</sup> qui tombent dans presque tous les sujets de Brevet. Pour le cercle et le disque, ne confonds jamais le <strong>périmètre</strong> (le tour) = <strong>2 × π × r</strong> avec l'<strong>aire</strong> (la surface) = <strong>π × r²</strong>. Pour les polygones : l'aire d'un triangle vaut <strong>(base × hauteur) / 2</strong>, celle d'un parallélogramme vaut <strong>base × hauteur</strong>, et celle d'un trapèze vaut <strong>((grande base + petite base) × h) / 2</strong>.</p>
-<p>Concernant les <strong>angles</strong> et triangles : la somme des trois angles d'un triangle vaut toujours <strong>180°</strong> (un triangle équilatéral a 3 angles de <strong>60°</strong> ; un triangle isocèle a 2 angles à la base égaux). Deux angles <strong>opposés par le sommet</strong> sont égaux, et deux droites parallèles coupées par une sécante forment des angles <strong>alternes-internes</strong> et des <strong>angles correspondants</strong> égaux. De plus, d'après l'<strong>inégalité triangulaire</strong>, un triangle n'est constructible que si son <strong>plus grand côté</strong> est strictement inférieur à la somme des deux autres (ex : 3 cm, 4 cm et 8 cm est <strong>impossible</strong> car 8 &gt; 3 + 4).</p>
-<p>Enfin, côté calcul numérique, la règle des signes pour × et ÷ est simple (mêmes signes = <strong>+</strong>, signes contraires = <strong>−</strong>), et l'on calcule toujours les parenthèses et puissances avant ×/÷, puis +/− en dernier.</p>`,
-            keywords: ['Aire disque πr²', 'Périmètre 2πr', 'Triangle (b×h)/2', 'Somme angles 180°', 'Alternes-internes', 'Règle des signes'],
-            memo: 'Périmètre = « 2πr » (une longueur) • Aire = « πr² » (au carré = surface !).',
-            trap: 'Toujours diviser le diamètre par 2 pour obtenir le rayon r avant de calculer π × r² !',
-            cloze: { template: 'L’aire d’un disque de rayon r vaut [0]. La somme des trois angles d’un triangle vaut toujours [1] degrés. Le produit de deux nombres négatifs est [2].', answers: ['π × r²', '180', 'positif'] }
+            title: 'Priorités opératoires, nombres relatifs et fractions',
+            text: `<p>Ces règles de calcul sont utilisées dans <strong>tous les exercices</strong> du Brevet :</p>
+<ul class="fiche-ul">
+  <li><strong>Priorités (PEMDAS) :</strong> 1) <strong>Parenthèses</strong> → 2) <strong>Puissances</strong> → 3) <strong>Multiplications / Divisions</strong> (de gauche à droite) → 4) <strong>Additions / Soustractions</strong>.</li>
+  <li><strong>Nombres relatifs :</strong> pour <strong>multiplier ou diviser</strong>, même signe ⇒ <strong>+</strong>, signes contraires ⇒ <strong>−</strong> (ex : (−3) × (−4) = +12). Pour <strong>additionner</strong> deux négatifs, on additionne et on garde le signe − (ex : −5 − 3 = −8).</li>
+  <li><strong>Fractions :</strong>
+    <br>• <strong>Addition / Soustraction :</strong> il faut <strong>IMPÉRATIVEMENT le même dénominateur</strong>, puis on additionne uniquement les numérateurs !
+    <br>• <strong>Multiplication :</strong> on multiplie <strong>haut × haut</strong> et <strong>bas × bas</strong> (inutile de mettre au même dénominateur !).
+    <br>• <strong>Division :</strong> diviser par une fraction, c’est <strong>multiplier par son inverse</strong> : (a/b) ÷ (c/d) = (a/b) × (d/c).</li>
+</ul>`,
+            keywords: ['Priorités PEMDAS', 'Règle des signes', 'Fractions même dénominateur (+/−)', 'Multiplier fractions haut×haut', 'Diviser = multiplier par l’inverse'],
+            memo: 'Fractions : +/− ⇒ même dénominateur • × ⇒ haut×haut / bas×bas • ÷ ⇒ × par l’inverse !',
+            trap: 'On n’additionne JAMAIS les dénominateurs : 1/2 + 1/3 ≠ 2/5 ! Il faut passer sur 6 : 3/6 + 2/6 = 5/6.',
+            cloze: { template: 'Pour additionner deux fractions, il faut d’abord les mettre au même [0]. Diviser par une fraction revient à multiplier par son [1].', answers: ['dénominateur', 'inverse'] }
+          }
+        ]
+      },
+      {
+        title: '2. Périmètres, aires, angles et conversions d’unités',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Formules de périmètres et d’aires à connaître par cœur',
+            text: `<p>Attention à ne jamais confondre <strong>périmètre</strong> (le tour, en cm ou m) et <strong>aire</strong> (la surface intérieure, en cm² ou m²) :</p>
+<ul class="fiche-ul">
+  <li><strong>Rectangle (L, l) :</strong> Périmètre = 2 × (L + l) • Aire = <strong>L × l</strong>.</li>
+  <li><strong>Carré (côté c) :</strong> Périmètre = 4 × c • Aire = <strong>c²</strong>.</li>
+  <li><strong>Triangle (base b, hauteur h) :</strong> Aire = <strong>(b × h) ÷ 2</strong> (dans un triangle rectangle, les deux côtés de l’angle droit servent de base et de hauteur !).</li>
+  <li><strong>Disque / Cercle (rayon R) :</strong> Périmètre du cercle = <strong>2 × π × R</strong> (ou π × Diamètre) • Aire du disque = <strong>π × R²</strong>.</li>
+</ul>
+<p><strong>Conversions d’aires :</strong> on décale de <strong>2 rangs par unité</strong> ! Ainsi <strong>1 m² = 100 dm² = 10 000 cm²</strong> (et 1 hectare = 10 000 m²).</p>`,
+            keywords: ['Périmètre vs Aire', 'Aire triangle (b×h)/2', 'Périmètre cercle 2πR', 'Aire disque πR²', '1 m² = 10 000 cm²'],
+            memo: 'Cercle : Périmètre = 2 × π × R (longueur) • Disque : Aire = π × R² (surface au carré !).',
+            trap: 'Ne jamais confondre 2 × π × R (périmètre) et π × R² (aire) — et vérifier si l’énoncé donne le DIAMÈTRE (à diviser par 2 pour avoir R) !',
+            cloze: { template: 'L’aire d’un triangle vaut (base × hauteur) ÷ [0]. L’aire d’un disque de rayon R vaut [1], et le périmètre du cercle vaut 2 × π × R.', answers: ['2', 'π × R²'] }
+          },
+          {
+            title: 'Propriétés des angles et quadrilatères particuliers',
+            text: `<p>En géométrie, quatre propriétés sur les angles permettent souvent de débloquer un exercice de Pythagore, Thalès ou trigonométrie :</p>
+<ul class="fiche-ul">
+  <li><strong>Somme des angles d’un triangle :</strong> vaut toujours <strong>180°</strong> (dans un triangle équilatéral : 3 angles de <strong>60°</strong> ; dans un triangle isocèle : les 2 angles à la base sont égaux).</li>
+  <li><strong>Angle plat :</strong> mesure <strong>180°</strong> (deux angles supplémentaires ont une somme de 180°).</li>
+  <li><strong>Angles alternes-internes et correspondants :</strong> formés par deux <strong>droites parallèles</strong> coupées par une sécante, ils sont <strong>égaux</strong> (et réciproquement, s’ils sont égaux, les droites sont parallèles).</li>
+  <li><strong>Quadrilatères :</strong> dans un parallélogramme, les côtés opposés sont parallèles et égaux et les diagonales se coupent en leur milieu. Un <strong>losange</strong> a 4 côtés égaux et des diagonales perpendiculaires ; un <strong>rectangle</strong> a 4 angles droits et des diagonales égales.</li>
+</ul>`,
+            keywords: ['Somme angles triangle = 180°', 'Angle plat 180°', 'Angles alternes-internes égaux', 'Parallélogramme losange rectangle'],
+            memo: 'Triangle = 180° • Angle plat = 180° • Parallèles + sécante ⇒ angles alternes-internes et correspondants ÉGAUX.',
+            trap: 'Les diagonales d’un rectangle ne sont PAS perpendiculaires (sauf si c’est un carré) ; ce sont celles du LOSANGE qui sont perpendiculaires !',
+            cloze: { template: 'La somme des trois angles d’un triangle vaut toujours [0]°. Si deux droites sont parallèles, les angles alternes-internes qu’elles forment avec une sécante sont [1].', answers: ['180', 'égaux'] }
           }
         ]
       }

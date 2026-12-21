@@ -1448,54 +1448,73 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Décrire un mouvement : référentiel, trajectoire et vitesse',
-        minis: [
-          {
-            title: 'Relativité du mouvement, chronophotographie et calcul de vitesse',
-            text: `<p>En physique, le mouvement d'un objet est toujours relatif : pour le décrire, il faut obligatoirement choisir un <strong>référentiel</strong> (l'objet par rapport auquel on observe). Ainsi, un passager assis dans un train est <strong>immobile</strong> dans le référentiel du train, mais <strong>en mouvement</strong> dans le référentiel terrestre lié au sol.</p>
-<p>Une fois le référentiel fixé, on caractérise un mouvement par deux éléments : sa <strong>trajectoire</strong> (<strong>rectiligne</strong> si c'est une droite, <strong>circulaire</strong> si c'est un cercle, <strong>curviligne</strong> si c'est une courbe quelconque) et l'évolution de sa vitesse (<strong>uniforme</strong> si elle est constante, <strong>accéléré</strong> si elle augmente, <strong>ralenti</strong> si elle diminue). Une <strong>chronophotographie</strong> — succession de clichés pris à intervalles de temps égaux — permet de le lire d'un coup d'œil : des points régulièrement espacés traduisent un mouvement uniforme, des points qui s'écartent un mouvement accéléré.</p>
-<p>La valeur de la vitesse moyenne se calcule avec la relation <strong>v = d / t</strong> (d'où <em>d = v × t</em> et <em>t = d / v</em>). Pour les conversions indispensables au Brevet, on passe de <strong>km/h en m/s en divisant par 3,6</strong>, et inversement de <strong>m/s en km/h en multipliant par 3,6</strong>.</p>`,
-            keywords: ['Référentiel', 'Trajectoire rectiligne circulaire', 'Chronophotographie', 'v = d / t', 'Conversion km/h m/s'],
-            memo: '36 km/h = 10 m/s • 54 km/h = 15 m/s • 72 km/h = 20 m/s • 90 km/h = 25 m/s (on divise toujours par 3,6).',
-            trap: 'Sans préciser le RÉFÉRENTIEL, dire qu’un objet est immobile ou en mouvement n’a pas de sens scientifique !',
-            cloze: { template: 'Pour décrire un mouvement, il faut d’abord choisir un [0]. Si les points d’une chronophotographie sont régulièrement espacés, le mouvement est [1]. 72 km/h correspondent à [2] m/s.', answers: ['référentiel', 'uniforme', '20'] }
-          }
-        ]
-      },
-      {
-        title: '2. Interactions, forces, gravitation et poids (P = m × g)',
+        title: '1. Forces, poids, masse et interactions mécaniques',
         svg: 'forces_energie',
         minis: [
           {
             star: true,
-            title: 'Modéliser une force, gravitation universelle et Poids vs Masse',
-            text: `<p>Une action mécanique exercée sur un objet peut être <strong>de contact</strong> (fil, table, frottements) ou <strong>à distance</strong> (gravitation, aimant). On recense toutes ces interactions dans un <strong>diagramme objet-interaction (DOI)</strong> avant de les modéliser par une <strong>force</strong>, représentée par une flèche (vecteur) ayant 4 caractéristiques : un <strong>point d'application</strong>, une <strong>direction</strong> (droite d'action), un <strong>sens</strong> et une <strong>valeur en Newtons (N)</strong> tracée selon une échelle. Un objet immobile soumis à deux forces (par exemple son poids et la réaction d'une table) est en <strong>équilibre</strong> lorsque ces deux forces ont la <strong>même direction, la même valeur et des sens opposés</strong>.</p>
-<p>Dans l'Univers, deux corps de masses m_A et m_B séparés d'une distance d s'attirent mutuellement selon la <strong>loi de la gravitation universelle</strong> : <strong>F = G × (m_A × m_B) / d²</strong>. D'après le principe des <strong>actions réciproques</strong>, la Terre attire la Lune avec exactement la <strong>même valeur (en N)</strong> que la Lune attire la Terre (même droite d'action, même valeur, sens opposés).</p>
-<p>Enfin, il ne faut jamais confondre <strong>masse</strong> et <strong>poids</strong> : la <strong>masse m (en kg)</strong> mesure la quantité de matière avec une <strong>balance</strong> et reste identique partout dans l'Univers, tandis que le <strong>poids P (en N)</strong> est la force d'attraction exercée par l'astre, mesurée au <strong>dynamomètre</strong> : <strong>P = m × g</strong>. Sur Terre, g ≈ 9,8 N/kg, alors que sur la Lune g ≈ 1,6 N/kg : un astronaute garde donc la même masse, mais pèse 6 fois moins lourd sur la Lune.</p>`,
-            keywords: ['Diagramme objet-interaction', '4 caractéristiques d’une force', 'Loi de la gravitation', 'P = m × g', 'Dynamomètre vs balance'],
-            memo: 'Poids = force vers le centre de la Terre (verticale, vers le bas, en Newtons). Masse = quantité de matière (en kg).',
-            trap: 'Si la distance d entre deux astres DOUBLE, la force de gravitation est divisée par 4 (car d² dans la formule) !',
-            cloze: { template: 'Le poids s’exprime en [0] et se mesure avec un [1]. Sur la Lune, la [2] d’un astronaute ne change pas, mais son poids est divisé par 6.', answers: ['Newtons', 'dynamomètre', 'masse'] }
+            title: 'Représenter une force et distinguer les interactions',
+            text: `<p>En mécanique, une action mécanique exercée par un objet (donneur) sur un autre (receveur) est modélisée par une <strong>force</strong>, notée $\\vec{F}$ et mesurée en <strong>newtons (N)</strong> à l’aide d’un <strong>dynamomètre</strong>. On distingue deux familles d’interactions :</p>
+<ul class="fiche-ul">
+  <li><strong>Les actions de contact :</strong> elles nécessitent que les deux objets se touchent (ex : un pied qui frappe un ballon, la réaction d’une table sur un livre, les frottements de l’air).</li>
+  <li><strong>Les actions à distance :</strong> elles s’exercent sans contact direct (ex : la gravitation, l’attraction magnétique d’un aimant, la force électrostatique).</li>
+</ul>
+<p>Sur un schéma, une force se représente par une flèche (un <strong>vecteur</strong>) définie par <strong>4 caractéristiques</strong> indispensables au Brevet : son <strong>point d’application</strong>, sa <strong>direction</strong> (droite d’action : horizontale, verticale, oblique), son <strong>sens</strong> (vers le haut, le bas, la gauche, la droite) et sa <strong>valeur</strong> (intensité en N, proportionnelle à la longueur de la flèche selon une échelle donnée).</p>`,
+            keywords: ['Force en newtons N', 'Dynamomètre', 'Contact ou à distance', '4 caractéristiques', 'Point direction sens valeur'],
+            memo: '1 force = 1 flèche = 4 caractéristiques « P-D-S-V » : Point d’application, Direction, Sens, Valeur (en N).',
+            trap: 'Ne pas confondre DIRECTION (une droite, ex : verticale) et SENS (une orientation sur cette droite, ex : vers le bas).',
+            cloze: { template: 'Une force se mesure en [0] avec un dynamomètre. Sur un schéma, elle possède 4 caractéristiques : point d’application, [1], sens et [2].', answers: ['newtons', 'direction', 'valeur'] }
+          },
+          {
+            star: true,
+            title: 'Poids et masse ($P = m \\times g$) et gravitation universelle',
+            text: `<p>C’est l’une des confusions les plus fréquentes du Brevet : en physique, la <strong>masse</strong> et le <strong>poids</strong> sont deux grandeurs totalement différentes :</p>
+<ul class="fiche-ul">
+  <li><strong>La masse ($m$) :</strong> elle mesure la quantité de matière d’un objet. Elle s’exprime en <strong>kilogrammes (kg)</strong>, se mesure avec une <strong>balance</strong> et <strong>ne change jamais</strong> quel que soit l’endroit dans l’Univers (Terre, Lune, espace).</li>
+  <li><strong>Le poids ($P$) :</strong> c’est la force d’attraction exercée par un astre sur un objet. Il s’exprime en <strong>newtons (N)</strong>, se mesure avec un <strong>dynamomètre</strong> et <strong>dépend de l’astre</strong>.</li>
+</ul>
+<p>Ils sont liés par la relation fondamentale : <strong>$P = m \\times g$</strong>, où $g$ est l’intensité de la pesanteur (en N/kg). Sur Terre, $g \\approx 9{,}8\\text{ N/kg}$ (souvent arrondi à $10\\text{ N/kg}$), alors que sur la Lune $g \\approx 1{,}6\\text{ N/kg}$ (un astronaute y pèse 6 fois moins lourd, mais sa masse reste identique !).</p>
+<p>À grande échelle, la <strong>gravitation universelle</strong> explique pourquoi deux corps massifs s’attirent mutuellement à distance : cette force augmente avec leurs masses et diminue rapidement lorsque la distance qui les sépare augmente (elle maintient les planètes en orbite autour du Soleil).</p>`,
+            keywords: ['Masse kg balance', 'Poids N dynamomètre', 'P = m × g', 'g Terre 9,8 N/kg', 'Gravitation universelle'],
+            memo: 'P = m × g : Poids en N (varie selon l’astre), masse en kg (ne change jamais !).',
+            trap: 'Dans la formule P = m × g, la masse doit TOUJOURS être convertie en kilogrammes (kg), jamais en grammes (ex : 500 g = 0,5 kg) !',
+            cloze: { template: 'La [0] (en kg) ne change jamais, alors que le [1] (en N) dépend de l’astre selon la formule P = [2] × g.', answers: ['masse', 'poids', 'm'] }
           }
         ]
       },
       {
-        title: '3. Énergies, chaîne énergétique et sécurité routière',
+        title: '2. Mouvements, vitesse et conversions d’énergie',
+        svg: null,
         minis: [
           {
             star: true,
-            title: 'Formes d’énergie, Ec = ½mv², Em = Ec + Ep et distance d’arrêt',
-            text: `<p>L'énergie existe sous de multiples formes : <strong>cinétique</strong> (mouvement), <strong>potentielle de position</strong> (altitude), <strong>thermique</strong>, <strong>électrique</strong>, <strong>chimique</strong>, <strong>lumineuse</strong> et <strong>nucléaire</strong>. Un <strong>convertisseur</strong> (moteur, panneau solaire, alternateur) transforme une forme d'énergie en une autre dans une <strong>chaîne énergétique</strong>, mais son <strong>rendement</strong> (énergie utile / énergie reçue) reste toujours inférieur à 100 % en raison des <strong>pertes thermiques</strong>.</p>
-<p>Deux formules fondamentales gouvernent l'énergie mécanique :</p>
+            title: 'Référentiel, trajectoire et calcul de vitesse ($v = d / t$)',
+            text: `<p>Pour décrire un mouvement, il faut toujours commencer par préciser le <strong>référentiel</strong> (l’objet par rapport auquel on observe le mouvement) : un passager assis dans un train est immobile par rapport au wagon, mais en mouvement par rapport au quai.</p>
+<p>Un mouvement se caractérise ensuite par deux éléments :</p>
 <ul class="fiche-ul">
-  <li><strong>Énergie cinétique :</strong> <strong>Ec = ½ × m × v²</strong> (Ec en Joules J, m en kg et <strong>v obligatoirement en m/s</strong>). La vitesse étant élevée au carré, si la vitesse <strong>double</strong>, Ec est multipliée par <strong>4</strong>.</li>
-  <li><strong>Énergie mécanique :</strong> <strong>Em = Ec + Ep</strong>, où l'<strong>énergie potentielle de position</strong> dépend de la masse et de la hauteur (<strong>Ep = m × g × h</strong>). Lors d'une <strong>chute libre</strong> sans frottements, l'altitude diminue donc <strong>Ep baisse</strong> en se convertissant en <strong>Ec qui augmente</strong> : la somme <strong>Em reste constante</strong>.</li>
+  <li><strong>La trajectoire :</strong> <strong>rectiligne</strong> (en ligne droite), <strong>circulaire</strong> (en cercle) ou <strong>curviligne</strong> (courbe quelconque).</li>
+  <li><strong>L’évolution de la vitesse :</strong> <strong>uniforme</strong> (vitesse constante), <strong>accéléré</strong> (vitesse qui augmente) ou <strong>ralenti</strong> (vitesse qui diminue).</li>
 </ul>
-<p>En <strong>sécurité routière</strong>, cela explique l'importance de la vitesse : la <strong>distance d'arrêt (D_A)</strong> est la somme de la <strong>distance de réaction (D_R)</strong> et de la <strong>distance de freinage (D_F)</strong>. D_R dépend du temps de réaction (~1 s, fortement allongé par l'alcool, la fatigue ou le téléphone), tandis que D_F dépend de l'état de la route (pluie, pneus) et de <strong>v²</strong> (multipliée par 4 quand la vitesse double).</p>`,
-            keywords: ['Chaîne énergétique', 'Ec = ½mv²', 'v en m/s ÷ 3,6', 'Em = Ec + Ep', 'Distance d’arrêt D_R + D_F'],
-            memo: 'En chute libre : Ep descend, Ec monte, la somme Em = Ec + Ep reste constante (comme un vase communicant).',
-            trap: 'Lors d’un freinage, l’énergie cinétique ne disparaît pas : elle est convertie en énergie THERMIQUE (les freins chauffent) !',
-            cloze: { template: 'Pour calculer Ec = ½ × m × v², la vitesse v doit être en [0]. Si la vitesse double, l’énergie cinétique est multipliée par [1]. La distance d’arrêt vaut D_A = D_R + [2].', answers: ['m/s', '4', 'D_F'] }
+<p>La vitesse moyenne se calcule avec la formule <strong>$v = \\dfrac{d}{t}$</strong> (donc $d = v \\times t$ et $t = \\dfrac{d}{v}$). Les unités doivent être cohérentes : si $d$ est en mètres (m) et $t$ en secondes (s), $v$ est en <strong>m/s</strong> ; si $d$ est en km et $t$ en heures (h), $v$ est en <strong>km/h</strong>. Pour convertir rapidement : <strong>$\\text{m/s} \\times 3{,}6 = \\text{km/h}$</strong> (et inversement $\\div 3{,}6$).</p>`,
+            keywords: ['Référentiel', 'Trajectoire rectiligne circulaire', 'Uniforme accéléré ralenti', 'v = d / t', 'Conversion × 3,6'],
+            memo: 'Mouvement = Référentiel + Trajectoire + Vitesse • Formule v = d / t • m/s × 3,6 = km/h.',
+            trap: 'Attention aux durées en minutes ! 1 h 30 min = 1,5 h (et surtout PAS 1,30 h !). Divise toujours les minutes par 60 pour obtenir des heures.',
+            cloze: { template: 'Pour décrire un mouvement, on choisit un [0]. La vitesse se calcule par v = [1] / t, et pour passer de m/s en km/h on multiplie par [2].', answers: ['référentiel', 'd', '3,6'] }
+          },
+          {
+            star: true,
+            title: 'Énergie cinétique, potentielle, mécanique et sécurité routière',
+            text: `<p>Un objet en mouvement ou en altitude possède de l’énergie mécanique, qui se compose de deux formes :</p>
+<ul class="fiche-ul">
+  <li><strong>L’énergie cinétique ($E_c$) :</strong> liée à la vitesse et à la masse, calculée par <strong>$E_c = \\dfrac{1}{2} \\times m \\times v^2$</strong> (en <strong>joules, J</strong>, avec $m$ en kg et $v$ en <strong>m/s</strong>).</li>
+  <li><strong>L’énergie potentielle de position ($E_p$) :</strong> liée à l’altitude de l’objet (plus il est haut, plus $E_p$ est grande).</li>
+</ul>
+<p>Lors d’une chute libre (sans frottements), l’énergie potentielle se convertit en énergie cinétique tandis que l’<strong>énergie mécanique totale ($E_m = E_c + E_p$) se conserve</strong>. Avec des frottements (freinage d’une voiture), l’énergie cinétique est dissipée en <strong>énergie thermique</strong> (chaleur dans les disques de frein).</p>
+<p><strong>Conséquence vitale en sécurité routière :</strong> dans $E_c = \\dfrac{1}{2} m v^2$, la vitesse est au <strong>carré</strong> ! Si la vitesse d’une voiture est multipliée par 2, son énergie cinétique — et donc sa <strong>distance de freinage</strong> — est multipliée par <strong>4</strong> (et la distance d’arrêt vaut $D_A = D_R + D_F$, réaction + freinage).</p>`,
+            keywords: ['Énergie cinétique Ec = 1/2 m v²', 'Joules J', 'Énergie potentielle Ep', 'Conservation Em = Ec + Ep', 'Vitesse ×2 ⇒ Ec ×4'],
+            memo: 'Ec = 1/2 × m × v² (m en kg, v en m/s !) • Si v × 2, alors Ec et distance de freinage × 4.',
+            trap: 'Piège classique du Brevet : dans Ec = 1/2 × m × v², il faut IMPÉRATIVEMENT convertir la vitesse en m/s (en divisant les km/h par 3,6) avant de la mettre au carré !',
+            cloze: { template: 'L’énergie cinétique (en [0]) vaut Ec = 1/2 × m × [1]. Si la vitesse double, l’énergie cinétique est multipliée par [2].', answers: ['joules', 'v²', '4'] }
           }
         ]
       }
@@ -1558,54 +1577,68 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Circuits électriques, appareils de mesure et lois (série / dérivation)',
-        minis: [
-          {
-            title: 'Circuits en série vs en dérivation, ampèremètre et voltmètre',
-            text: `<p>Pour étudier un circuit électrique, on utilise deux appareils de mesure aux branchements bien distincts : l'<strong>intensité I (en Ampères, A)</strong> se mesure avec un <strong>ampèremètre</strong> toujours branché en <strong>série</strong>, tandis que la <strong>tension U (en Volts, V)</strong> se mesure avec un <strong>voltmètre</strong> toujours branché en <strong>dérivation</strong> aux bornes du dipôle étudié.</p>
-<p>Les lois de l'électricité dépendent directement de l'architecture du circuit :</p>
-<ul class="fiche-ul">
-  <li><strong>Circuit en série (une seule boucle) :</strong> il obéit à la <strong>loi d'unicité de l'intensité</strong> (I est identique partout dans la boucle) et à la <strong>loi d'additivité des tensions</strong> (<em>U_générateur = U₁ + U₂</em>). Si une lampe grille, le circuit s'ouvre et tout s'éteint.</li>
-  <li><strong>Circuit en dérivation (plusieurs boucles, comme dans une maison) :</strong> il obéit à la <strong>loi d'unicité de la tension</strong> (la tension est la même dans chaque branche, ex : 230 V) et à la <strong>loi d'additivité des intensités</strong> ou loi des nœuds (<em>I_principale = I₁ + I₂</em>). Si un appareil tombe en panne, les autres continuent de fonctionner.</li>
-</ul>
-<p>Pour schématiser proprement un circuit, chaque dipôle (pile, lampe, résistance, interrupteur, moteur, DEL) est dessiné par son <strong>symbole normalisé</strong> sur un rectangle. Par convention, le <strong>sens conventionnel du courant</strong> va de la borne <strong>+ vers la borne −</strong> à l'extérieur du générateur. Enfin, un <strong>conducteur</strong> (métaux, eau salée) laisse circuler le courant, alors qu'un <strong>isolant</strong> (plastique, verre, air sec) le bloque.</p>`,
-            keywords: ['Circuit en série vs dérivation', 'Ampèremètre en série', 'Voltmètre en dérivation', 'Loi d’unicité et d’additivité'],
-            memo: 'Série = même I, U s’ajoutent • Dérivation = même U, I s’ajoutent.',
-            trap: 'Ne jamais brancher un ampèremètre en dérivation aux bornes d’une pile : cela crée un court-circuit qui grille le fusible de l’appareil !',
-            cloze: { template: 'Un ampèremètre se branche toujours en [0] et un voltmètre en [1]. Dans un circuit en dérivation, la [2] est la même aux bornes de toutes les branches.', answers: ['série', 'dérivation', 'tension'] }
-          }
-        ]
-      },
-      {
-        title: '2. Loi d’Ohm, puissance, énergie et sécurité électrique',
+        title: '1. Électricité : lois des circuits, Ohm, puissance et énergie',
         svg: 'electricite',
         minis: [
           {
             star: true,
-            title: 'Loi d’Ohm (U = R × I), puissance (P = U × I), énergie (E = P × t) et sécurité',
-            text: `<p>Trois relations mathématiques résument l'essentiel de l'électricité en 3<sup>e</sup>. D'abord, la <strong>loi d'Ohm</strong> relie tension, résistance et intensité aux bornes d'une résistance : <strong>U = R × I</strong> (U en Volts V, R en Ohms Ω, I en Ampères A). Graphiquement, la caractéristique U = f(I) est une <strong>droite passant par l'origine</strong>, preuve que U et I sont proportionnelles.</p>
-<p>Ensuite, la <strong>puissance électrique</strong> reçue par un appareil vaut <strong>P = U × I</strong> (en Watts W). Les indications inscrites sur sa plaque signalétique — <strong>tension nominale</strong> et <strong>puissance nominale</strong> (ex : 230 V – 2 000 W) — précisent ses conditions normales d'utilisation. L'<strong>énergie électrique</strong> consommée pendant une durée t vaut <strong>E = P × t</strong> : on l'obtient en <strong>Joules (J)</strong> avec P en Watts et t en secondes, ou en <strong>kilowattheures (kWh)</strong> avec P en kilowatts et t en heures (<strong>1 kWh = 3 600 000 J</strong>).</p>
-<p>Sur le plan de la <strong>sécurité domestique</strong>, tous les appareils d'une multiprise sont branchés en dérivation sous 230 V : brancher trop d'appareils puissants additionne leurs intensités (<em>I = P / U</em>), ce qui crée une <strong>surintensité</strong> pouvant provoquer un échauffement et un incendie. Le <strong>disjoncteur</strong> (ou le fusible) coupe automatiquement le courant en cas de dépassement, et la prise de terre protège les personnes contre l'électrocution.</p>`,
-            keywords: ['U = R × I', 'P = U × I', 'E = P × t', '1 kWh = 3,6 MJ', 'Sécurité multiprise disjoncteur'],
-            memo: '« U = R I » (Tu ris !) • « P = U I » (Puits !) • « E = P t » (Épaté !).',
-            trap: 'Attention aux unités dans E = P × t : ne jamais mélanger des Watts avec des heures si on veut des Joules (il faut W × s = J, ou kW × h = kWh) !',
-            cloze: { template: 'La loi d’Ohm s’écrit U = [0] × I. La puissance électrique vaut P = [1] × I. En cas de surintensité, le [2] coupe automatiquement le circuit.', answers: ['R', 'U', 'disjoncteur'] }
+            title: 'Tension, intensité, mesures et lois des circuits (série / dérivation)',
+            text: `<p>En électricité, deux grandeurs de base permettent d’analyser tout circuit :</p>
+<ul class="fiche-ul">
+  <li><strong>La tension ($U$) :</strong> s’exprime en <strong>volts (V)</strong> et se mesure avec un <strong>voltmètre</strong> branché en <strong>dérivation</strong> (en parallèle) aux bornes du dipôle.</li>
+  <li><strong>L’intensité ($I$) :</strong> s’exprime en <strong>ampères (A)</strong> et se mesure avec un <strong>ampèremètre</strong> branché en <strong>série</strong> dans la boucle.</li>
+</ul>
+<p>Selon le type de montage, les lois de l’électricité s’inversent parfaitement :</p>
+<ul class="fiche-ul">
+  <li><strong>Circuit en série (une seule boucle) :</strong> l’intensité est la <strong>même partout</strong> (loi d’unicité : $I = I_1 = I_2$), tandis que les tensions s’<strong>additionnent</strong> (loi d’additivité : $U_{\\text{gén}} = U_1 + U_2$). Si une lampe grille, tout s’éteint.</li>
+  <li><strong>Circuit en dérivation (plusieurs boucles, comme à la maison) :</strong> la tension est la <strong>même dans chaque branche</strong> ($U = U_1 = U_2$), tandis que les intensités s’<strong>additionnent</strong> dans la branche principale (loi des nœuds : $I = I_1 + I_2$).</li>
+</ul>`,
+            keywords: ['Tension V voltmètre dérivation', 'Intensité A ampèremètre série', 'Série : I égal U s’ajoute', 'Dérivation : U égal I s’ajoute'],
+            memo: 'Moyen mnémotechnique : Voltmètre en dériVation (V-V) • Ampèremètre en Série • En dérivation (maison), U = 230 V partout et I s’additionne !',
+            trap: 'Attention aux surintensités : dans une multiprise (en dérivation), plus on branche d’appareils, plus l’intensité totale I augmente, ce qui peut faire chauffer les fils (rôle protecteur du disjoncteur).',
+            cloze: { template: 'La tension (en V) se mesure avec un [0] branché en dérivation. Dans un circuit en [1], les intensités s’additionnent (loi des nœuds).', answers: ['voltmètre', 'dérivation'] }
+          },
+          {
+            star: true,
+            title: 'Loi d’Ohm ($U = R \\times I$), puissance ($P = U \\times I$) et énergie ($E = P \\times t$)',
+            text: `<p>Trois formules d’électricité tombent très régulièrement au Brevet — il faut savoir les appliquer et convertir les unités :</p>
+<ul class="fiche-ul">
+  <li><strong>Loi d’Ohm (conducteur ohmique) :</strong> <strong>$U = R \\times I$</strong>, avec $U$ en volts (V), $R$ la résistance en <strong>ohms ($\\Omega$)</strong> et $I$ en ampères (A). Graphiquement, la caractéristique $U = f(I)$ est une <strong>droite passant par l’origine</strong> (proportionnalité).</li>
+  <li><strong>Puissance électrique :</strong> <strong>$P = U \\times I$</strong>, avec $P$ en <strong>watts (W)</strong>, $U$ en V et $I$ en A. Elle indique la rapidité avec laquelle un appareil consomme de l’énergie.</li>
+  <li><strong>Énergie électrique consommée :</strong> <strong>$E = P \\times t$</strong>. Deux systèmes d’unités coexistent : si $P$ est en <strong>W</strong> et $t$ en <strong>s</strong>, alors $E$ est en <strong>joules (J)</strong> ; si $P$ est en <strong>kW</strong> et $t$ en <strong>h</strong>, alors $E$ est en <strong>kilowattheures (kWh)</strong> (l’unité de la facture EDF, avec $1\\text{ kWh} = 3\\,600\\,000\\text{ J}$).</li>
+</ul>`,
+            keywords: ['Loi d’Ohm U = R × I', 'Résistance en ohms Ω', 'Puissance P = U × I (W)', 'Énergie E = P × t', 'Joules J ou kWh'],
+            memo: 'Les 3 formules d’or : U = R × I • P = U × I • E = P × t (W × s = J ; kW × h = kWh).',
+            trap: 'Ne jamais mélanger les unités dans E = P × t : si P est en W (ex : 2000 W) et t en heures (2 h), convertis d’abord P en kW (2 kW × 2 h = 4 kWh) !',
+            cloze: { template: 'La loi d’Ohm s’écrit U = [0] × I. La puissance vaut P = U × [1] (en watts), et l’énergie consommée vaut E = [2] × t.', answers: ['R', 'I', 'P'] }
           }
         ]
       },
       {
-        title: '3. Signaux sonores et signaux lumineux',
+        title: '2. Signaux sonores et lumineux : vitesse et applications',
+        svg: null,
         minis: [
           {
             star: true,
-            title: 'Vitesse de la lumière, année-lumière, son, fréquences et écho/sonar',
-            text: `<p>Les signaux lumineux et sonores ont des natures très différentes. Une <strong>source primaire</strong> produit sa propre lumière (Soleil, lampe), tandis qu'un <strong>objet diffusant</strong> renvoie la lumière qu'il reçoit (Lune, planètes). Un <strong>rayon lumineux</strong> se représente par une droite munie d'une flèche indiquant le sens de propagation (de la source vers l'œil). La lumière visible, les <strong>infrarouges</strong>, les <strong>ultraviolets</strong> et les <strong>ondes radio</strong> (Wi-Fi, 5G) sont tous des <strong>ondes électromagnétiques</strong> qui se propagent dans le vide à <strong>c ≈ 300 000 km/s</strong> (3 × 10⁸ m/s). L'<strong>année-lumière (a.l.)</strong> est donc une <strong>DISTANCE</strong> (~9,5 × 10¹² km) et jamais une durée.</p>
-<p>À l'inverse, le <strong>son</strong> est une vibration mécanique qui a absolument besoin d'un <strong>milieu matériel</strong> pour se propager (aucun son ne voyage dans le vide spatial). Il se déplace à environ <strong>340 m/s dans l'air</strong>, ~1 500 m/s dans l'eau et ~5 000 m/s dans l'acier. Sa hauteur dépend de sa <strong>fréquence en Hertz (Hz)</strong> : plus la fréquence est élevée, plus le son est aigu. L'oreille humaine perçoit les fréquences de <strong>20 Hz à 20 000 Hz</strong> ; en dessous se trouvent les <strong>infrasons (&lt; 20 Hz)</strong> et au-dessus les <strong>ultrasons (&gt; 20 000 Hz)</strong>, utilisés par les chauves-souris, le sonar et l'échographie.</p>
-<p>Le <strong>niveau sonore</strong> se mesure en <strong>décibels (dB)</strong> : une exposition prolongée dès <strong>85 dB</strong> présente un danger auditif irréversible. Enfin, dans tout dispositif utilisant un <strong>écho</strong> (sonar marin, radar, échographie), l'onde effectue un <strong>aller-retour</strong> entre l'émetteur et l'obstacle : la distance vaut donc <strong>d = (v × t) / 2</strong>.</p>`,
-            keywords: ['Lumière 300 000 km/s', 'Année-lumière distance', 'Son 340 m/s', 'Infrasons et ultrasons', 'Niveau sonore dB', 'Écho sonar d = vt/2'],
-            memo: 'Orage : la lumière de l’éclair arrive instantanément, le tonnerre met ~3 s par km (340 m/s × 3 s ≈ 1 km).',
-            trap: 'Une année-lumière est une DISTANCE, jamais une durée ! Et dans l’espace (vide), on n’entend AUCUN son.',
-            cloze: { template: 'Dans l’air, le son se propage à environ [0] m/s. Les sons de fréquence supérieure à 20 000 Hz sont des [1]. Pour un sonar, la distance de l’obstacle vaut d = v × t / [2].', answers: ['340', 'ultrasons', '2'] }
+            title: 'Les signaux sonores : milieu matériel, fréquence et écholocalisation',
+            text: `<p>Un <strong>signal sonore</strong> est une vibration qui a <strong>besoin d’un milieu matériel</strong> (air, eau, solide) pour se propager : le son <strong>ne se propage pas dans le vide</strong> (dans l’espace, aucune explosion ne fait de bruit !). Dans l’air, sa vitesse vaut environ <strong>$v_{\\text{son}} \\approx 340\\text{ m/s}$</strong> (elle est plus rapide dans l’eau, $\\approx 1500\\text{ m/s}$, et encore plus dans les solides).</p>
+<p>Un son se caractérise par sa <strong>fréquence</strong> (exprimée en <strong>hertz, Hz</strong>) : l’oreille humaine perçoit les sons audibles entre <strong>20 Hz et 20 000 Hz</strong>. En dessous de 20 Hz, ce sont les <strong>infrasons</strong> ; au-dessus de 20 000 Hz, ce sont les <strong>ultrasons</strong> (utilisés par les chauves-souris, les sonars, les radars de recul et l’échographie médicale).</p>
+<p>Pour mesurer une distance par écho (sonar, radar de recul), l’onde fait un <strong>aller-retour</strong> : la distance de l’obstacle vaut donc <strong>$d = \\dfrac{v \\times t_{\\text{AR}}}{2}$</strong>. Enfin, le niveau sonore se mesure en <strong>décibels (dB)</strong> : au-delà de 85 dB, une exposition prolongée présente un danger irréversible pour l’audition.</p>`,
+            keywords: ['Milieu matériel pas de vide', 'v son ≈ 340 m/s', 'Audible 20 Hz à 20 000 Hz', 'Ultrasons et écho d = v×t/2', 'Décibels dB danger 85 dB'],
+            memo: 'Son : besoin de matière (340 m/s dans l’air) • Audible = 20 Hz à 20 000 Hz • Écho = penser à diviser par 2 !',
+            trap: 'Lors d’un exercice sur un sonar ou un radar de recul, n’oublie JAMAIS que le signal fait un aller-retour : il faut diviser la distance parcourue par 2 !',
+            cloze: { template: 'Le son ne se propage pas dans le [0] et avance à environ [1] m/s dans l’air. Au-delà de 20 000 Hz, ce sont des [2].', answers: ['vide', '340', 'ultrasons'] }
+          },
+          {
+            star: true,
+            title: 'Les signaux lumineux, vitesse de la lumière et année-lumière',
+            text: `<p>Contrairement au son, la <strong>lumière</strong> (et toutes les ondes électromagnétiques : radio, Wi-Fi, rayons X) <strong>se propage dans le vide</strong> en ligne droite à une vitesse vertigineuse : <strong>$c = 300\\,000\\text{ km/s}$</strong> (soit $3 \\times 10^8\\text{ m/s}$).</p>
+<p>Cette énorme différence de vitesse entre la lumière ($300\\,000\\text{ km/s}$) et le son ($340\\text{ m/s}$) explique pourquoi, lors d’un <strong>orage</strong>, on voit l’éclair presque instantanément puis on entend le tonnerre plusieurs secondes plus tard (environ 3 secondes de décalage par kilomètre de distance).</p>
+<p>En astronomie, les distances sont si immenses qu’on utilise l’<strong>année-lumière (a.l.)</strong> : c’est une <strong>unité de distance</strong> (et non de temps !), égale à la distance parcourue par la lumière en une année, soit environ $9{,}5 \\times 10^{12}\\text{ km}$. Par exemple, la lumière du Soleil met environ 8 minutes pour atteindre la Terre : regarder loin dans l’Univers, c’est donc regarder dans le passé.</p>`,
+            keywords: ['Lumière dans le vide', 'c = 300 000 km/s', 'Orage éclair puis tonnerre', 'Année-lumière unité de distance'],
+            memo: 'Lumière = se propage dans le vide à 300 000 km/s (3 × 10⁸ m/s) • Année-lumière = DISTANCE !',
+            trap: 'Piège ultra-classique : l’année-lumière n’est PAS une durée, c’est une DISTANCE parcourue par la lumière en 1 an.',
+            cloze: { template: 'Dans le vide, la lumière se propage à [0] km/s. L’année-lumière est une unité de [1] utilisée en astronomie.', answers: ['300 000', 'distance'] }
           }
         ]
       }
@@ -1801,52 +1834,71 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Micro-organismes, microbiote et barrières naturelles',
-        minis: [
-          {
-            title: 'Bactéries, virus, microbiote, contamination et asepsie',
-            text: `<p>Notre environnement héberge une immense diversité de <strong>micro-organismes</strong> invisibles à l'œil nu : des <strong>bactéries</strong> (êtres unicellulaires autonomes), des <strong>virus</strong> (beaucoup plus petits, obligés de parasiter une cellule pour se multiplier) et des champignons microscopiques. Contrairement aux idées reçues, seule une petite minorité est <strong>pathogène</strong> (capable de rendre malade). Notre peau et nos intestins abritent même des milliards de micro-organismes inoffensifs formant le <strong>microbiote humain</strong>, indispensable pour aider à la <strong>digestion</strong> et nous <strong>protéger</strong> en empêchant l'installation de microbes dangereux.</p>
-<p>En première ligne, la <strong>peau</strong> et les <strong>muqueuses</strong> constituent des barrières naturelles efficaces contre l'entrée des microbes. Si des micro-organismes pathogènes parviennent à franchir ces barrières, on parle de <strong>contamination</strong> ; lorsqu'ils commencent à se multiplier dans l'organisme, on parle d'<strong>infection</strong>.</p>
-<p>Pour limiter ces risques au quotidien et en milieu médical, on distingue deux pratiques complémentaires : l'<strong>asepsie</strong>, méthode préventive visant à éviter tout contact avec les microbes (lavage des mains, matériel stérile, préservatif), et l'<strong>antisepsie</strong>, méthode curative locale consistant à désinfecter une plaie déjà contaminée.</p>`,
-            keywords: ['Bactéries vs Virus', 'Microbiote', 'Barrières naturelles', 'Contamination vs Infection', 'Asepsie vs Antisepsie'],
-            memo: 'Asepsie = AVANT (empêcher l’entrée) • Antisepsie = APRÈS (tuer sur la plaie).',
-            trap: 'Tous les microbes ne sont pas dangereux : sans notre microbiote intestinal, notre digestion et notre immunité fonctionnent moins bien !',
-            cloze: { template: 'L’entrée d’un microbe dans l’organisme est la [0], sa multiplication est l’[1]. L’ensemble des microbes utiles de notre intestin forme le [2].', answers: ['contamination', 'infection', 'microbiote'] }
-          }
-        ]
-      },
-      {
-        title: '2. Les défenses immunitaires : réaction innée et réaction adaptative',
+        title: '1. Micro-organismes, contamination, infection et barrières',
         svg: 'immunite',
         minis: [
           {
             star: true,
-            title: 'Réaction inflammatoire, phagocytose, lymphocytes B (anticorps) et T',
-            text: `<p>Lorsqu'un microbe pénètre dans l'organisme, les globules blancs (<strong>leucocytes</strong>) — formés dans la <strong>moelle osseuse</strong> et concentrés dans les <strong>ganglions lymphatiques</strong>, qui gonflent pendant une infection — déclenchent deux lignes de défense successives :</p>
+            title: 'Micro-organismes, microbiote, contamination et infection',
+            text: `<p>Nous vivons entourés de <strong>micro-organismes</strong> (invisibles à l’œil nu) : principalement des <strong>bactéries</strong> (êtres unicellulaires autonomes) et des <strong>virus</strong> (plus petits, qui doivent parasiter une cellule hôte pour se multiplier). La grande majorité est inoffensive, voire très utile : notre <strong>microbiote</strong> (intestinal, cutané…) nous aide à digérer et nous protège contre les microbes dangereux.</p>
+<p>Certains micro-organismes sont toutefois <strong>pathogènes</strong> (ils provoquent des maladies). Il faut bien distinguer deux étapes clés :</p>
 <ul class="fiche-ul">
-  <li><strong>1<sup>re</sup> ligne — Réaction innée (rapide, non spécifique) :</strong> autour d'une plaie, la <strong>réaction inflammatoire</strong> (rougeur, chaleur, gonflement, douleur) attire rapidement les <strong>phagocytes</strong>, qui englobent et digèrent n'importe quel microbe étranger : c'est la <strong>phagocytose</strong>.</li>
-  <li><strong>2<sup>e</sup> ligne — Réaction adaptative (plus lente, spécifique d'un antigène) :</strong> si l'infection persiste, les lymphocytes reconnaissent l'<strong>antigène</strong> (marqueur étranger porté par le microbe) et agissent de façon ciblée. Les <strong>lymphocytes B</strong> libèrent dans le sang des <strong>anticorps</strong> spécifiques qui neutralisent le microbe (une personne possédant ces anticorps est dite <strong>séropositive</strong> pour ce microbe), tandis que les <strong>lymphocytes T</strong> détruisent par contact direct les <strong>cellules infectées</strong> par un virus.</li>
+  <li><strong>La contamination :</strong> c’est la pénétration du microbe dans l’organisme en franchissant les <strong>barrières naturelles</strong> (peau, muqueuses respiratoires, digestives ou génitales), par exemple lors d’une plaie, par voie aérienne ou lors d’un rapport sexuel non protégé.</li>
+  <li><strong>L’infection :</strong> c’est la multiplication rapide du micro-organisme à l’intérieur du corps (qui déclenche les symptômes de la maladie).</li>
 </ul>`,
-            keywords: ['Réaction inflammatoire', 'Phagocytose', 'Antigène', 'Lymphocytes B anticorps', 'Lymphocytes T', 'Séropositivité'],
-            memo: '« B = Bouclier (Anticorps dans le sang) » • « T = Tueur (détruit les cellules infectées) ».',
-            trap: 'Un anticorps est STRICTEMENT SPÉCIFIQUE : un anticorps anti-grippe est totalement inefficace contre le tétanos !',
-            cloze: { template: 'La [0] est une réaction rapide et non spécifique. Les lymphocytes [1] fabriquent des anticorps spécifiques d’un [2] précis.', answers: ['phagocytose', 'B', 'antigène'] }
+            keywords: ['Bactéries et virus', 'Microbiote utile', 'Pathogènes', 'Contamination barrières naturelles', 'Infection multiplication'],
+            memo: 'Contamination = le microbe ENTRE • Infection = le microbe SE MULTIPLIE • Microbiote = microbes utiles !',
+            trap: 'Ne pas confondre CONTAMINATION (entrée du microbe) et INFECTION (multiplication du microbe dans l’organisme).',
+            cloze: { template: 'L’entrée d’un microbe pathogène dans le corps est la [0], puis sa multiplication rapide est l’[1]. Les microbes utiles de notre intestin forment le [2].', answers: ['contamination', 'infection', 'microbiote'] }
+          },
+          {
+            title: 'Hygiène : asepsie, antisepsie et usage raisonné des antibiotiques',
+            text: `<p>Pour limiter les risques de contamination et d’infection au quotidien comme à l’hôpital, on applique des méthodes d’hygiène complémentaires :</p>
+<ul class="fiche-ul">
+  <li><strong>L’asepsie (préventive) :</strong> ensemble des mesures qui empêchent tout contact avec les microbes (lavage des mains, stérilisation du matériel chirurgical, port du masque, préservatif contre les IST).</li>
+  <li><strong>L’antisepsie (curative locale) :</strong> destruction des microbes déjà présents sur une plaie à l’aide d’un produit antiseptique (désinfectant).</li>
+</ul>
+<p>En cas d’infection déclarée, les médecins peuvent prescrire des <strong>antibiotiques</strong>. Règle absolue au Brevet : les antibiotiques agissent <strong>uniquement contre les bactéries</strong> et sont <strong>totalement inefficaces contre les virus</strong> (grippe, Covid-19, rhume). Leur usage abusif favorise l’apparition de bactéries résistantes (antibiorésistance).</p>`,
+            keywords: ['Asepsie préventive', 'Antisepsie désinfecter', 'Antibiotiques bactéries uniquement', 'Inefficaces contre virus', 'Antibiorésistance'],
+            memo: 'Asepsie = éviter les microbes • Antisepsie = tuer les microbes sur une plaie • Antibiotiques = BACTÉRIES UNIQUEMENT !',
+            trap: 'Prendre un antibiotique contre un virus (grippe, rhume) ne guérit rien et favorise l’antibiorésistance !',
+            cloze: { template: 'L’[0] empêche la contamination (lavage des mains), tandis que l’[1] désinfecte une plaie. Les [2] ne détruisent que les bactéries.', answers: ['asepsie', 'antisepsie', 'antibiotiques'] }
           }
         ]
       },
       {
-        title: '3. Vaccination, sérothérapie, antibiotiques et VIH',
+        title: '2. Les défenses immunitaires et la vaccination',
+        svg: null,
         minis: [
           {
             star: true,
-            title: 'Mémoire immunitaire, vaccins, sérothérapie, antibiotiques et VIH/SIDA',
-            text: `<p>La médecine s'appuie sur le fonctionnement du système immunitaire pour prévenir ou guérir les infections. Découverte par <strong>Louis Pasteur</strong>, la <strong>vaccination</strong> est une méthode <strong>préventive et durable</strong> : on injecte un microbe atténué ou des fragments d'antigènes inoffensifs pour déclencher la formation de <strong>lymphocytes mémoire</strong>. Lors d'un vrai contact ultérieur, la production d'anticorps est <strong>beaucoup plus rapide et massive</strong>, ce qui protège l'individu et la collectivité (immunité de groupe). À l'inverse, la <strong>sérothérapie</strong> est <strong>curative et temporaire</strong> : en urgence (morsure, tétanos), on injecte directement des <strong>anticorps déjà fabriqués</strong>, offrant une protection immédiate mais sans mémoire durable.</p>
-<p>Pour soigner une infection déjà installée, les <strong>antibiotiques</strong> sont des médicaments curatifs qui tuent <strong>uniquement les bactéries</strong> (et jamais les virus). Un <strong>antibiogramme</strong> permet de choisir l'antibiotique le plus efficace, car un usage abusif sélectionne des bactéries résistantes (<strong>antibiorésistance</strong>).</p>
-<p>Enfin, le virus du <strong>VIH</strong> constitue une menace particulière : il infecte et détruit progressivement les <strong>lymphocytes T</strong>, entraînant un effondrement des défenses immunitaires (stade <strong>SIDA</strong>, marqué par des maladies opportunistes). La prévention repose sur le préservatif et le dépistage.</p>`,
-            keywords: ['Vaccination mémoire immunitaire', 'Sérothérapie', 'Antibiotiques bactéries', 'Antibiogramme antibiorésistance', 'VIH / SIDA'],
-            memo: 'Vaccin = entraîner son armée AVANT (durable) • Sérum = envoyer des renforts tout prêts PENDANT (temporaire).',
-            trap: 'Les antibiotiques ne soignent PAS les maladies virales (rhume, grippe, Covid) !',
-            cloze: { template: 'La [0] est préventive et repose sur la mémoire immunitaire. La [1] apporte des anticorps prêts à l’emploi. Les [2] ne sont efficaces que contre les bactéries.', answers: ['vaccination', 'sérothérapie', 'antibiotiques'] }
+            title: 'Réaction rapide (phagocytose) et réaction spécifique (lymphocytes B et T)',
+            text: `<p>Lorsque des microbes franchissent nos barrières naturelles, notre <strong>système immunitaire</strong> (composé de globules blancs appelés <strong>leucocytes</strong>) riposte en deux temps :</p>
+<ul class="fiche-ul">
+  <li><strong>1. La réaction immunitaire rapide et non spécifique :</strong> dès l’entrée d’un microbe (ex : écharde), la zone devient rouge, chaude, gonflée et douloureuse (réaction inflammatoire). Des globules blancs, les <strong>phagocytes</strong>, sortent des capillaires sanguins pour absorber et digérer n’importe quel microbe : c’est la <strong>phagocytose</strong>.</li>
+  <li><strong>2. La réaction immunitaire lente et spécifique :</strong> si la phagocytose ne suffit pas, les <strong>lymphocytes</strong> reconnaissent précisément les marqueurs étrangers du microbe (ses <strong>antigènes</strong>) et agissent de façon ciblée :
+    <br>— Les <strong>lymphocytes B</strong> fabriquent et libèrent dans le sang des <strong>anticorps</strong> spécifiques qui se fixent sur les antigènes pour neutraliser les microbes (et faciliter la phagocytose).
+    <br>— Les <strong>lymphocytes T</strong> détruisent directement par contact les cellules de notre corps déjà infectées par un virus.</li>
+</ul>`,
+            keywords: ['Leucocytes globules blancs', 'Phagocytose rapide', 'Antigènes', 'Lymphocytes B anticorps', 'Lymphocytes T cellules infectées'],
+            memo: 'Phagocytes = rapides, non spécifiques • Lymphocytes B = Anticorps • Lymphocytes T = Tuent les cellules infectées.',
+            trap: 'Un anticorps est SPÉCIFIQUE d’un seul antigène (comme une clé dans une serrure) : les anticorps anti-grippe ne protègent pas du tétanos !',
+            cloze: { template: 'La [0] est une défense rapide. Si elle ne suffit pas, les lymphocytes [1] produisent des [2] spécifiques et les lymphocytes T détruisent les cellules infectées.', answers: ['phagocytose', 'B', 'anticorps'] }
+          },
+          {
+            star: true,
+            title: 'La mémoire immunitaire et le principe de la vaccination',
+            text: `<p>Lors d’une première rencontre avec un microbe, la fabrication d’anticorps par les lymphocytes B est lente (plusieurs jours). Mais une fois l’infection vaincue, l’organisme conserve des <strong>lymphocytes mémoires</strong> spécifiques de cet antigène.</p>
+<p>C’est sur cette <strong>mémoire immunitaire</strong> que repose la <strong>vaccination</strong> (mise au point par Louis Pasteur) :</p>
+<ul class="fiche-ul">
+  <li>Un <strong>vaccin</strong> consiste à injecter un micro-organisme <strong>rendu inoffensif</strong> (tué, atténué ou simple fragment d’antigène) afin d’entraîner le système immunitaire sans déclencher la maladie.</li>
+  <li>L’organisme fabrique ainsi des lymphocytes mémoires (et des rappels entretiennent cette mémoire). Si le vrai microbe dangereux pénètre plus tard, la production d’anticorps est <strong>immédiate, beaucoup plus rapide et beaucoup plus massive</strong> : la maladie est stoppée avant d’apparaître.</li>
+</ul>
+<p>En empêchant la circulation du microbe, la vaccination protège à la fois l’individu vacciné et les personnes fragiles qui ne peuvent pas l’être (immunité collective).</p>`,
+            keywords: ['Mémoire immunitaire', 'Lymphocytes mémoires', 'Vaccin microbe inoffensif', 'Réponse plus rapide et massive', 'Immunité collective'],
+            memo: 'Vaccin = microbe inoffensif → crée des lymphocytes mémoires → si vrai microbe arrive : réponse immédiate et massive !',
+            trap: 'Un vaccin est PRÉVENTIF (il prépare le corps avant la maladie), contrairement à un médicament ou un antibiotique qui est curatif.',
+            cloze: { template: 'Un [0] contient un microbe rendu inoffensif pour créer des lymphocytes [1]. Lors d’un vrai contact, la production d’anticorps est plus [2] et plus massive.', answers: ['vaccin', 'mémoires', 'rapide'] }
           }
         ]
       }
@@ -1907,54 +1959,66 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Structure de la Terre, tectonique des plaques, séismes et volcans',
+        title: '1. Dynamique interne de la Terre et risques géologiques',
         svg: 'terre_climat',
         minis: [
           {
             star: true,
-            title: 'Plaques lithosphériques, séismes (foyer/épicentre) et volcanisme',
-            text: `<p>La partie externe de la Terre forme une enveloppe rigide d'environ 100 km d'épaisseur — la <strong>lithosphère</strong> (croûte + sommet du manteau) — découpée en <strong>plaques tectoniques</strong> qui se déplacent de quelques centimètres par an sur l'<strong>asthénosphère</strong>, couche solide mais moins rigide (ductile). Aux frontières de ces plaques, trois types de mouvements façonnent la planète : la <strong>divergence</strong> aux <strong>dorsales océaniques</strong> (les plaques s'écartent et créent de la croûte), la <strong>convergence</strong> aux <strong>fosses de subduction</strong> (une plaque plonge sous une autre, déclenchant séismes et volcans explosifs) et la <strong>collision</strong> (formation des grandes chaînes de montagnes).</p>
-<p>Lors d'un <strong>séisme</strong>, les contraintes accumulées provoquent une rupture brutale des roches le long d'une <strong>faille</strong> en profondeur : c'est le <strong>foyer</strong>. Des <strong>ondes sismiques</strong> se propagent alors dans toutes les directions et sont enregistrées par un <strong>sismographe</strong> (permettant de calculer la <strong>magnitude</strong>). En surface, le point situé à la verticale du foyer est l'<strong>épicentre</strong>, où les secousses et les dégâts sont maximaux.</p>
-<p>Le volcanisme se présente sous <strong>deux grands types</strong> liés à la fluidité du magma :</p>
+            title: 'Tectonique des plaques, séismes et volcanisme',
+            text: `<p>La surface rigide de la Terre (la <strong>lithosphère</strong>) est découpée en une douzaine de grandes <strong>plaques lithosphériques</strong> qui se déplacent lentement (quelques centimètres par an) sur une couche plus déformable (l’asthénosphère), mues par la chaleur interne de la Terre.</p>
+<p>L’essentiel de l’activité géologique se concentre aux frontières de ces plaques :</p>
 <ul class="fiche-ul">
-  <li><strong>Volcanisme effusif :</strong> magma <strong>fluide</strong> et pauvre en gaz, produisant des coulées de lave (ex : Piton de la Fournaise).</li>
-  <li><strong>Volcanisme explosif :</strong> magma <strong>visqueux</strong> et riche en gaz, provoquant de violentes explosions, des panaches de cendres et des <strong>nuées ardentes</strong> très meurtrières (ex : Montagne Pelée).</li>
-</ul>`,
-            keywords: ['Lithosphère et asthénosphère', 'Tectonique des plaques', 'Foyer et épicentre', 'Ondes sismiques sismographe', 'Volcan effusif vs explosif'],
-            memo: 'Foyer = au Fond • Épicentre = à l’Extérieur (en surface) • Fluide = eFFusif • Visqueux = eXplosif.',
-            trap: 'La magma n’est pas le manteau liquide : le manteau terrestre est SOLIDE (ductile), et le magma se forme localement par fusion partielle des roches !',
-            cloze: { template: 'Les plaques de [0] rigide se déplacent sur l’asthénosphère. Lors d’un séisme, la rupture a lieu au [1] en profondeur et les dégâts sont maximaux à l’[2] en surface.', answers: ['lithosphère', 'foyer', 'épicentre'] }
+  <li><strong>Zones de divergence (dorsales océaniques) :</strong> les plaques s’écartent, du magma remonte et forme un nouveau plancher océanique.</li>
+  <li><strong>Zones de convergence (subduction et collision) :</strong> une plaque océanique plonge sous une autre (créant fosses, volcans explosifs et séismes profonds) ou deux continents entrent en collision (formant les chaînes de montagnes comme les Alpes ou l’Himalaya).</li>
+</ul>
+<p>Un <strong>séisme</strong> résulte de la rupture brutale de roches en profondeur (le <strong>foyer</strong>) qui libère des <strong>ondes sismiques</strong> enregistrées par des sismomètres (le point le plus touché en surface est l’<strong>épicentre</strong>). On distingue aussi deux types de volcanisme : <strong>effusif</strong> (lave fluide qui coule, ex : Piton de la Fournaise) et <strong>explosif</strong> (lave visqueuse, nuées ardentes très dangereuses, ex : Montagne Pelée).</p>`,
+            keywords: ['Plaques lithosphériques', 'Divergence dorsales', 'Convergence subduction collision', 'Séisme foyer épicentre', 'Volcan effusif vs explosif'],
+            memo: 'Séisme = Foyer (profondeur) + Épicentre (surface) • Volcan = Effusif (lave fluide) vs Explosif (lave visqueuse, nuées ardentes).',
+            trap: 'Ne pas confondre FOYER (en profondeur, où la roche casse) et ÉPICENTRE (à la surface, juste à la verticale du foyer).',
+            cloze: { template: 'La lithosphère est découpée en [0] lithosphériques. Lors d’un séisme, la rupture a lieu au [1] en profondeur et les dégâts sont maximaux à l’[2] en surface.', answers: ['plaques', 'foyer', 'épicentre'] }
+          },
+          {
+            title: 'Évaluer et prévenir les risques naturels (Aléa × Enjeu)',
+            text: `<p>En sciences comme en géographie, un <strong>risque naturel</strong> résulte du croisement de deux facteurs : <strong>Risque = Aléa × Enjeu</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>L’aléa :</strong> la probabilité qu’un phénomène naturel dangereux (séisme, éruption, cyclone, inondation) se produise sur un territoire.</li>
+  <li><strong>L’enjeu :</strong> la présence de populations, d’habitations, d’écoles ou d’infrastructures exposées à cet aléa (un séisme dans un désert inhabité a un aléa fort mais un risque nul !).</li>
+</ul>
+<p>Si l’on ne peut pas empêcher les séismes ou les éruptions, on peut réduire fortement les dégâts grâce à la <strong>prévention</strong> (constructions parasismiques, plans d’évacuation, interdiction de construire en zone inondable) et à la <strong>prévision</strong> (surveillance des volcans par capteurs pour évacuer avant l’éruption).</p>`,
+            keywords: ['Risque = Aléa × Enjeu', 'Aléa phénomène naturel', 'Enjeu populations exposées', 'Prévention constructions parasismiques', 'Prévision surveillance'],
+            memo: 'Formule Brevet : Risque = Aléa (danger naturel) × Enjeu (populations/biens exposés).',
+            trap: 'On peut PRÉVOIR une éruption volcanique ou un cyclone (quelques jours avant), mais on ne sait toujours PAS prévoir la date exacte d’un séisme : seule la prévention (normes parasismiques) protège !',
+            cloze: { template: 'Un risque naturel combine un [0] (phénomène dangereux) et un [1] (populations exposées). Contre les séismes, on mise surtout sur la [2] (constructions parasismiques).', answers: ['aléa', 'enjeu', 'prévention'] }
           }
         ]
       },
       {
-        title: '2. Météo, climat, effet de serre et changement climatique',
+        title: '2. Climat, réchauffement climatique et gestion des ressources',
+        svg: null,
         minis: [
           {
             star: true,
-            title: 'Météo vs climat, effet de serre additionnel et conséquences',
-            text: `<p>Il est essentiel de ne pas confondre <strong>météo</strong> et <strong>climat</strong> : la météo décrit l'état de l'atmosphère à court terme et localement, tandis que le climat correspond à la moyenne des grandeurs atmosphériques calculée sur au moins <strong>30 ans</strong>. L'inégale répartition de l'énergie solaire sur la sphère terrestre (forte à l'équateur, plus faible aux pôles) engendre les grandes <strong>zones climatiques</strong>, les <strong>vents</strong> et les <strong>courants marins</strong>.</p>
-<p>L'<strong>effet de serre naturel</strong> est indispensable à la vie : certains gaz atmosphériques (vapeur d'eau, CO₂, méthane CH₄) retiennent une partie de la chaleur rayonnée par la Terre, maintenant une température moyenne agréable de <strong>+15 °C</strong> au lieu de −18 °C. Cependant, les activités humaines (combustion d'énergies fossiles, déforestation, élevage intensif) injectent un excès massif de CO₂ et de CH₄ : c'est l'<strong>effet de serre additionnel</strong>, responsable du réchauffement climatique actuel.</p>
-<p>Bien que les océans et les forêts (grâce à la photosynthèse) jouent le rôle de <strong>puits de carbone</strong>, ils ne suffisent plus à absorber tout cet excès. Les conséquences sont déjà mesurables : <strong>fonte des glaciers et calottes polaires</strong>, <strong>dilatation thermique des océans</strong> (entraînant la montée du niveau marin), <strong>acidification des océans</strong> (l'excès de CO₂ dissous abaisse leur pH et menace coraux et coquillages), événements extrêmes plus fréquents et <strong>perte de biodiversité</strong>.</p>`,
-            keywords: ['Météo vs Climat 30 ans', 'Effet de serre naturel vs additionnel', 'Puits de carbone', 'Réchauffement climatique conséquences'],
-            memo: 'Sans effet de serre naturel : −18 °C • Avec effet de serre naturel : +15 °C • Effet de serre additionnel = dérèglement actuel.',
-            trap: 'Un hiver froid en France ne contredit pas le réchauffement climatique : c’est un événement MÉTÉO local, pas une tendance CLIMATIQUE mondiale sur 30 ans !',
-            cloze: { template: 'Le climat s’étudie sur une période d’au moins [0] ans. Sans effet de serre naturel, il ferait [1] °C sur Terre. Les forêts et les océans jouent le rôle de [2] de carbone.', answers: ['30', '-18', 'puits'] }
-          }
-        ]
-      },
-      {
-        title: '3. Risques naturels, transition énergétique et écosystèmes',
-        minis: [
+            title: 'Météo vs climat, effet de serre et réchauffement climatique',
+            text: `<p>Il est essentiel de ne jamais confondre <strong>météorologie</strong> (temps qu’il fait localement à court terme, sur quelques jours) et <strong>climatologie</strong> (moyennes des températures et précipitations sur une vaste région pendant au moins 30 ans).</p>
+<p>Sur Terre, l’<strong>effet de serre</strong> est un phénomène <strong>naturel indispensable à la vie</strong> : certains gaz de l’atmosphère (vapeur d’eau, $CO_2$, méthane $CH_4$) retiennent une partie de la chaleur renvoyée par le sol, maintenant une température moyenne d’environ $+15\\text{ °C}$ (au lieu de $-18\\text{ °C}$ sans effet de serre).</p>
+<p>Mais depuis la révolution industrielle, les activités humaines (combustion des énergies fossiles — charbon, pétrole, gaz —, déforestation, élevage intensif) rejettent massivement des <strong>gaz à effet de serre (GES)</strong>. Cet effet de serre additionnel provoque un <strong>réchauffement climatique global</strong> rapide : fonte des glaciers et banquises, élévation du niveau des océans, multiplication des canicules, sécheresses et incendies.</p>`,
+            keywords: ['Météo court terme vs Climat 30 ans', 'Effet de serre naturel +15 °C', 'GES : CO2 et méthane', 'Combustion énergies fossiles', 'Réchauffement climatique'],
+            memo: 'Météo = jours • Climat = 30 ans • Effet de serre naturel = vital (+15 °C), mais l’excès de GES humains (CO₂) dérègle le climat.',
+            trap: 'Attention : l’effet de serre n’est PAS une pollution en soi ! Sans effet de serre naturel, la Terre serait gelée (-18 °C). C’est son RENFORCEMENT par les activités humaines qui pose problème.',
+            cloze: { template: 'La [0] étudie le temps à court terme, le [1] sur au moins 30 ans. Les rejets humains de [2] (CO₂, méthane) renforcent l’effet de serre et réchauffent la planète.', answers: ['météorologie', 'climat', 'GES'] }
+          },
           {
-            title: 'Risque = Aléa × Enjeu, énergies et préservation des écosystèmes',
-            text: `<p>Face aux phénomènes naturels, les scientifiques évaluent le danger grâce à la relation <strong>Risque = Aléa × Enjeu</strong>, où l'<strong>aléa</strong> est la probabilité qu'un phénomène naturel survienne et l'<strong>enjeu</strong> désigne les populations, bâtiments et activités exposés. Si l'on peut surveiller les signes précurseurs d'un volcan (sismicité, gaz, déformation), les séismes restent imprévisibles : la protection repose donc sur la <strong>prévention</strong> (constructions parasismiques, exercices PPMS, information des habitants).</p>
-<p>Pour freiner le changement climatique, la <strong>transition énergétique</strong> vise à remplacer les <strong>énergies fossiles</strong> (pétrole, charbon, gaz : épuisables et très émettrices de CO₂) par des <strong>énergies renouvelables</strong> (solaire, éolien, hydraulique, géothermie, biomasse) et/ou le nucléaire (bas-carbone mais posant la question des déchets), tout en développant la <strong>sobriété énergétique</strong>.</p>
-<p>À l'échelle du vivant, un <strong>écosystème</strong> associe un milieu de vie et l'ensemble des êtres vivants qui y interagissent (réseaux alimentaires). La surexploitation (surpêche, déforestation) et les pollutions fragilisent cet équilibre, rendant indispensable une <strong>gestion durable</strong> (aires protégées, agriculture raisonnée, recyclage).</p>`,
-            keywords: ['Risque = Aléa × Enjeu', 'Prévention parasismique', 'Énergies fossiles vs renouvelables', 'Écosystème gestion durable'],
-            memo: 'Un séisme en plein désert inhabité : fort aléa, enjeu nul ⇒ risque très faible !',
-            trap: 'On ne peut PAS empêcher un séisme ou une éruption (l’aléa) : on agit sur l’ENJEU (prévention, urbanisation, alerte) pour réduire le risque.',
-            cloze: { template: 'Un risque naturel combine un [0] et un [1] humain. Les énergies [2] (pétrole, charbon, gaz) sont épuisables et libèrent du CO₂.', answers: ['aléa', 'enjeu', 'fossiles'] }
+            title: 'Ressources énergétiques, biodiversité et actions durables',
+            text: `<p>Pour répondre aux besoins humains tout en limitant le réchauffement climatique, la gestion des ressources naturelles distingue deux catégories :</p>
+<ul class="fiche-ul">
+  <li><strong>Ressources non renouvelables :</strong> présentes en quantités limitées (pétrole, charbon, gaz naturel, uranium), elles s’épuisent à l’échelle humaine et les énergies fossiles émettent beaucoup de $CO_2$.</li>
+  <li><strong>Ressources renouvelables :</strong> se renouvellent rapidement à l’échelle humaine (soleil/solaire, vent/éolien, eau/hydraulique, géothermie, biomasse) et émettent très peu de GES.</li>
+</ul>
+<p>Parallèlement, les activités humaines (artificialisation des sols, pollutions, surexploitation, dérèglement climatique) menacent les <strong>écosystèmes</strong> et provoquent un effondrement de la <strong>biodiversité</strong>. Des solutions existent : sobriété énergétique, transition vers les énergies renouvelables, agriculture durable, recyclage et création de réserves naturelles.</p>`,
+            keywords: ['Énergies non renouvelables fossiles', 'Énergies renouvelables solaire éolien', 'Écosystèmes et biodiversité', 'Sobriété et transition énergétique'],
+            memo: 'Fossiles (pétrole, charbon, gaz) = épuisables + CO₂ • Renouvelables (soleil, vent, eau) = durables.',
+            trap: 'L’énergie nucléaire (uranium) émet très peu de CO₂, mais elle n’est PAS renouvelable (stocks d’uranium limités et déchets radioactifs à gérer).',
+            cloze: { template: 'Le pétrole et le charbon sont des énergies [0] émettrices de CO₂. Le solaire et l’éolien sont des énergies [1] qui aident à préserver le climat et la [2].', answers: ['fossiles', 'renouvelables', 'biodiversité'] }
           }
         ]
       }
@@ -2016,60 +2080,74 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Cahier des charges et analyse fonctionnelle',
-        minis: [
-          {
-            title: 'Besoin, fonction d’usage, fonction d’estime et fonctions techniques',
-            text: `<p>Avant de concevoir un objet technique, les ingénieurs rédigent un <strong>cahier des charges (CdC)</strong> : ce document contractuel liste toutes les <strong>exigences</strong> à respecter (fonctions, sécurité, autonomie, coût, impact environnemental) en les précisant par des <strong>critères</strong> mesurables et des <strong>niveaux</strong> attendus (par exemple : autonomie ≥ 10 h). On y distingue la <strong>fonction d'usage</strong> (objective : « À quoi sert l'objet ? », comme se déplacer ou éclairer) de la <strong>fonction d'estime</strong> (subjective : « Pourquoi me plaît-il ? », liée au design, à la couleur ou à la marque). Pour remplir sa fonction d'usage, l'objet combine plusieurs <strong>fonctions techniques</strong> (propulser, freiner, guider), chacune assurée par une <strong>solution technique</strong> concrète (frein à disque, engrenages).</p>
-<p>En ingénierie moderne, plusieurs outils de représentation reviennent fréquemment au Brevet :</p>
-<ul class="fiche-ul">
-  <li><strong>Diagrammes SysML :</strong> le <strong>diagramme des exigences</strong> résume les contraintes du cahier des charges ; le <strong>diagramme de cas d'utilisation</strong> montre qui utilise l'objet et pour quoi faire ; le <strong>diagramme des blocs internes (IBD)</strong> représente les flux d'énergie et d'information entre composants.</li>
-  <li><strong>Planification et évolution :</strong> le <strong>diagramme de Gantt</strong> planifie les tâches d'un projet sous forme de barres sur un calendrier, et la <strong>lignée d'objets techniques</strong> retrace l'évolution d'un objet au fil des innovations.</li>
-</ul>`,
-            keywords: ['Cahier des charges', 'Fonction d’usage vs estime', 'Exigences critères niveaux', 'Fonctions et solutions techniques'],
-            memo: 'Usage = Utilité (objective) • Estime = Esthétique / goût (subjective).',
-            trap: 'Ne pas confondre une FONCTION technique (un verbe d’action, ex : « éclairer ») avec une SOLUTION technique (le composant, ex : « LED »).',
-            cloze: { template: 'Le [0] des charges liste les exigences d’un objet. La fonction d’[1] indique à quoi sert l’objet, tandis que la fonction d’[2] dépend du goût de l’utilisateur.', answers: ['cahier', 'usage', 'estime'] }
-          }
-        ]
-      },
-      {
-        title: '2. Chaîne d’information et chaîne d’énergie (les 7 blocs)',
+        title: '1. Chaîne d’information et chaîne d’énergie d’un objet technique',
         svg: 'chaine_techno',
         minis: [
           {
             star: true,
-            title: 'Capteurs, signaux, préactionneurs, actionneurs et pertes thermiques',
-            text: `<p>Un objet technique automatisé fonctionne grâce à l'association de deux chaînes complémentaires reliées par un ordre de commande :</p>
+            title: 'La chaîne d’information : Acquérir → Traiter → Communiquer',
+            text: `<p>Tout système automatisé (portail électrique, robot aspirateur, thermostat connecté, vélo à assistance électrique) fonctionne grâce à deux chaînes couplées. La première est la <strong>chaîne d’information</strong>, qui joue le rôle du « cerveau » et des « sens » de l’objet en trois blocs fonctionnels dans un ordre précis :</p>
 <ul class="fiche-ul">
-  <li><strong>Chaîne d'information (A-T-C) :</strong> le bloc <strong>Acquérir</strong> rassemble les capteurs et détecteurs, le bloc <strong>Traiter</strong> correspond au microcontrôleur exécutant le programme, et le bloc <strong>Communiquer</strong> assure l'interface homme-machine (IHM : écran, voyant, buzzer) ainsi que l'envoi des ordres vers la chaîne d'énergie. Un capteur délivre soit un <strong>signal logique</strong> (binaire, 2 états 0 ou 1 : bouton-poussoir, détecteur de présence), soit un <strong>signal analogique</strong> (valeur continue : température, luminosité).</li>
-  <li><strong>Chaîne d'énergie (A-D-C-T) :</strong> le bloc <strong>Alimenter</strong> fournit l'énergie (batterie, pile, panneau solaire, secteur), le bloc <strong>Distribuer</strong> utilise un <strong>préactionneur</strong> obéissant à la chaîne d'info (relais, transistor, variateur, interrupteur), le bloc <strong>Convertir</strong> transforme cette énergie grâce à un <strong>actionneur</strong> (moteur, lampe LED, résistance chauffante), et le bloc <strong>Transmettre</strong> achemine le mouvement jusqu'à l'<strong>effecteur</strong> qui agit (roue, pale, lame).</li>
-</ul>
-<p>Dans la transmission mécanique, les <strong>engrenages</strong>, <strong>poulie-courroie</strong> et <strong>pignon-chaîne</strong> transmettent une rotation selon un <strong>rapport de transmission</strong> <em>r = Z_menante / Z_menée</em> (si r &lt; 1, la vitesse diminue mais la force/couple augmente). À l'inverse, les systèmes <strong>vis-écrou</strong>, <strong>pignon-crémaillère</strong> et <strong>bielle-manivelle</strong> réalisent une <strong>transformation de mouvement</strong> (rotation ↔ translation). Enfin, toute conversion d'énergie génère des <strong>pertes thermiques</strong> (chaleur), si bien que le rendement est toujours inférieur à 100 %.</p>`,
-            keywords: ['Acquérir Traiter Communiquer', 'Alimenter Distribuer Convertir Transmettre', 'Signal logique vs analogique', 'Préactionneur vs Actionneur'],
-            memo: 'Info = « A-T-C » • Énergie = « A-D-C-T ». Le lien entre les deux passe de « Communiquer » vers « Distribuer » (ordre).',
-            trap: 'Un moteur ne « distribue » pas l’énergie : il la CONVERTIT (électrique → mécanique). C’est le relais ou le variateur qui la DISTRIBUE.',
-            cloze: { template: 'Un capteur appartient au bloc [0] de la chaîne d’information. Un relais (préactionneur) appartient au bloc [1] et un moteur (actionneur) au bloc [2] de la chaîne d’énergie.', answers: ['Acquérir', 'Distribuer', 'Convertir'] }
+  <li><strong>1. ACQUÉRIR :</strong> des <strong>capteurs</strong> (température, présence, lumière, fin de course) ou une interface utilisateur (bouton, télécommande, appli smartphone) recueillent une grandeur physique ou une consigne et la transforment en signal électrique.</li>
+  <li><strong>2. TRAITER :</strong> une <strong>carte électronique / microcontrôleur</strong> (ex : Arduino, micro:bit) exécute un programme informatique pour analyser les informations et prendre une décision.</li>
+  <li><strong>3. COMMUNIQUER :</strong> le système envoie des <strong>ordres</strong> vers la chaîne d’énergie (pour démarrer un moteur) et informe l’utilisateur via une interface (écran, LED, buzzer, notification Wi-Fi/Bluetooth).</li>
+</ul>`,
+            keywords: ['Chaîne d’information', 'ACQUÉRIR capteurs', 'TRAITER microcontrôleur', 'COMMUNIQUER ordres LED écran'],
+            memo: 'Chaîne d’information = « A – T – C » : Acquérir (capteur) → Traiter (microcontrôleur) → Communiquer (ordres / écran).',
+            trap: 'Ne jamais placer un MOTEUR dans la chaîne d’information : un moteur est un actionneur qui appartient à la chaîne d’énergie !',
+            cloze: { template: 'Les 3 blocs de la chaîne d’information sont : [0] (grâce aux capteurs), [1] (grâce au microcontrôleur) et [2] (ordres et affichage).', answers: ['Acquérir', 'Traiter', 'Communiquer'] }
+          },
+          {
+            star: true,
+            title: 'La chaîne d’énergie : Alimenter → Distribuer → Convertir → Transmettre',
+            text: `<p>La <strong>chaîne d’énergie</strong> joue le rôle des « muscles » de l’objet : elle reçoit les ordres de la chaîne d’information pour agir sur la matière d’œuvre en quatre étapes incontournables au Brevet :</p>
+<ul class="fiche-ul">
+  <li><strong>1. ALIMENTER :</strong> fournir l’énergie nécessaire au système (batterie, pile, prise secteur 230 V, panneau solaire).</li>
+  <li><strong>2. DISTRIBUER :</strong> laisser passer ou couper l’énergie sur ordre de la chaîne d’information (relais, transistor, variateur, interrupteur commandé).</li>
+  <li><strong>3. CONVERTIR :</strong> transformer l’énergie électrique en une autre forme d’énergie utile grâce à un <strong>actionneur</strong> (un <strong>moteur</strong> convertit en énergie mécanique ; une résistance chauffante en énergie thermique ; une lampe en énergie lumineuse).</li>
+  <li><strong>4. TRANSMETTRE :</strong> adapter et acheminer le mouvement jusqu’à l’effet final (engrenages, poulie-courroie, chaîne de vélo, crémaillère, roues).</li>
+</ul>`,
+            keywords: ['Chaîne d’énergie', 'ALIMENTER batterie secteur', 'DISTRIBUER relais variateur', 'CONVERTIR moteur actionneur', 'TRANSMETTRE engrenages courroie'],
+            memo: 'Chaîne d’énergie = « A – D – C – T » : Alimenter → Distribuer → Convertir (actionneur) → Transmettre (engrenages).',
+            trap: 'Ne pas confondre CONVERTIR (changer la forme d’énergie : moteur) et TRANSMETTRE (déplacer ou adapter un mouvement sans changer de forme d’énergie : engrenages, chaîne).',
+            cloze: { template: 'Les 4 blocs de la chaîne d’énergie sont : [0] (batterie), [1] (relais), [2] (moteur) et [3] (engrenages, roues).', answers: ['Alimenter', 'Distribuer', 'Convertir', 'Transmettre'] }
           }
         ]
       },
       {
-        title: '3. Familles de matériaux, propriétés et prototypage (CAO / 3D)',
+        title: '2. Cahier des charges, matériaux et cycle de vie',
+        svg: null,
         minis: [
           {
-            title: 'Choisir un matériau et concevoir un prototype numérique',
-            text: `<p>Le choix des matériaux d'un objet technique répond à des critères précis : résistance mécanique, masse volumique (légèreté), conductivité électrique ou thermique, résistance à la corrosion, coût et <strong>recyclabilité</strong>. On classe les matériaux en <strong>4 grandes familles</strong> :</p>
+            title: 'Cahier des charges fonctionnel, contraintes et choix des matériaux',
+            text: `<p>Avant de fabriquer un objet technique, les ingénieurs rédigent un <strong>cahier des charges fonctionnel (CdCF)</strong> qui liste le besoin de l’utilisateur, les <strong>fonctions techniques</strong> à assurer, les <strong>contraintes</strong> (sécurité, prix, encombrement, normes, esthétique) et les niveaux de performance attendus (ex : autonomie ≥ 2 heures).</p>
+<p>Pour répondre à ces contraintes, on choisit des <strong>matériaux</strong> parmi quatre grandes familles selon leurs propriétés (résistance mécanique, légèreté, conductivité électrique/thermique, résistance à la corrosion, recyclabilité) :</p>
 <ul class="fiche-ul">
-  <li><strong>Métaux et alliages</strong> (fer, aluminium, cuivre) : conducteurs, résistants et bien recyclables.</li>
-  <li><strong>Polymères / matériaux organiques</strong> (plastiques, bois, caoutchouc) : légers et isolants.</li>
-  <li><strong>Céramiques / minéraux</strong> (verre, porcelaine) : durs et résistants à la chaleur, mais cassants.</li>
-  <li><strong>Matériaux composites</strong> (ex : fibre de carbone + résine) : associent deux matériaux pour cumuler légèreté et très haute résistance, mais sont difficiles à recycler.</li>
-</ul>
-<p>Avant la fabrication en série, les pièces sont modélisées et simulées en <strong>CAO</strong> (Conception Assistée par Ordinateur), puis testées sous forme de prototype réalisé par <strong>impression 3D</strong> (fabrication additive) ou usinage afin de valider toutes les exigences du cahier des charges.</p>`,
-            keywords: ['4 familles de matériaux', 'Matériaux composites', 'Propriétés mécaniques recyclabilité', 'CAO et impression 3D'],
-            memo: 'Composite = combinaison d’au moins 2 matériaux pour cumuler leurs qualités (ex : légèreté + rigidité en carbone).',
-            trap: 'Les matériaux composites sont très performants mais sont souvent très difficiles à recycler en fin de vie !',
-            cloze: { template: 'La fibre de carbone associée à une résine est un matériau [0]. Pour modéliser une pièce sur ordinateur avant de l’imprimer en 3D, on utilise un logiciel de [1]. Les métaux sont de bons [2] électriques.', answers: ['composite', 'CAO', 'conducteurs'] }
+  <li><strong>Métalliques :</strong> acier, aluminium, cuivre (solides, conducteurs, recyclables).</li>
+  <li><strong>Organiques :</strong> bois, coton, plastiques/polymères (légers, isolants électriques, faciles à mouler).</li>
+  <li><strong>Minéraux (céramiques/verres) :</strong> verre, béton (durs, résistants à la chaleur, mais fragiles aux chocs).</li>
+  <li><strong>Composites :</strong> fibre de carbone + résine (très légers et très résistants, mais difficiles à recycler).</li>
+</ul>`,
+            keywords: ['Cahier des charges CdCF', 'Fonctions et contraintes', '4 familles de matériaux', 'Métalliques organiques minéraux composites'],
+            memo: '4 familles de matériaux : Métalliques (conducteurs), Organiques (plastiques/bois), Minéraux (verre), Composites (carbone : léger + rigide).',
+            trap: 'Attention : le bois ET le plastique appartiennent tous deux à la famille des matériaux ORGANIQUES (d’origine végétale ou pétrolière).',
+            cloze: { template: 'Le [0] des charges fixe les fonctions et contraintes d’un objet. Le cuivre est un matériau [1], tandis que la fibre de carbone est un matériau [2].', answers: ['cahier', 'métallique', 'composite'] }
+          },
+          {
+            title: 'Cycle de vie d’un produit et écoconception',
+            text: `<p>L’impact environnemental d’un objet technique ne se limite pas à son utilisation : il s’évalue sur l’ensemble de son <strong>cycle de vie</strong>, en cinq étapes :</p>
+<ol class="fiche-ul">
+  <li>Extraction des matières premières (minerais, pétrole, terres rares).</li>
+  <li>Fabrication et assemblage en usine.</li>
+  <li>Transport et distribution jusqu’au magasin.</li>
+  <li>Utilisation (consommation d’électricité, d’eau, entretien).</li>
+  <li>Fin de vie (réemploi, recyclage, valorisation énergétique ou mise en décharge).</li>
+</ol>
+<p>L’<strong>écoconception</strong> consiste à réduire cet impact dès la conception de l’objet : limiter le nombre de matériaux différents pour faciliter le tri, choisir des matériaux recyclés, lutter contre l’obsolescence programmée et concevoir des produits démontables et réparables (indice de réparabilité).</p>`,
+            keywords: ['Cycle de vie 5 étapes', 'Extraction fabrication transport', 'Utilisation fin de vie', 'Écoconception', 'Recyclage et réparabilité'],
+            memo: 'Cycle de vie = Extraction → Fabrication → Transport → Utilisation → Fin de vie (recyclage/réemploi).',
+            trap: 'Pour un smartphone, l’étape la plus polluante du cycle de vie n’est PAS son utilisation quotidienne, mais l’extraction des métaux rares et sa fabrication !',
+            cloze: { template: 'Le [0] de vie d’un objet va de l’extraction des matières premières jusqu’à sa [1] de vie. L’[2] vise à rendre l’objet plus durable et réparable.', answers: ['cycle', 'fin', 'écoconception'] }
           }
         ]
       }
@@ -2135,53 +2213,67 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Architecture d’un réseau local (LAN) et supports de transmission',
+        title: '1. Architecture d’un réseau informatique et adressage IP',
         svg: 'reseau_local',
         minis: [
           {
             star: true,
-            title: 'Switch, routeur, serveur et supports filaires / sans fil',
-            text: `<p>Pour faire communiquer plusieurs appareils entre eux et accéder à Internet, un réseau informatique combine quatre équipements clés : le <strong>switch (commutateur)</strong> relie les ordinateurs et imprimantes d'un même <strong>réseau local (LAN)</strong> ; le <strong>routeur (passerelle / box)</strong> interconnecte deux réseaux différents et aiguille les données vers Internet (<strong>WAN</strong>) ; la <strong>borne Wi-Fi</strong> offre un accès sans fil au réseau local ; et le <strong>serveur</strong> stocke les fichiers, sites web ou comptes utilisateurs.</p>
-<p>Les données circulent sur deux grandes familles de <strong>supports de transmission</strong> :</p>
+            title: 'Les équipements d’un réseau local (LAN) et le rôle du routeur',
+            text: `<p>Un <strong>réseau informatique</strong> relie plusieurs équipements (ordinateurs, smartphones, imprimantes, objets connectés) afin d’échanger des données et de partager des ressources (fichiers, imprimante, accès Internet). On distingue le <strong>réseau local (LAN)</strong> (à la maison ou au collège) du réseau mondial <strong>Internet</strong> (interconnexion de millions de réseaux).</p>
+<p>Chaque équipement matériel joue un rôle précis dans l’architecture du réseau :</p>
 <ul class="fiche-ul">
-  <li><strong>Supports filaires :</strong> le câble <strong>Ethernet (RJ45)</strong> transmet un signal électrique fiable en réseau local, tandis que la <strong>fibre optique</strong> envoie des impulsions lumineuses permettant un très haut débit sur de longues distances sans perturbation électrique.</li>
-  <li><strong>Supports sans fil (ondes radio) :</strong> le <strong>Wi-Fi</strong> (moyenne portée), le <strong>Bluetooth</strong> (courte portée, faible consommation d'énergie) et les réseaux mobiles <strong>4G/5G</strong>.</li>
+  <li><strong>Le switch (commutateur) :</strong> il relie par câbles Ethernet (RJ45) plusieurs postes au sein d’un même réseau local et aiguille les données vers le bon destinataire.</li>
+  <li><strong>La borne Wi-Fi :</strong> elle permet aux appareils mobiles de se connecter au réseau local sans fil (ondes radio).</li>
+  <li><strong>Le serveur :</strong> ordinateur puissant qui stocke des fichiers, héberge des sites web ou gère les comptes utilisateurs (ex : au collège).</li>
+  <li><strong>Le routeur (ou la box Internet) :</strong> il fait le lien entre le réseau local et Internet en choisissant le meilleur chemin pour acheminer les données.</li>
 </ul>`,
-            keywords: ['Switch vs Routeur', 'Réseau local LAN vs WAN', 'Serveur', 'Fibre optique vs Ethernet', 'Wi-Fi Bluetooth 5G'],
-            memo: 'Switch = Local (dans la salle) • Routeur = Sortie (vers Internet, comme un GPS qui choisit la route).',
-            trap: 'La fibre optique ne transporte pas d’électricité mais de la LUMIÈRE (d’où sa très grande vitesse et son insensibilité aux parasites électriques).',
-            cloze: { template: 'Dans un réseau, le [0] relie les ordinateurs d’une même salle, tandis que le [1] permet d’accéder à Internet. La [2] optique transmet les données sous forme de lumière.', answers: ['switch', 'routeur', 'fibre'] }
+            keywords: ['Réseau local LAN', 'Switch commutateur', 'Borne Wi-Fi', 'Serveur', 'Routeur box Internet'],
+            memo: 'Switch = relie les postes du réseau local • Routeur = relie le réseau local à Internet.',
+            trap: 'À la maison, la « box » combine en un seul boîtier un modem, un routeur, un switch (prises RJ45) et une borne Wi-Fi !',
+            cloze: { template: 'Dans un réseau local, le [0] relie les postes par câble Ethernet, tandis que le [1] assure la liaison avec [2].', answers: ['switch', 'routeur', 'Internet'] }
+          },
+          {
+            star: true,
+            title: 'Adresse IP, protocole TCP/IP, paquets et serveur DNS',
+            text: `<p>Pour que deux machines communiquent sans erreur sur un réseau, elles suivent des règles communes appelées <strong>protocoles</strong> (notamment <strong>TCP/IP</strong>) :</p>
+<ul class="fiche-ul">
+  <li><strong>L’adresse IP :</strong> c’est l’identifiant numérique unique d’une machine sur le réseau (en IPv4, 4 nombres compris entre 0 et 255 séparés par des points, ex : <code>192.168.1.15</code>). Les premiers nombres identifient le réseau, le dernier identifie la machine.</li>
+  <li><strong>Le découpage en paquets :</strong> un fichier ou une page web n’est pas envoyé d’un bloc, mais découpé en petits <strong>paquets</strong> numérotés qui voyagent sur Internet puis sont réassemblés à l’arrivée.</li>
+  <li><strong>Le serveur DNS :</strong> c’est l’annuaire d’Internet. Il traduit automatiquement un nom de domaine lisible par l’humain (ex : <code>www.education.gouv.fr</code>) en adresse IP compréhensible par les routeurs.</li>
+</ul>`,
+            keywords: ['Adresse IP 0 à 255', 'Protocole TCP/IP', 'Découpage en paquets', 'Serveur DNS annuaire'],
+            memo: 'IP = numéro unique (4 nombres de 0 à 255) • Paquets = morceaux de données • DNS = annuaire qui traduit un nom de site en adresse IP.',
+            trap: 'Une adresse IP comme 192.168.300.12 est IMPOSSIBLE : chaque nombre d’une adresse IPv4 doit être compris entre 0 et 255 !',
+            cloze: { template: 'Chaque machine possède une [0] IP unique (4 nombres entre 0 et 255). Le serveur [1] traduit un nom de site en adresse IP, et les données circulent sous forme de [2].', answers: ['adresse', 'DNS', 'paquets'] }
           }
         ]
       },
       {
-        title: '2. Adressage IP, protocoles (TCP/IP, DNS, HTTPS) et cybersécurité',
+        title: '2. Cybersécurité, données personnelles et numérique responsable',
+        svg: null,
         minis: [
           {
             star: true,
-            title: 'Adresse IPv4, masque de sous-réseau, DNS et protection des données',
-            text: `<p>Sur un réseau, chaque appareil est identifié par son <strong>adresse IPv4</strong>, formée de 4 nombres compris entre <strong>0 et 255</strong> (ex : 192.168.1.12). Associée au <strong>masque de sous-réseau</strong> <strong>255.255.255.0</strong>, ses 3 premiers nombres (192.168.1) désignent le <strong>réseau</strong> et le dernier (.12) désigne l'<strong>hôte</strong> (l'appareil). Deux machines d'un même réseau local doivent partager le même début mais avoir un dernier nombre différent, sous peine de <strong>conflit d'IP</strong>.</p>
-<p>Les échanges suivent des règles communes appelées <strong>protocoles</strong> : <strong>TCP/IP</strong> découpe les fichiers en <strong>paquets</strong> et les achemine sur Internet ; le serveur <strong>DNS</strong> (annuaire) traduit un nom de site en adresse IP ; et <strong>HTTPS</strong> chiffre les données échangées (cadenas). En informatique, toute donnée est codée en <strong>binaire</strong> (suites de <strong>0 et 1</strong> appelés <strong>bits</strong>), avec <strong>1 octet = 8 bits</strong> (ko, Mo, Go, To). Comme le <strong>débit</strong> d'un réseau s'exprime en <strong>bit/s</strong> (ou Mbit/s), calculer un temps de transfert (<strong>t = Taille / Débit</strong>) oblige à convertir d'abord les <strong>octets en bits (× 8)</strong>.</p>
-<p>Enfin, la <strong>cybersécurité</strong> et le <strong>RGPD</strong> (règlement européen garantissant l'accès et la suppression de ses données personnelles) imposent de bons réflexes : mots de passe longs et uniques, double authentification et vigilance face à l'<strong>hameçonnage (phishing)</strong> (faux e-mails ou SMS imitant un organisme officiel).</p>`,
-            keywords: ['Adresse IPv4', 'Masque de sous-réseau', 'Protocole TCP/IP paquets', 'Serveur DNS', 'HTTPS chiffrement', 'Hameçonnage phishing RGPD'],
-            memo: 'IPv4 = 4 nombres ≤ 255 • DNS = Annuaire (nom → IP) • HTTPS = S comme Sécurisé (chiffré).',
-            trap: 'Une adresse IP ne peut JAMAIS contenir un nombre supérieur à 255 (ex : 192.168.300.1 est impossible !).',
-            cloze: { template: 'Chaque appareil d’un réseau est identifié par son adresse [0]. Le serveur [1] traduit le nom d’un site en adresse numérique, et le protocole [2] chiffre les données échangées.', answers: ['IP', 'DNS', 'HTTPS'] }
-          }
-        ]
-      },
-      {
-        title: '3. Cycle de vie (ACV), écoconception et impact environnemental',
-        minis: [
+            title: 'Cybersécurité : menaces (phishing, logiciels malveillants) et protections',
+            text: `<p>L’utilisation quotidienne des réseaux expose les utilisateurs à des risques de <strong>cybersécurité</strong> qu’il faut savoir identifier et prévenir :</p>
+<ul class="fiche-ul">
+  <li><strong>L’hameçonnage (phishing) :</strong> message frauduleux (e-mail, SMS) qui se fait passer pour une banque, un service public ou un site connu afin de voler identifiants, mots de passe ou coordonnées bancaires.</li>
+  <li><strong>Les logiciels malveillants (malwares) :</strong> virus, chevaux de Troie ou rançongiciels (<em>ransomwares</em>) qui chiffrent ou volent les données.</li>
+</ul>
+<p>Pour protéger ses comptes et appareils, quatre réflexes sont essentiels : utiliser des <strong>mots de passe longs, complexes et uniques</strong> pour chaque service, activer la double authentification, effectuer régulièrement les <strong>mises à jour</strong> de sécurité (pare-feu, antivirus) et vérifier que les sites sensibles utilisent le protocole sécurisé <strong>HTTPS</strong> (qui chiffre les échanges).</p>`,
+            keywords: ['Hameçonnage phishing', 'Malwares rançongiciels', 'Mots de passe complexes uniques', 'Mises à jour', 'Protocole HTTPS chiffrement'],
+            memo: 'Cybersécurité = HTTPS (échanges chiffrés) + Mots de passe longs et uniques + Méfiance face au phishing + Mises à jour.',
+            trap: 'Le cadenas HTTPS garantit que la connexion est chiffrée, mais ne prouve pas à lui seul qu’un site inconnu est honnête : il faut toujours vérifier l’adresse (URL) !',
+            cloze: { template: 'Un e-mail piégé visant à voler des identifiants s’appelle l’[0] (phishing). Le protocole [1] chiffre les échanges sur le web.', answers: ['hameçonnage', 'HTTPS'] }
+          },
           {
-            title: 'Les 5 étapes de l’ACV, réparabilité et lutte contre l’obsolescence',
-            text: `<p>Pour mesurer objectivement l'impact écologique d'un objet technique (énergie, eau, CO₂, pollutions), les ingénieurs réalisent une <strong>Analyse du Cycle de Vie (ACV)</strong> couvrant <strong>5 étapes</strong> : <strong>1) extraction</strong> des matières premières (métaux rares, lithium), <strong>2) fabrication</strong>, <strong>3) transport</strong>, <strong>4) utilisation</strong> et <strong>5) fin de vie</strong> (réparation, réemploi, recyclage ou valorisation).</p>
-<p>L'<strong>écoconception</strong> consiste à réduire cet impact dès le dessin de l'objet : utiliser moins de matière, choisir des matériaux recyclés ou recyclables, diminuer la consommation électrique et faciliter le démontage et la réparation (évalués par l'<strong>indice de réparabilité</strong> sur 10).</p>
-<p>Dans le numérique, la lutte contre l'<strong>obsolescence programmée</strong> (matérielle ou logicielle) et la <strong>sobriété numérique</strong> sont cruciales : pour un smartphone, <strong>75 à 80 % de l'empreinte carbone</strong> provient de sa fabrication, d'où l'intérêt majeur de faire durer, réparer ou acheter reconditionné.</p>`,
-            keywords: ['Cycle de vie ACV 5 étapes', 'Écoconception', 'Indice de réparabilité', 'Obsolescence programmée'],
-            memo: 'Meilleur geste écologique pour un smartphone ou un PC : le faire durer, le réparer ou acheter reconditionné !',
-            trap: 'L’impact majeur d’un objet numérique ne vient pas de sa recharge électrique quotidienne, mais de sa FABRICATION (extraction de métaux rares).',
-            cloze: { template: 'L’analyse du cycle de vie (ACV) compte [0] étapes, de l’extraction à la fin de vie. L’[1] de réparabilité indique si un appareil est facile à réparer. L’[2] programmée consiste à réduire volontairement la durée de vie d’un produit.', answers: ['5', 'indice', 'obsolescence'] }
+            title: 'Protection des données (RGPD) et sobriété numérique',
+            text: `<p>Sur Internet, chaque recherche, achat ou publication laisse des <strong>traces numériques</strong>. En Europe, le <strong>RGPD</strong> (Règlement Général sur la Protection des Données) protège les citoyens : une entreprise ou un site doit demander le <strong>consentement</strong> avant de collecter des données personnelles, et chaque citoyen dispose d’un droit d’accès, de rectification et d’effacement (contrôlé en France par la <strong>CNIL</strong>).</p>
+<p>Enfin, le numérique a un coût écologique réel : la fabrication des smartphones et ordinateurs, ainsi que la consommation électrique des <strong>data centers</strong> (centres de données qui hébergent le cloud et le streaming vidéo), représentent environ 3 à 4 % des émissions mondiales de GES. La <strong>sobriété numérique</strong> consiste à allonger la durée de vie de ses appareils, limiter le streaming haute définition inutile, utiliser le Wi-Fi plutôt que la 4G/5G et nettoyer ses stockages cloud.</p>`,
+            keywords: ['RGPD données personnelles', 'CNIL', 'Data centers', 'Sobriété numérique', 'Durée de vie des appareils'],
+            memo: 'RGPD / CNIL = protection de la vie privée • Sobriété numérique = garder ses appareils plus longtemps + limiter l’usage inutile des data centers.',
+            trap: 'Le « cloud » (nuage) n’est pas immatériel : nos données sont stockées dans d’immenses bâtiments remplis de serveurs (data centers) qui consomment beaucoup d’électricité et d’eau !',
+            cloze: { template: 'En Europe, le [0] protège nos données personnelles (contrôlé par la CNIL). Nos fichiers du cloud sont stockés dans des [1] centers très gourmands en énergie.', answers: ['RGPD', 'data'] }
           }
         ]
       }
@@ -2244,57 +2336,71 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Algorigrammes, variables, boucles et opérateurs logiques',
+        title: '1. Algorigrammes et programmation par blocs (Scratch)',
         svg: 'algorigramme_visuel',
         minis: [
           {
             star: true,
-            title: 'Lire et compléter un algorigramme ou un programme par blocs',
-            text: `<p>Un <strong>algorigramme</strong> décrit graphiquement le fonctionnement logique d'un programme à l'aide de formes normalisées : un <strong>ovale</strong> pour le Début et la Fin, un <strong>rectangle</strong> pour une action ou instruction (ex : « Allumer la LED », « Attendre 5 s »), un <strong>losange</strong> pour un test ou une condition comportant toujours deux sorties <strong>OUI</strong> et <strong>NON</strong> (ex : « Température &gt; 25 °C ? »), et une <strong>flèche qui remonte</strong> pour représenter une <strong>boucle</strong> (répétition tant que ou indéfiniment).</p>
-<p>Pour mémoriser des données qui évoluent pendant l'exécution (mesure d'un capteur, compteur de passages, score), le programme utilise des <strong>variables</strong> (cases mémoire nommées). Plusieurs conditions peuvent être combinées grâce aux <strong>opérateurs logiques</strong> :</p>
+            title: 'Lire et construire un algorigramme normalisé',
+            text: `<p>Avant d’écrire un programme informatique pour piloter un robot ou un système automatisé, on représente sa logique sous forme d’un <strong>algorigramme</strong> (organigramme de programmation) utilisant des formes normalisées strictes :</p>
 <ul class="fiche-ul">
-  <li><strong>ET :</strong> vrai uniquement si <strong>les deux</strong> conditions sont vraies (ex : « Nuit ET Mouvement détecté → allumer »).</li>
-  <li><strong>OU :</strong> vrai dès qu'<strong>au moins une</strong> condition est vraie.</li>
-  <li><strong>NON :</strong> inverse l'état logique (0 ↔ 1).</li>
-</ul>
-<p>Dans un langage par blocs comme <strong>Scratch ou mBlock</strong>, un losange d'algorigramme se traduit directement par le bloc « <em>si … alors … sinon …</em> », et une flèche qui remonte par « <em>répéter indéfiniment</em> » ou « <em>répéter jusqu'à …</em> ».</p>`,
-            keywords: ['Losange condition', 'Rectangle action', 'Boucle répétition', 'Variable informatique', 'Opérateurs logiques ET OU NON'],
-            memo: 'ET = exigeant (il faut TOUT) • OU = souple (1 seul suffit) • Losange = toujours 2 sorties (OUI et NON).',
-            trap: 'Ne jamais oublier d’indiquer « OUI » et « NON » sur les deux flèches sortant d’un losange : sans eux, l’algorigramme est ambigu !',
-            cloze: { template: 'Dans un algorigramme, un [0] représente une condition (Oui/Non) et un [1] représente une action. Une [2] est une case mémoire qui stocke une valeur pouvant changer.', answers: ['losange', 'rectangle', 'variable'] }
-          }
-        ]
-      },
-      {
-        title: '2. Systèmes embarqués et objets connectés (IoT)',
-        minis: [
+  <li><strong>Ovale (ou rectangle arrondi) :</strong> marque le <strong>DÉBUT</strong> ou la <strong>FIN</strong> du programme.</li>
+  <li><strong>Rectangle :</strong> indique une <strong>ACTION</strong> ou un calcul (ex : « Allumer la LED », « Ouvrir le portail », « Mettre score à 0 »).</li>
+  <li><strong>Losange :</strong> pose une <strong>CONDITION / TEST</strong> (question dont la réponse est uniquement <strong>OUI</strong> ou <strong>NON</strong>, ex : « Température &lt; 19 °C ? » ou « Obstacle détecté ? »).</li>
+  <li><strong>Flèches :</strong> indiquent le sens de déroulement des étapes (une flèche qui remonte vers le haut crée une <strong>boucle</strong>).</li>
+</ul>`,
+            keywords: ['Algorigramme', 'Ovale Début Fin', 'Rectangle Action', 'Losange Condition OUI/NON', 'Flèches et boucle'],
+            memo: '3 formes à connaître par cœur : Ovale = Début/Fin • Rectangle = Action • Losange = Question (OUI / NON).',
+            trap: 'Dans un losange, il y a TOUJOURS deux sorties étiquetées OUI et NON (jamais d’action à l’intérieur d’un losange !).',
+            cloze: { template: 'Dans un algorigramme, un [0] représente une action, un [1] pose une condition (OUI / NON) et un [2] indique le Début ou la Fin.', answers: ['rectangle', 'losange', 'ovale'] }
+          },
           {
-            title: 'Capteur → Microcontrôleur → Actionneur, seuils et temporisation',
-            text: `<p>Dans un <strong>système automatisé embarqué</strong>, le <strong>microcontrôleur</strong> lit en permanence les valeurs mesurées par les <strong>capteurs</strong>, les compare à un <strong>seuil de déclenchement</strong> programmé (par exemple : humidité du sol &lt; 30 %) puis commande les <strong>actionneurs</strong> (ex : ouvrir l'électrovanne d'arrosage) pendant une durée précise appelée <strong>temporisation</strong>.</p>
-<p>Les <strong>objets connectés (IoT)</strong> — montre connectée, thermostat intelligent, serre automatisée — ajoutent à ce système un module de communication sans fil (<strong>Wi-Fi, Bluetooth, 4G</strong>) permettant d'envoyer leurs mesures vers un smartphone ou un serveur distant et de recevoir des commandes à distance.</p>`,
-            keywords: ['Système embarqué', 'Seuil de déclenchement', 'Temporisation', 'Objet connecté IoT'],
-            memo: 'Système automatisé = Capteur (mesure) → Programme (compare au seuil) → Actionneur (agit).',
-            trap: 'Un objet automatisé (ex : grille-pain, portail simple) n’est pas forcément un objet CONNECTÉ : il faut une connexion réseau/Internet pour parler d’objet connecté (IoT).',
-            cloze: { template: 'Dans un arrosage automatique, le microcontrôleur compare la mesure du capteur à un [0] de déclenchement. Un objet [1] communique ses données via un réseau (Wi-Fi, Bluetooth).', answers: ['seuil', 'connecté'] }
+            star: true,
+            title: 'Variables, boucles et structures conditionnelles (Scratch / Microcontrôleur)',
+            text: `<p>Un programme (en blocs Scratch ou sur microcontrôleur) repose sur trois structures de base indispensables au Brevet :</p>
+<ul class="fiche-ul">
+  <li><strong>Les variables :</strong> ce sont des « boîtes » en mémoire portant un nom (ex : <code>score</code>, <code>température</code>, <code>compteur</code>) qui stockent une valeur modifiable pendant l’exécution. Attention à la différence entre <em>« mettre x à 5 »</em> (remplace la valeur par 5) et <em>« ajouter 5 à x »</em> (augmente la valeur actuelle de 5).</li>
+  <li><strong>Les boucles :</strong> elles évitent de répéter les mêmes blocs : <code>répéter 10 fois</code> (nombre connu), <code>répéter indéfiniment</code> (système qui surveille en permanence un capteur) ou <code>répéter jusqu'à ce que...</code>.</li>
+  <li><strong>Les instructions conditionnelles :</strong> <code>Si ... alors ...</code> (une seule branche) ou <code>Si ... alors ... sinon ...</code> (deux branches exclusives), parfois combinées avec les opérateurs logiques <strong>ET</strong> (les 2 conditions vraies) ou <strong>OU</strong> (au moins 1 vraie).</li>
+</ul>`,
+            keywords: ['Variable mettre vs ajouter', 'Boucles répéter', 'Condition Si alors sinon', 'Opérateurs logiques ET / OU'],
+            memo: 'Mettre x à 5 (écrase) ≠ Ajouter 5 à x (additionne) • ET = les 2 vrais • OU = au moins 1 vrai.',
+            trap: 'Lors d’un suivi de programme Scratch, fais toujours un petit tableau de brouillon pour noter la valeur de chaque variable étape par étape !',
+            cloze: { template: 'Une [0] stocke une valeur en mémoire. Avec l’opérateur logique [1], il faut que les deux conditions soient vraies en même temps.', answers: ['variable', 'ET'] }
           }
         ]
       },
       {
-        title: '3. Méthode gagnante pour l’épreuve de Sciences au Brevet (1h, 50 pts)',
+        title: '2. Démarche scientifique et méthode de l’épreuve de Sciences au Brevet',
+        svg: null,
         minis: [
           {
             star: true,
-            title: 'Gérer son temps (30 min × 2), calculs et rédaction O-I-C',
-            text: `<p>L'épreuve écrite de Sciences au Brevet dure <strong>1 heure</strong> pour <strong>50 points</strong> et porte sur <strong>2 disciplines tirées au sort</strong> parmi Physique-Chimie, SVT et Technologie (soit <strong>25 points et 30 minutes</strong> par discipline). La première règle d'or est de surveiller sa montre et de ne jamais dépasser 30 minutes sur la première matière.</p>
-<p>Deux méthodes simples permettent de sécuriser un maximum de points :</p>
+            title: 'La démarche scientifique : hypothèse, protocole et témoin',
+            text: `<p>Au Brevet de Sciences (SVT, Physique-Chimie ou Technologie), de nombreuses questions évaluent la <strong>démarche scientifique</strong> (analyser une expérience ou proposer un protocole) :</p>
 <ul class="fiche-ul">
-  <li><strong>Réussir tous les calculs (PC &amp; Techno) :</strong> 1) écrire la <strong>formule littérale</strong> (ex : P = U × I), 2) convertir les grandeurs dans les bonnes unités (m/s, kg, s, kW…), 3) poser le calcul et conclure par une phrase comportant obligatoirement l'<strong>UNITÉ</strong>.</li>
-  <li><strong>Exploiter un document (méthode O-I-C en SVT / Techno) :</strong> <strong>O</strong>bserver (« D'après le document X, on relève que… » en citant des chiffres précis), <strong>I</strong>nterpréter (« Or, on sait d'après le cours que… ») puis <strong>C</strong>onclure (« Donc… » en répondant exactement à la question posée).</li>
+  <li><strong>Formuler une hypothèse :</strong> c’est une réponse provisoire et testable à un problème posé (ex : « Je suppose que la plante a besoin de lumière pour grandir »).</li>
+  <li><strong>Concevoir une expérience rigoureuse :</strong> on ne fait varier qu’<strong>un seul paramètre à la fois</strong> (celui que l’on teste) tout en gardant tous les autres identiques, et on compare toujours avec une <strong>expérience témoin</strong> (sans modification).</li>
+  <li><strong>Analyser un graphique ou un tableau :</strong> on décrit d’abord ce que l’on voit avec des <strong>valeurs chiffrées et leurs unités</strong> (« Je vois que… »), puis on interprète (« J’en déduis que… »).</li>
 </ul>`,
-            keywords: ['1 heure 50 points', '2 matières tirées au sort', 'Formule + Conversions + Unité', 'Méthode O-I-C'],
-            memo: 'Calcul parfait = Formule + Conversions + Résultat + Unité • Document = Observer (chiffres) + Interpréter (cours) + Conclure.',
-            trap: 'En Sciences, un résultat numérique SANS UNITÉ (N, J, W, V, A, Ω, km/h) fait perdre des points automatiquement !',
-            cloze: { template: 'L’épreuve de Sciences dure 1 heure pour [0] points sur [1] disciplines tirées au sort. Pour analyser un document en SVT, on utilise la méthode [2] (Observer, Interpréter, Conclure).', answers: ['50', '2', 'O-I-C'] }
+            keywords: ['Hypothèse testable', 'Un seul paramètre à la fois', 'Expérience témoin', 'Valeurs chiffrées et unités'],
+            memo: 'Protocole scientifique = 1 seul paramètre modifié + 1 expérience témoin • Graphique = Je vois (avec chiffres + unités) → J’en déduis.',
+            trap: 'Si on modifie deux paramètres en même temps (ex : lumière ET eau), l’expérience n’est pas valable car on ne peut plus savoir lequel a causé le résultat !',
+            cloze: { template: 'Dans un protocole expérimental, on ne fait varier qu’un seul [0] à la fois et on compare toujours avec une expérience [1].', answers: ['paramètre', 'témoin'] }
+          },
+          {
+            star: true,
+            title: 'Réussir l’épreuve de Sciences (1 h / 50 pts) : méthode de rédaction',
+            text: `<p>L’épreuve écrite de Sciences au Brevet dure <strong>1 heure</strong> et rapporte <strong>50 points</strong>. Seules <strong>2 disciplines sur 3</strong> (parmi Physique-Chimie, SVT et Technologie) sont tirées au sort chaque année (25 points chacune, soit 30 minutes conseillées par discipline).</p>
+<p>Pour ne perdre aucun point bêtement, applique systématiquement deux réflexes de rédaction :</p>
+<ul class="fiche-ul">
+  <li><strong>Pour un calcul (Physique-Chimie / Techno) :</strong> 1) Écris la <strong>formule littérale</strong> ($v = d / t$, $P = m \\times g$, $U = R \\times I$…), 2) Convertis les données dans les <strong>bonnes unités</strong>, 3) Fais l’application numérique et 4) Rédige une <strong>phrase réponse avec l’unité</strong>.</li>
+  <li><strong>Pour une question sur documents (SVT / Techno) :</strong> utilise la méthode <strong>« D’après le document X, je vois que… (citer un chiffre ou un fait) ; or je sais que… (connaissance du cours) ; donc j’en conclus que… »</strong>.</li>
+</ul>`,
+            keywords: ['1 heure 50 points', '2 disciplines sur 3', 'Formule unités phrase réponse', 'D’après le doc / Or / Donc'],
+            memo: 'Calcul = Formule → Conversions → Calcul → Phrase + Unité • Document = D’après le doc (chiffre) → Or (cours) → Donc (conclusion).',
+            trap: 'Même si tu fais une erreur de calcul à la calculatrice, écrire la bonne formule littérale et les bonnes unités rapporte déjà une grande partie des points !',
+            cloze: { template: 'L’épreuve de Sciences dure 1 heure (50 points) et porte sur [0] disciplines sur 3. Pour tout calcul, on écrit la [1], on convertit, puis on conclut avec l’[2].', answers: ['2', 'formule', 'unité'] }
           }
         ]
       }
@@ -2355,53 +2461,71 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Commande du mouvement, neurones, synapses et santé nerveuse',
+        title: '1. Système nerveux, commande du mouvement et conduites à risque',
         svg: 'systeme_nerveux',
         minis: [
           {
             star: true,
-            title: 'Trajet du message nerveux, neurones, synapses et perturbateurs',
-            text: `<p>Pour réaliser un mouvement volontaire, le système nerveux suit un trajet précis : un stimulus est capté par un <strong>récepteur sensoriel</strong> (œil, peau, oreille), transmis par un <strong>nerf sensitif</strong> jusqu'aux <strong>centres nerveux</strong> — le <strong>cerveau</strong> (qui analyse et décide) et la <strong>moelle épinière</strong> — puis l'ordre moteur descend par un <strong>nerf moteur</strong> jusqu'au <strong>muscle effecteur</strong> qui se contracte.</p>
-<p>Ce réseau est constitué de milliards de cellules spécialisées, les <strong>neurones</strong>. Le message nerveux circule sous forme <strong>électrique</strong> le long d'un neurone, mais pour franchir l'espace microscopique séparant deux neurones — la <strong>synapse</strong> — il devient <strong>chimique</strong> grâce à la libération de molécules appelées <strong>neurotransmetteurs</strong>.</p>
-<p>Cette transmission synaptique est très sensible à l'hygiène de vie : l'<strong>alcool</strong>, le <strong>cannabis</strong>, les drogues et le <strong>manque de sommeil</strong> perturbent le fonctionnement des synapses, ralentissent le message nerveux, <strong>allongent le temps de réaction</strong> et réduisent dangereusement la vigilance (cause majeure d'accidents de la route).</p>`,
-            keywords: ['Cerveau moelle épinière', 'Nerf sensitif moteur', 'Neurone électrique', 'Synapse chimique', 'Perturbateurs synapses'],
-            memo: 'Sensitif = monte vers le Cerveau • Moteur = descend vers le Muscle • Neurone = électrique, Synapse = chimique.',
-            trap: 'Les deux neurones d’une synapse ne se touchent pas : le message électrique ne saute pas tout seul, il passe par des messagers chimiques (neurotransmetteurs).',
-            cloze: { template: 'Le message nerveux est de nature [0] le long d’un neurone et de nature [1] au niveau d’une synapse. Les [2] perturbent les synapses et allongent le temps de réaction.', answers: ['électrique', 'chimique', 'drogues'] }
-          }
-        ]
-      },
-      {
-        title: '2. Approvisionnement des organes : digestion, respiration et circulation',
-        minis: [
+            title: 'De la stimulation au mouvement : récepteurs, nerfs, cerveau et muscles',
+            text: `<p>La réalisation d’un mouvement volontaire (ex : attraper un ballon, freiner au feu rouge) fait intervenir une communication nerveuse ultra-rapide qui relie les organes des sens aux muscles :</p>
+<ol class="fiche-ul">
+  <li><strong>Stimulation et réception :</strong> un organe sensoriel (<strong>récepteur</strong> : œil, oreille, peau) capte un stimulus de l’environnement et élabore un <strong>message nerveux sensitif</strong> (de nature électrique).</li>
+  <li><strong>Transmission vers les centres nerveux :</strong> les <strong>nerfs sensitifs</strong> conduisent ce message jusqu’au <strong>cerveau</strong> (centre nerveux qui analyse l’information et décide de la réponse).</li>
+  <li><strong>Commande motrice :</strong> le cerveau envoie un <strong>message nerveux moteur</strong> qui descend par la <strong>moelle épinière</strong> puis les <strong>nerfs moteurs</strong> jusqu’aux <strong>muscles</strong> (<strong>effecteurs</strong>), qui se contractent pour produire le mouvement.</li>
+</ol>
+<p>À l’échelle microscopique, le système nerveux est constitué de milliards de cellules spécialisées : les <strong>neurones</strong>. Entre deux neurones existe un minuscule espace, la <strong>synapse</strong>, où le message électrique est transmis sous forme de messagers chimiques (les <strong>neurotransmetteurs</strong>).</p>`,
+            keywords: ['Organe sensoriel récepteur', 'Nerf sensitif', 'Cerveau moelle épinière', 'Nerf moteur', 'Muscle effecteur', 'Neurones et synapse'],
+            memo: 'Trajet du message nerveux : Récepteur (sens) → Nerf sensitif → Cerveau (+ moelle) → Nerf moteur → Effecteur (muscle).',
+            trap: 'Attention : entre deux neurones (dans la synapse), le message n’est PAS électrique mais CHIMIQUE (neurotransmetteurs) !',
+            cloze: { template: 'Le message part d’un organe [0], passe par un nerf sensitif vers le [1], puis descend par un nerf [2] jusqu’au muscle. Entre deux neurones se trouve une [3].', answers: ['récepteur', 'cerveau', 'moteur', 'synapse'] }
+          },
           {
-            star: true,
-            title: 'Digestion (villosités), respiration (alvéoles) et circulation sanguine',
-            text: `<p>Pour fonctionner, chaque cellule du corps doit être approvisionnée en nutriments et en dioxygène. Lors de la <strong>digestion</strong>, les aliments sont fragmentés mécaniquement (mastication, brassage) puis transformés chimiquement par les <strong>enzymes digestives</strong> en <strong>nutriments</strong> solubles (comme le glucose). Ces nutriments passent ensuite dans le sang au niveau des <strong>villosités de l'intestin grêle</strong>, qui offrent une immense surface d'échange très vascularisée. En parallèle, lors de la <strong>respiration</strong>, l'air atteint les <strong>alvéoles pulmonaires</strong> (paroi très fine entourée de capillaires) où le <strong>dioxygène (O₂)</strong> passe dans le sang et le <strong>dioxyde de carbone (CO₂)</strong> est rejeté dans l'air expiré.</p>
-<p>Le transport est assuré par la <strong>circulation sanguine</strong> en double circuit, propulsée par le <strong>cœur</strong> (muscle creux à 2 moitiés indépendantes : <strong>cœur droit → poumons</strong>, <strong>cœur gauche → organes</strong>). Les <strong>artères</strong> conduisent le sang hors du cœur, les <strong>veines</strong> l'y ramènent, et les <strong>capillaires</strong> assurent les échanges avec les <strong>cellules</strong> (constituées d'une membrane, d'un cytoplasme et d'un noyau). Les <strong>reins</strong> assurent l'<strong>excrétion urinaire</strong> en filtrant le sang pour éliminer les déchets azotés (comme l'<strong>urée</strong>) dans l'urine. Enfin, pour préserver sa santé, l'<strong>équilibre alimentaire</strong> implique que les <strong>apports énergétiques</strong> (aliments) compensent les <strong>dépenses énergétiques</strong> (activité physique, croissance) afin d'éviter aussi bien les carences que le surpoids et les maladies cardiovasculaires.</p>`,
-            keywords: ['Digestion enzymes', 'Villosités intestinales', 'Alvéoles pulmonaires', 'Circulation sanguine cœur'],
-            memo: 'Artères = partent du cœur (A comme « Aller ») • Veines = reviennent au cœur (V comme « Venir »).',
-            trap: 'L’estomac ne fait pas passer les nutriments dans le sang : l’absorption intestinale a lieu presque entièrement dans l’INTESTIN GRÊLE !',
-            cloze: { template: 'Les nutriments passent dans le sang au niveau des [0] de l’intestin grêle. Les échanges de O₂ et CO₂ ont lieu dans les [1] pulmonaires. Les [2] conduisent le sang du cœur vers les organes.', answers: ['villosités', 'alvéoles', 'artères'] }
-          }
-        ]
-      },
-      {
-        title: '3. Organisme à l’effort et nutrition des végétaux (photosynthèse)',
-        minis: [
-          {
-            star: true,
-            title: 'Respiration cellulaire à l’effort et photosynthèse des plantes',
-            text: `<p>Pour se contracter lors d'un <strong>effort musculaire</strong>, les cellules réalisent la <strong>respiration cellulaire</strong> : <strong>Glucose + O₂ → Énergie + CO₂ + Chaleur</strong>. Afin de couvrir cette hausse brutale des besoins, la <strong>fréquence cardiaque</strong>, la <strong>fréquence respiratoire</strong> et le débit sanguin vers les muscles augmentent simultanément (jusqu'aux limites physiologiques de chacun, comme la VO₂ max, d'où les dangers du dopage).</p>
-<p>Contrairement aux animaux qui doivent consommer de la matière organique, les <strong>végétaux chlorophylliens</strong> la fabriquent eux-mêmes :</p>
+            title: 'Perturbations du système nerveux : alcool, drogues, sommeil et bruit',
+            text: `<p>Le fonctionnement fragile du cerveau et des synapses peut être gravement perturbé par certains comportements ou substances :</p>
 <ul class="fiche-ul">
-  <li><strong>Prélèvement racinaire :</strong> les <strong>racines</strong> (poils absorbants, souvent associés en symbiose à des champignons appelés <strong>mycorhizes</strong>) absorbent eau et sels minéraux, formant la <strong>sève brute</strong> qui monte par les vaisseaux conducteurs jusqu'aux feuilles.</li>
-  <li><strong>Photosynthèse :</strong> dans les feuilles (riches en chlorophylle), en présence de <strong>lumière</strong>, le végétal capte le <strong>CO₂</strong> de l'air par les <strong>stomates</strong> : <strong>CO₂ + Eau + Sels minéraux + Lumière → Matière organique (glucose/amidon) + O₂</strong>. Cette matière organique est ensuite distribuée à toute la plante par la <strong>sève élaborée</strong>.</li>
+  <li><strong>Alcool et drogues (cannabis, tabac…) :</strong> ces substances psychoactives agissent directement au niveau des <strong>synapses</strong> en perturbant les neurotransmetteurs. Elles allongent le <strong>temps de réaction</strong> (ce qui augmente fortement la distance d’arrêt en voiture), réduisent le champ visuel, troublent l’équilibre et créent une <strong>addiction</strong> (dépendance).</li>
+  <li><strong>Manque de sommeil et fatigue :</strong> ils diminuent la vigilance, la concentration et la mémorisation (le sommeil est indispensable pour consolider les apprentissages).</li>
+  <li><strong>Exposition au bruit excessif :</strong> écouter de la musique trop fort au casque ou en concert (&gt; 85 dB) détruit définitivement les cellules sensorielles de l’oreille interne (acouphènes, surdité irréversible).</li>
 </ul>`,
-            keywords: ['Respiration cellulaire', 'Effort cardiaque respiratoire', 'Photosynthèse', 'Sève brute et élaborée', 'Stomates et mycorhizes'],
-            memo: 'Sève BRUTE = eau + minéraux (monte des racines) • Sève ÉLABORÉE = matière organique fabriquée par photosynthèse (distribue partout).',
-            trap: 'Les plantes ne « mangent » pas de terre : elles fabriquent leur matière organique à partir du CO₂ de l’air, de l’eau, des minéraux et de la lumière !',
-            cloze: { template: 'À l’effort, le muscle consomme du glucose et du [0]. Chez les végétaux, la [1] utilise la lumière et le CO₂ pour produire de la matière organique qui circule dans la sève [2].', answers: ['dioxygène', 'photosynthèse', 'élaborée'] }
+            keywords: ['Alcool et drogues synapses', 'Temps de réaction allongé', 'Addiction', 'Manque de sommeil', 'Bruit > 85 dB surdité'],
+            memo: 'Alcool/drogues → perturbent les synapses → temps de réaction plus long + risque d’accident et d’addiction.',
+            trap: 'Contrairement à une idée reçue, les cellules auditives détruites par un bruit trop fort ne se régénèrent JAMAIS.',
+            cloze: { template: 'L’alcool et les drogues perturbent le fonctionnement des [0], ce qui allonge le temps de [1] et peut entraîner une [2].', answers: ['synapses', 'réaction', 'addiction'] }
+          }
+        ]
+      },
+      {
+        title: '2. Nutrition des organes, respiration et adaptation à l’effort',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Digestion, respiration et transport sanguin vers les organes',
+            text: `<p>Pour fonctionner et produire de l’énergie, chaque cellule de notre corps (notamment les cellules musculaires) a besoin en permanence de deux éléments essentiels : des <strong>nutriments</strong> (comme le <strong>glucose</strong>) et du <strong>dioxygène ($O_2$)</strong>.</p>
+<ul class="fiche-ul">
+  <li><strong>L’appareil digestif :</strong> transforme les aliments en petits <strong>nutriments</strong> solubles grâce aux actions mécaniques (mastication) et chimiques (<strong>enzymes</strong> digestives). Ces nutriments passent ensuite dans le sang au niveau de la paroi très richement vascularisée de l’<strong>intestin grêle</strong> (absorption intestinale).</li>
+  <li><strong>L’appareil respiratoire :</strong> fait entrer le <strong>dioxygène ($O_2$)</strong> de l’air dans le sang au niveau des millions d’<strong>alvéoles pulmonaires</strong>, et rejette le dioxyde de carbone ($CO_2$) produit par les cellules.</li>
+  <li><strong>L’appareil cardiovasculaire :</strong> le <strong>cœur</strong> (muscle creux cloisonné en cœur droit et cœur gauche) propulse le sang en sens unique dans un circuit fermé d’<strong>artères</strong> (partent du cœur), de <strong>capillaires</strong> (échanges avec les organes) et de <strong>veines</strong> (reviennent au cœur).</li>
+</ul>`,
+            keywords: ['Nutriments glucose', 'Enzymes intestin grêle', 'Dioxygène O2 alvéoles pulmonaires', 'Cœur artères capillaires veines'],
+            memo: 'Nutriments → sang via l’intestin grêle • O₂ → sang via les alvéoles pulmonaires • Cœur = pompe qui distribue le tout.',
+            trap: 'Les échanges entre le sang et les muscles ne se font PAS à travers les grosses artères ou veines, mais uniquement à travers la paroi très fine des CAPILLAIRES !',
+            cloze: { template: 'Les nutriments passent dans le sang au niveau de l’[0] grêle, et le dioxygène au niveau des [1] pulmonaires. Les échanges avec les organes se font dans les [2].', answers: ['intestin', 'alvéoles', 'capillaires'] }
+          },
+          {
+            star: true,
+            title: 'Fonctionnement du muscle à l’effort et limites de l’organisme',
+            text: `<p>Dans les cellules musculaires, une réaction chimique utilise le <strong>glucose</strong> et le <strong>dioxygène ($O_2$)</strong> pour libérer de l’<strong>énergie</strong> (utilisée pour la contraction musculaire et dissipée en partie sous forme de chaleur) tout en produisant des déchets : du <strong>dioxyde de carbone ($CO_2$)</strong> et de l’eau.</p>
+<p>Lors d’un <strong>effort physique</strong>, les besoins des muscles en $O_2$ et en glucose augmentent fortement. L’organisme s’adapte automatiquement :</p>
+<ul class="fiche-ul">
+  <li>La <strong>fréquence respiratoire</strong> (nombre d’inspirations par minute) augmente pour absorber plus de $O_2$ et rejeter plus de $CO_2$.</li>
+  <li>La <strong>fréquence cardiaque</strong> (battements par minute) et le débit sanguin vers les muscles augmentent pour acheminer plus vite le sang riche en $O_2$ et glucose.</li>
+</ul>
+<p>Ces capacités ont toutefois des limites (fréquence cardiaque maximale, $VO_2\\text{max}$). Un entraînement régulier et une alimentation équilibrée les améliorent sans danger, alors que le <strong>dopage</strong> (substances interdites) expose à de graves risques cardiaques et psychiatriques.</p>`,
+            keywords: ['Glucose + O2 → Énergie + CO2', 'Fréquence respiratoire', 'Fréquence cardiaque', 'Débit sanguin', 'Limites et dangers du dopage'],
+            memo: 'Muscle à l’effort : Glucose + O₂ → Énergie + Chaleur + CO₂ ⇒ Fréquences cardiaque et respiratoire augmentent.',
+            trap: 'Le sang ne sert pas qu’à apporter O₂ et glucose : il évacue aussi les déchets (CO₂ vers les poumons, urée vers les reins).',
+            cloze: { template: 'Pour produire de l’énergie, le muscle consomme du [0] et du dioxygène, et rejette du [1]. À l’effort, les fréquences respiratoire et [2] augmentent.', answers: ['glucose', 'CO₂', 'cardiaque'] }
           }
         ]
       }

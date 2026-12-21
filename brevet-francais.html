@@ -1118,24 +1118,75 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Distinguer nature (classe) et fonction sans jamais les mélanger',
+        title: '1. Les classes grammaticales (la « nature » des mots)',
         svg: 'nature_fonction',
         minis: [
           {
             star: true,
-            title: 'Classes grammaticales (variables / invariables) et fonctions clés',
-            text: `<p>En grammaire, la première règle pour ne pas perdre de points au Brevet est de bien séparer la <strong>nature (classe grammaticale)</strong> d'un mot — son identité fixe dans le dictionnaire — de sa <strong>fonction</strong> — son rôle précis dans la phrase. On distingue <strong>5 classes variables</strong> (nom, déterminant, adjectif, pronom, verbe) et <strong>5 classes invariables</strong> (adverbe, préposition, conjonction de coordination, conjonction de subordination, interjection).</p>
-<p>Côté fonctions, le choix dépend d'abord du type de verbe et du groupe complété :</p>
+            title: 'Les 5 classes de mots variables (ils s’accordent)',
+            text: `<p>La <strong>classe grammaticale</strong> (ou <strong>nature</strong>) d’un mot est son « identité fixe » dans le dictionnaire : elle ne change pas selon sa place dans la phrase. On distingue d’abord les <strong>5 classes variables</strong> (qui changent en genre, en nombre ou en personne) :</p>
 <ul class="fiche-ul">
-  <li><strong>COD et COI :</strong> ils complètent un verbe d'action — sans préposition pour le <strong>COD</strong> (<em>Il mange <strong>une pomme</strong></em>), avec préposition pour le <strong>COI</strong> (<em>Il parle <strong>à son ami</strong></em>).</li>
-  <li><strong>Attribut du sujet :</strong> il suit obligatoirement un <strong>verbe d'état</strong> (<em>être, paraître, sembler, devenir, demeurer, rester, avoir l'air</em>) et qualifie le sujet (jamais de COD après un verbe d'état !).</li>
-  <li><strong>Expansions du nom :</strong> un nom peut être enrichi par un adjectif <strong>épithète</strong>, un <strong>complément du nom</strong> (préposition + nom : <em>un livre de poche</em>) ou une <strong>proposition subordonnée relative</strong>.</li>
-</ul>
-<p>Enfin, toute phrase combine l'un des <strong>4 types de phrases</strong> (mémo <strong>D-I-E-I</strong> : Déclarative, Interrogative, Exclamative, Injonctive) avec plusieurs <strong>formes de phrases</strong> : affirmative ou négative, active ou passive, et <strong>emphatique</strong> pour mettre un élément en relief (<em>C'est lui qui…</em>).</p>`,
-            keywords: ['Nature vs Fonction', 'COD COI', 'Attribut du sujet verbe d’état', 'Épithète', 'Complément circonstanciel'],
-            memo: 'Nature = « Carte d’identité » (ne change pas) • Fonction = « Métier dans la phrase » (change selon la phrase).',
-            trap: 'Si le Brevet demande la « classe grammaticale » (ou nature), ne réponds JAMAIS « COD » ou « sujet » ! Et après le verbe ÊTRE, il n’y a JAMAIS de COD, mais un ATTRIBUT DU SUJET.',
-            cloze: { template: 'La [0] est l’identité d’un mot, tandis que la [1] est son rôle dans la phrase. Après le verbe « devenir », on trouve un [2] du sujet.', answers: ['nature', 'fonction', 'attribut'] }
+  <li><strong>Le nom :</strong> commun (<em>un livre</em>) ou propre (<em>Victor Hugo</em>).</li>
+  <li><strong>Le déterminant :</strong> précède le nom (articles définis/indéfinis/partitifs, possessifs <em>mon</em>, démonstratifs <em>ce</em>, indéfinis <em>quelques</em>, numéraux <em>trois</em>).</li>
+  <li><strong>L’adjectif qualificatif :</strong> précise le nom (<em>courageux, bleu, ancien</em>).</li>
+  <li><strong>Le pronom :</strong> remplace un nom pour éviter une répétition (personnels <em>il, lui, en, y</em> ; démonstratifs <em>celui-ci</em> ; possessifs <em>le mien</em> ; relatifs <em>qui, que, dont, où</em> ; indéfinis <em>on, chacun</em>).</li>
+  <li><strong>Le verbe :</strong> exprime une action ou un état et se conjugue.</li>
+</ul>`,
+            keywords: ['Classe grammaticale = nature', '5 classes variables', 'Nom déterminant adjectif', 'Pronom remplace un nom', 'Verbe'],
+            memo: 'Nature = identité fixe du mot • 5 variables « N-D-A-P-V » : Nom, Déterminant, Adjectif, Pronom, Verbe.',
+            trap: 'Ne jamais confondre DÉTERMINANT (toujours devant un nom : « le chat », « leur livre ») et PRONOM (remplace un nom, devant un verbe : « je le vois », « je leur parle ») !',
+            cloze: { template: 'La classe grammaticale (ou [0]) d’un mot est son identité fixe. Les 5 classes variables sont le nom, le [1], l’adjectif, le [2] et le verbe.', answers: ['nature', 'déterminant', 'pronom'] }
+          },
+          {
+            star: true,
+            title: 'Les 4 classes de mots invariables (ne s’accordent jamais)',
+            text: `<p>Les <strong>4 classes invariables</strong> gardent toujours la même orthographe :</p>
+<ul class="fiche-ul">
+  <li><strong>L’adverbe :</strong> modifie un verbe, un adjectif ou un autre adverbe (<em>lentement, très, ne… pas, hier, ici</em>).</li>
+  <li><strong>La préposition :</strong> introduit un complément (mémo : <em>« Adam part pour Anvers avec deux cents sous, entre derrière chez Decontre »</em> → <strong>à, dans, par, pour, en, vers, avec, de, sans, sous, sur, chez…</strong>).</li>
+  <li><strong>La conjonction de coordination :</strong> relie deux mots ou propositions de même niveau : <strong>mais, ou, et, donc, or, ni, car</strong>.</li>
+  <li><strong>La conjonction de subordination :</strong> introduit une proposition subordonnée conjonctive (<em>que, quand, parce que, bien que, si, afin que…</em>).</li>
+</ul>`,
+            keywords: ['4 classes invariables', 'Adverbe', 'Préposition', 'Conjonction de coordination', 'Conjonction de subordination'],
+            memo: '4 invariables : Adverbe, Préposition, Conjonction de coordination (mais ou et donc or ni car), Conjonction de subordination.',
+            trap: 'Ne confonds pas « ou » (conjonction de coordination = ou bien) et « où » (pronom relatif ou adverbe de lieu/temps) !',
+            cloze: { template: 'Les mots « mais, ou, et, donc, or, ni, car » sont des conjonctions de [0]. Un mot comme « rapidement » est un [1] (invariable).', answers: ['coordination', 'adverbe'] }
+          }
+        ]
+      },
+      {
+        title: '2. Les fonctions grammaticales dans la phrase',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Fonctions liées au verbe (sujet, COD, COI, attribut) et à la phrase (CC)',
+            text: `<p>La <strong>fonction</strong> d’un mot ou d’un groupe est son <strong>rôle</strong> dans une phrase donnée :</p>
+<ul class="fiche-ul">
+  <li><strong>Sujet :</strong> commande l’accord du verbe (<em>Qui est-ce qui… ?</em>).</li>
+  <li><strong>COD (Complément d’Objet Direct) :</strong> complète directement le verbe sans préposition (<em>verbe + qui ? / quoi ?</em>).</li>
+  <li><strong>COI (Complément d’Objet Indirect) :</strong> introduit par une préposition <em>à, de…</em> (<em>verbe + à qui ? / de quoi ?</em>).</li>
+  <li><strong>Attribut du sujet :</strong> donne une caractéristique du sujet après un <strong>verbe d’état</strong> (<em>être, sembler, paraître, devenir, rester, demeurer, avoir l’air</em>). <em>Ex :</em> « Elle devient <strong>médecin</strong>. »</li>
+  <li><strong>Compléments circonstanciels (CC) :</strong> précisent le temps, le lieu, la manière, la cause, le but ou la conséquence. Ils sont <strong>déplaçables et supprimables</strong> !</li>
+</ul>`,
+            keywords: ['Sujet', 'COD sans préposition', 'COI avec préposition', 'Attribut du sujet verbe d’état', 'Compléments circonstanciels déplaçables'],
+            memo: 'Verbe d’état (être, sembler, devenir…) ⇒ Attribut du sujet (JAMAIS COD !) • CC = déplaçable et supprimable.',
+            trap: 'Piège classique du Brevet : dans « Paul est content », « content » n’est PAS COD ! Après le verbe d’état « être », c’est un ATTRIBUT DU SUJET.',
+            cloze: { template: 'Après un verbe d’état (être, sembler, devenir), le groupe qui qualifie le sujet est [0] du sujet. Un complément [1] est déplaçable et supprimable.', answers: ['attribut', 'circonstanciel'] }
+          },
+          {
+            title: 'Les expansions du nom : épithète, complément du nom, apposition',
+            text: `<p>À l’intérieur d’un groupe nominal (GN), le nom noyau peut être enrichi par des <strong>expansions du nom</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>Épithète :</strong> adjectif qualificatif (ou participe) placé <strong>directement</strong> à côté du nom (<em>un <strong>vieux</strong> château <strong>abandonné</strong></em>).</li>
+  <li><strong>Complément du nom (CDN) :</strong> groupe introduit par une <strong>préposition</strong> (<em>de, à, en, sans…</em>) qui précise le nom (<em>un château <strong>de pierre</strong></em>, <em>une tasse <strong>à café</strong></em>).</li>
+  <li><strong>Apposition :</strong> mot ou groupe séparé du nom par une <strong>virgule</strong> (<em><strong>Fatigué</strong>, le voyageur s’arrêta</em>).</li>
+  <li><strong>Proposition subordonnée relative :</strong> introduite par un pronom relatif (<em>le livre <strong>que tu m’as prêté</strong></em>).</li>
+</ul>`,
+            keywords: ['Expansions du nom', 'Épithète', 'Complément du nom préposition', 'Apposition virgule'],
+            memo: 'Épithète = collé au nom • Apposition = séparé par une virgule • CDN = introduit par une préposition (de, à, en…).',
+            trap: 'Dans « un sac en cuir », « en cuir » est complément du nom (il complète « sac »), pas complément circonstanciel !',
+            cloze: { template: 'Un adjectif collé au nom est [0]. Un groupe introduit par une préposition qui précise un nom est [1] du nom.', answers: ['épithète', 'complément'] }
           }
         ]
       }
@@ -1192,22 +1243,63 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Analyser une phrase complexe au Brevet',
+        title: '1. Phrase simple, phrase complexe, juxtaposition et coordination',
         svg: 'phrase_complexe',
         minis: [
           {
             star: true,
-            title: 'Juxtaposition, coordination et les 3 subordonnées',
-            text: `<p>Pour analyser une phrase complexe au Brevet, on commence toujours par compter les <strong>verbes conjugués</strong> (1 verbe conjugué = 1 proposition). Une proposition <strong>indépendante</strong> a un sens seule ; dans une <strong>subordination</strong>, la proposition <strong>subordonnée</strong> dépend d'une <strong>principale</strong>. Trois grands liens peuvent relier les propositions :</p>
+            title: 'Compter les propositions : phrase simple vs phrase complexe',
+            text: `<p>Une <strong>proposition</strong> s’organise autour d’un <strong>verbe conjugué</strong>. Pour analyser une phrase au Brevet, commence toujours par <strong>souligner tous les verbes conjugués</strong> :</p>
 <ul class="fiche-ul">
-  <li><strong>Juxtaposition :</strong> deux propositions indépendantes séparées uniquement par une ponctuation faible (virgule, point-virgule ou deux-points).</li>
-  <li><strong>Coordination :</strong> deux propositions indépendantes reliées par une conjonction de coordination (<strong>Mais, ou, et, donc, or, ni, car</strong>) ou un adverbe de liaison (<em>puis, cependant…</em>).</li>
-  <li><strong>Subordination (3 familles) :</strong> la <strong>subordonnée relative</strong> complète un <strong>nom</strong> (son antécédent : <em>Le livre <strong>que je lis</strong> est passionnant</em>) ; la <strong>subordonnée conjonctive complétive</strong> complète un <strong>verbe</strong> comme COD (<em>Je sais <strong>qu'il viendra</strong></em> — elle inclut aussi l'<strong>interrogative indirecte</strong> : <em>Je me demande s'il viendra</em>) ; enfin, la <strong>subordonnée circonstancielle</strong> exprime une nuance de temps (<em>quand</em>), de cause (<em>parce que</em>), de conséquence (<em>si bien que</em>), de but (<em>pour que</em>), de concession (<em>bien que</em>) ou de condition (<em>si</em>).</li>
+  <li><strong>Phrase non verbale :</strong> aucun verbe conjugué (<em>Quelle belle journée !</em>).</li>
+  <li><strong>Phrase simple :</strong> <strong>1 seul verbe conjugué</strong> = 1 seule proposition indépendante.</li>
+  <li><strong>Phrase complexe :</strong> <strong>2 verbes conjugués ou plus</strong> = autant de propositions que de verbes conjugués.</li>
+</ul>
+<p>Deux propositions indépendantes peuvent être reliées de deux façons sans lien de dépendance :</p>
+<ul class="fiche-ul">
+  <li><strong>Par juxtaposition :</strong> séparées par un signe de ponctuation faible (<strong>,</strong> ou <strong>;</strong> ou <strong>:</strong>). <em>Ex :</em> « Il pleut<strong>,</strong> je prends mon parapluie. »</li>
+  <li><strong>Par coordination :</strong> reliées par une <strong>conjonction de coordination</strong> (<em>mais, ou, et, donc, or, ni, car</em>) ou un adverbe de liaison (<em>puis, cependant, ensuite</em>).</li>
 </ul>`,
-            keywords: ['1 verbe = 1 proposition', 'Juxtaposition', 'Coordination Mais ou et donc or ni car', 'Relative vs Complétive', 'Circonstancielle'],
-            memo: 'Astuce « QUE » : Nom + que = RELATIVE • Verbe + que = COMPLÉTIVE !',
-            trap: 'Ne jamais confondre « que » pronom relatif (suit un nom : le film QUE j’ai vu) et « que » conjonction de subordination (suit un verbe : je pense QU’il pleut).',
-            cloze: { template: 'Dans une phrase complexe, il y a autant de [0] que de verbes conjugués. Si « que » suit un nom, c’est une subordonnée [1] ; s’il suit un verbe, c’est une [2].', answers: ['propositions', 'relative', 'complétive'] }
+            keywords: ['1 verbe conjugué = 1 proposition', 'Phrase simple vs complexe', 'Juxtaposition ponctuation', 'Coordination mais ou et donc or ni car'],
+            memo: 'Nombre de propositions = nombre de verbes conjugués • Juxtaposées = virgule / point-virgule • Coordonnées = mais ou et donc or ni car.',
+            trap: 'Attention : un verbe à l’INFINITIF (« il veut partir ») ne compte PAS pour une proposition séparée ! Seuls les verbes CONJUGUÉS comptent.',
+            cloze: { template: 'Une phrase complexe contient au moins [0] verbes conjugués. Deux propositions séparées par une virgule sont [1] ; reliées par « car », elles sont [2].', answers: ['deux', 'juxtaposées', 'coordonnées'] }
+          }
+        ]
+      },
+      {
+        title: '2. La subordination : relative, complétive et circonstancielle',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Subordonnée relative vs subordonnée conjonctive complétive',
+            text: `<p>Dans la <strong>subordination</strong>, une proposition <strong>subordonnée</strong> dépend d’une proposition <strong>principale</strong>. Au Brevet, il faut impérativement savoir distinguer deux subordonnées souvent introduites par « que » :</p>
+<ul class="fiche-ul">
+  <li><strong>1. Proposition subordonnée relative :</strong> introduite par un <strong>pronom relatif</strong> (<em>qui, que, quoi, dont, où, lequel…</em>). Elle complète toujours un <strong>NOM</strong> (son <strong>antécédent</strong>) et a la fonction de <strong>complément de l’antécédent</strong>.<br><em>Exemple :</em> « J’ai lu le roman <strong>que tu m’as conseillé</strong>. » (<em>que</em> remplace le nom <em>roman</em>).</li>
+  <li><strong>2. Proposition subordonnée conjonctive complétive :</strong> introduite par la <strong>conjonction de subordination « que »</strong>. Elle complète un <strong>VERBE</strong> (et a presque toujours la fonction de <strong>COD</strong>).<br><em>Exemple :</em> « Je pense <strong>que tu as raison</strong>. » (Je pense <em>quoi ?</em> → COD du verbe <em>pense</em>).</li>
+</ul>`,
+            keywords: ['Subordonnée relative', 'Pronom relatif et antécédent', 'Subordonnée complétive', 'Complète un nom vs un verbe'],
+            memo: 'Test magique pour « que » : juste avant « que », c’est un NOM ⇒ Relative • C’est un VERBE ⇒ Complétive (COD) !',
+            trap: 'Ne jamais écrire simplement « subordonnée » au Brevet : précise toujours sa nature (relative / conjonctive complétive / circonstancielle) !',
+            cloze: { template: 'Une subordonnée [0] complète un nom appelé antécédent. Une subordonnée conjonctive [1] complète un verbe et est généralement COD.', answers: ['relative', 'complétive'] }
+          },
+          {
+            star: true,
+            title: 'Les propositions subordonnées conjonctives circonstancielles',
+            text: `<p>Une <strong>proposition subordonnée conjonctive circonstancielle</strong> est introduite par une conjonction de subordination qui indique une circonstance précise (elle est déplaçable et supprimable) :</p>
+<ul class="fiche-ul">
+  <li><strong>Temps :</strong> <em>quand, lorsque, avant que, dès que, pendant que…</em></li>
+  <li><strong>Cause :</strong> <em>parce que, puisque, comme, sous prétexte que…</em></li>
+  <li><strong>Conséquence :</strong> <em>si bien que, de sorte que, tellement… que…</em></li>
+  <li><strong>But :</strong> <em>pour que, afin que</em> (+ subjonctif).</li>
+  <li><strong>Opposition / Concession :</strong> <em>bien que, quoique</em> (+ subjonctif), <em>alors que, tandis que…</em></li>
+  <li><strong>Condition (hypothèse) :</strong> <em>si, à condition que, pourvu que…</em></li>
+</ul>`,
+            keywords: ['Subordonnée circonstancielle', 'Temps cause conséquence', 'But opposition condition', 'Déplaçable et supprimable'],
+            memo: 'Cause = parce que/puisque • Conséquence = si bien que • But = afin que • Concession = bien que (+ subjonctif).',
+            trap: 'Ne pas confondre CAUSE (l’origine : « parce qu’il pleut ») et CONSÉQUENCE (le résultat : « si bien que la route est mouillée ») !',
+            cloze: { template: '« Parce que » introduit une circonstancielle de [0], « afin que » de [1], et « bien que » de [2] (ou opposition).', answers: ['cause', 'but', 'concession'] }
           }
         ]
       }
@@ -1264,22 +1356,73 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Valeurs des temps, modes et voix passive',
+        title: '1. Valeurs des temps de l’indicatif (récit au passé & présent)',
         svg: 'voix_passive',
         minis: [
           {
             star: true,
-            title: 'Temps du récit, modes et transformation passive',
-            text: `<p>Dans un récit au passé, les temps s'articulent selon un système précis : l'<strong>imparfait</strong> pose l'arrière-plan (descriptions, habitudes, actions longues), le <strong>passé simple</strong> détache les actions brèves et soudaines de premier plan (<em>Il <strong>marchait</strong> quand un chien <strong>surgit</strong></em>), et le <strong>plus-que-parfait</strong> marque l'antériorité d'un fait accompli avant un autre événement passé.</p>
-<p>En dehors de l'indicatif, trois <strong>modes verbaux</strong> sont essentiels : le <strong>conditionnel</strong> exprime l'hypothèse, le souhait ou la politesse (<em>si + imparfait → conditionnel</em>) ; le <strong>subjonctif</strong> traduit le doute, le souhait ou l'obligation après <em>il faut que</em> ou <em>bien que</em> ; l'<strong>impératif</strong> sert à donner un ordre ou un conseil (attention : pas de « s » aux verbes en <em>-er</em> à la 2<sup>e</sup> personne du singulier : <em>Mange !</em>).</p>
+            title: 'Imparfait vs Passé simple dans un récit au passé',
+            text: `<p>Au Brevet, les questions sur les <strong>valeurs des temps</strong> dans un récit au passé sont très fréquentes. Le duo fondamental oppose :</p>
 <ul class="fiche-ul">
-  <li><strong>Voix passive et voix pronominale :</strong> à la <strong>voix passive</strong>, le sujet subit l'action et l'on conjugue l'auxiliaire <strong>être au même temps</strong> que le verbe actif + participe passé (<em>Le chat mange la souris</em> → <em>La souris <strong>est mangée</strong> par le chat</em>). À la <strong>voix pronominale</strong>, le verbe est précédé d'un pronom réfléchi (<em>me, te, se, nous, vous</em> : <em>Il <strong>se regarde</strong></em>) et se conjugue toujours avec l'auxiliaire <strong>être</strong> aux temps composés.</li>
-  <li><strong>Discours rapporté :</strong> les paroles peuvent être rapportées au <strong>discours direct</strong> (guillemets : <em>Il dit : « Je pars. »</em>), au <strong>discours indirect</strong> (subordonnée : <em>Il dit qu'il part</em>) ou au <strong>discours indirect libre</strong> (pensées mêlées directement au récit, sans guillemets ni « que »).</li>
+  <li><strong>L’imparfait (temps d’arrière-plan) :</strong> exprime une <strong>description</strong> (décor, portrait), une <strong>action longue / inachevée</strong> ou une <strong>habitude</strong> dans le passé (<em>« Chaque matin, le vent soufflait »</em>).</li>
+  <li><strong>Le passé simple (temps de premier plan) :</strong> exprime une <strong>action brève, soudaine et achevée</strong>, ou une <strong>succession d’actions</strong> qui font avancer le récit (<em>« Soudain, la porte s’ouvrit, il entra et cria »</em>).</li>
+  <li><strong>Le plus-que-parfait :</strong> exprime une action <strong>antérieure</strong> (qui s’est passée avant) par rapport à l’imparfait ou au passé simple (<em>« Il comprit qu’il avait oublié ses clés »</em>).</li>
 </ul>`,
-            keywords: ['Présent vérité générale narration', 'Imparfait arrière-plan', 'Passé simple 1er plan', 'Conditionnel subjonctif', 'Voix passive être + PP'],
-            memo: 'Passif = garder le MÊME TEMPS pour l’auxiliaire ÊTRE ! (mangeait → était mangée ; mangea → fut mangée).',
-            trap: 'Piège du conditionnel : on n’écrit JAMAIS « si j’aurais » ! Après « si » de condition, on met l’IMPARFAIT (« si j’avais ») ou le plus-que-parfait.',
-            cloze: { template: 'Dans un récit au passé, l’[0] sert aux descriptions et habitudes, tandis que le [1] exprime les actions soudaines de premier plan. À la voix [2], on utilise l’auxiliaire être.', answers: ['imparfait', 'passé simple', 'passive'] }
+            keywords: ['Imparfait arrière-plan description habitude', 'Passé simple premier plan action brève', 'Plus-que-parfait antériorité'],
+            memo: 'Imparfait = décor, durée, habitude • Passé simple = action soudaine / qui fait avancer l’histoire • Plus-que-parfait = avant !',
+            trap: 'Sur une copie de Brevet, ne dis pas seulement « c’est du passé » : précise la VALEUR exacte (description, habitude, action de premier plan, antériorité).',
+            cloze: { template: 'Dans un récit au passé, l’[0] sert pour la description et l’habitude, tandis que le [1] exprime une action brève de premier plan.', answers: ['imparfait', 'passé simple'] }
+          },
+          {
+            star: true,
+            title: 'Les 4 valeurs du présent de l’indicatif',
+            text: `<p>Le <strong>présent de l’indicatif</strong> ne sert pas qu’à parler de maintenant ! Il possède <strong>4 valeurs clés</strong> à savoir nommer au Brevet :</p>
+<ul class="fiche-ul">
+  <li><strong>Présent d’énonciation :</strong> action qui se déroule au moment où l’on parle (<em>« Je t’écris de ma chambre »</em>).</li>
+  <li><strong>Présent de vérité générale :</strong> fait toujours vrai, proverbe, loi scientifique (<em>« La Terre tourne autour du Soleil »</em>).</li>
+  <li><strong>Présent d’habitude :</strong> action qui se répète régulièrement (<em>« Tous les soirs, il lit une heure »</em>).</li>
+  <li><strong>Présent de narration :</strong> utilisé au milieu d’un récit au passé pour rendre une scène <strong>plus vive et plus proche</strong> du lecteur (<em>« Il marchait dans la nuit ; soudain, une ombre surgit ! »</em>).</li>
+</ul>`,
+            keywords: ['Présent d’énonciation', 'Présent de vérité générale', 'Présent d’habitude', 'Présent de narration'],
+            memo: '4 présents : Énonciation (maintenant) • Vérité générale (toujours vrai) • Habitude • Narration (dans un récit au passé).',
+            trap: 'Repère bien le présent de NARRATION : c’est un présent qui apparaît brutalement au milieu de verbes au passé pour créer un effet de direct !',
+            cloze: { template: '« L’eau bout à 100 °C » est un présent de [0] générale. Utilisé au milieu d’un récit au passé pour le rendre plus vivant, c’est un présent de [1].', answers: ['vérité', 'narration'] }
+          }
+        ]
+      },
+      {
+        title: '2. Modes verbaux, voix passive et paroles rapportées',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Les valeurs des modes : indicatif, conditionnel, subjonctif, impératif',
+            text: `<p>Le <strong>mode</strong> indique la manière dont celui qui parle envisage l’action :</p>
+<ul class="fiche-ul">
+  <li><strong>Indicatif :</strong> mode de la <strong>réalité et de la certitude</strong> (faits réels, passés, présents ou futurs).</li>
+  <li><strong>Conditionnel :</strong> exprime une <strong>hypothèse / condition</strong> (<em>« Si j’avais le temps, je viendrais »</em>), un <strong>souhait</strong>, une <strong>politesse</strong> (<em>« Pourriez-vous… ? »</em>) ou une information <strong>incertaine</strong>.</li>
+  <li><strong>Subjonctif :</strong> mode du <strong>souhait, du doute, de l’obligation ou du sentiment</strong> (souvent après <em>il faut que, je veux que, bien que, afin que</em>).</li>
+  <li><strong>Impératif :</strong> exprime un <strong>ordre, un conseil ou une interdiction</strong> (sans sujet exprimé : <em>« Viens ! »</em>, <em>« Parle ! »</em>).</li>
+</ul>`,
+            keywords: ['Indicatif certitude', 'Conditionnel hypothèse politesse', 'Subjonctif souhait doute', 'Impératif ordre conseil'],
+            memo: 'Indicatif = réel • Conditionnel = hypothèse / politesse • Subjonctif = souhait / doute • Impératif = ordre / conseil.',
+            trap: 'Ne pas confondre futur simple (« je chanterai » → pas de s) et conditionnel présent (« je chanterais » → avec un s) !',
+            cloze: { template: 'L’[0] est le mode de la certitude, le [1] exprime une hypothèse ou une politesse, et l’[2] donne un ordre ou un conseil.', answers: ['indicatif', 'conditionnel', 'impératif'] }
+          },
+          {
+            star: true,
+            title: 'La voix passive (transformation au Brevet) et le discours rapporté',
+            text: `<p>À la <strong>voix active</strong>, le sujet fait l’action : <em>« Le chat mange la souris. »</em> À la <strong>voix passive</strong>, le sujet <strong>subit</strong> l’action : <em>« La souris <strong>est mangée</strong> par le chat. »</em></p>
+<p><strong>Règle d’or de la transformation active → passive :</strong></p>
+<ul class="fiche-ul">
+  <li>Le <strong>COD</strong> devient <strong>sujet</strong> ; l’ancien sujet devient <strong>complément d’agent</strong> (introduit par <em>par</em> ou <em>de</em>).</li>
+  <li>On conjugue l’auxiliaire <strong>ÊTRE au même temps</strong> que le verbe actif, suivi du <strong>participe passé accordé avec le nouveau sujet</strong> ! (<em>Le chat mangea la souris</em> [passé simple] → <em>La souris <strong>fut mangée</strong> par le chat</em>).</li>
+</ul>
+<p>Enfin, pour rapporter des paroles, on distingue le <strong>discours direct</strong> (guillemets, tirets, temps d’origine) et le <strong>discours indirect</strong> (subordonnée avec <em>que / si</em>, suppression des guillemets, changement des pronoms et concordance des temps : <em>Il dit : « Je viens demain »</em> → <em>Il a dit qu’il viendrait le lendemain</em>).</p>`,
+            keywords: ['Voix passive sujet subit l’action', 'Auxiliaire être au même temps', 'Complément d’agent par/de', 'Discours direct vs indirect'],
+            memo: 'Passif = ÊTRE au même temps que le verbe actif + participe passé accordé ! (ex : « mangeait » → « était mangée »).',
+            trap: 'Attention : « Il est parti » n’est PAS une voix passive (c’est du passé composé actif !). Pour vérifier un passif, essaie d’ajouter « par quelqu’un ».',
+            cloze: { template: 'Pour passer à la voix passive, on conjugue l’auxiliaire [0] au même temps que le verbe actif. L’ancien sujet devient complément d’[1] (introduit par « par »).', answers: ['être', 'agent'] }
           }
         ]
       }
@@ -1336,24 +1479,60 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Maîtriser les accords et piéger les homophones en dictée',
+        title: '1. Accords du participe passé et du groupe nominal',
         svg: 'participe_passe',
         minis: [
           {
             star: true,
-            title: 'Participes passés, -é/-er et homophones incontournables',
-            text: `<p>En dictée comme en réécriture, la majorité des fautes vient des participes passés et des homophones. Pour ne plus confondre la terminaison <strong>-é</strong> (participe passé) et <strong>-er</strong> (infinitif), remplace mentalement le verbe par <em>vendu / vendre</em> : <em>Il a chanté</em> (= vendu → <strong>-é</strong>), <em>Il veut chanter</em> (= vendre → <strong>-er</strong>). Avec les <strong>verbes pronominaux</strong>, on applique la règle du COD : on accorde si le COD est placé avant (<em>Elles se sont lavées</em>), mais on n'accorde pas si le COD est après ou s'il s'agit d'un COI (<em>Elles se sont lavé les mains / Elles se sont parlé</em>).</p>
-<p>Voici les <strong>homophones et accords pièges</strong> à vérifier systématiquement lors de la relecture :</p>
+            title: 'Les 3 règles d’accord du participe passé (être, avoir, seul)',
+            text: `<p>C’est le point d’orthographe qui rapporte (ou fait perdre) le plus de points en dictée et en réécriture au Brevet :</p>
 <ul class="fiche-ul">
-  <li><strong>leur / leurs :</strong> devant un <strong>verbe</strong>, <em>leur</em> est un pronom et ne prend <strong>JAMAIS de « s »</strong> (<em>Je <strong>leur</strong> parle</em>) ; devant un nom pluriel, il s'accorde (<em><strong>leurs</strong> livres</em>).</li>
-  <li><strong>ce / se et verbes conjugués :</strong> <em>se</em> se place devant un verbe (<em>il se lave</em>) et <em>ce</em> devant un nom ou <em>est</em> (<em>ce livre, c'est</em>). Pour <strong>a / à</strong>, <strong>on / ont</strong> et <strong>son / sont</strong>, remplace par l'imparfait (<em>avait, avaient, était</em>) pour vérifier s'il s'agit du verbe.</li>
-  <li><strong>quand / quant à / qu'en et accord de « tout » :</strong> <strong>quand</strong> signifie <em>lorsque</em>, <strong>quant à</strong> signifie <em>en ce qui concerne</em>, <strong>qu'en</strong> = <em>que + en</em>. Devant un nom, <strong>tout</strong> est déterminant variable (<em>tous les jours, toutes les nuits</em>) ; devant un adjectif (= entièrement), il est invariable (<em>ils sont tout petits</em>), sauf devant un adjectif féminin commençant par une consonne (<em>elle est toute petite</em>).</li>
-</ul>
-<p>Côté <strong>conjugaison du 3<sup>e</sup> groupe</strong>, retiens les terminaisons du <strong>passé simple</strong> en <em>-is/-is/-it</em> (<em>il fit, il prit</em>) ou <em>-us/-us/-ut</em> (<em>il voulut, il put</em>), ainsi que les formes irrégulières du <strong>subjonctif présent</strong> : <em>que je sois, que j'aie, que je fasse, que j'aille, que je puisse</em>.</p>`,
-            keywords: ['Participe passé être/avoir', 'COD avant', 'Test vendu/vendre', 'leur devant verbe invariable', 'Homophones'],
-            memo: 'Test magique : « vendu = -é / vendre = -er » • « leur + verbe = JAMAIS de s ! ».',
-            trap: 'Dans « Les lettres qu’il a écrites », « qu’ » (= les lettres, fém. plur.) est COD placé AVANT « a écrites » → accord obligatoire « -es » !',
-            cloze: { template: 'Avec l’auxiliaire avoir, le participe passé s’accorde avec le [0] seulement s’il est placé [1] le verbe. Devant un verbe, « leur » ne prend jamais de [2].', answers: ['COD', 'avant', 's'] }
+  <li><strong>1. Employé seul (sans auxiliaire) :</strong> il s’accorde comme un adjectif avec le nom qu’il qualifie (<em>des feuilles <strong>tombées</strong></em>).</li>
+  <li><strong>2. Avec l’auxiliaire ÊTRE :</strong> il s’accorde <strong>TOUJOURS</strong> en genre et en nombre avec le <strong>sujet</strong> (<em>Elles sont <strong>parties</strong></em> ; <em>Les lettres furent <strong>envoyées</strong></em>).</li>
+  <li><strong>3. Avec l’auxiliaire AVOIR :</strong> il ne s’accorde <strong>JAMAIS avec le sujet</strong> ! Il reste invariable, <strong>SAUF si le COD est placé AVANT le verbe</strong>, auquel cas il s’accorde avec ce COD.<br><em>Exemples :</em> « Elles ont <strong>mangé</strong> des pommes » (COD après → invariable) MAIS « Les pommes qu’elles ont <strong>mangées</strong> » (COD <em>qu’ = les pommes</em> avant → féminin pluriel !).</li>
+</ul>`,
+            keywords: ['Participe passé avec être = sujet', 'Avec avoir = jamais le sujet', 'COD placé avant le verbe'],
+            memo: 'ÊTRE = accord avec le SUJET • AVOIR = accord avec le COD seulement s’il est placé AVANT !',
+            trap: 'Astuce anti-faute : pour savoir si un verbe finit par -é ou -er (infinitif), remplace par « vendre / vendu » : « il a vendu » ⇒ -é ; « il va vendre » ⇒ -er !',
+            cloze: { template: 'Avec l’auxiliaire être, le participe passé s’accorde avec le [0]. Avec avoir, il s’accorde avec le [1] uniquement s’il est placé [2] le verbe.', answers: ['sujet', 'COD', 'avant'] }
+          },
+          {
+            title: 'Accords pièges : sujet inversé, adjectifs de couleur, « tout » et « leur »',
+            text: `<p>Quatre pièges classiques reviennent presque chaque année dans la dictée du Brevet :</p>
+<ul class="fiche-ul">
+  <li><strong>Sujet inversé ou éloigné :</strong> cherche toujours « Qui est-ce qui… ? » même si le sujet est après le verbe (<em>« Dans la forêt <strong>courent</strong> les loups »</em>).</li>
+  <li><strong>Adjectifs de couleur :</strong> ils s’accordent normalement (<em>des yeux bleus</em>), <strong>SAUF</strong> s’ils viennent d’un nom (<em>marron, orange, turquoise</em> → invariables) ou s’ils sont composés (<em>des yeux bleu clair</em> → invariables).</li>
+  <li><strong>« Leur » :</strong> devant un verbe, c’est un pronom invariable (<em>je <strong>leur</strong> parle</em> — jamais de s !). Devant un nom pluriel, c’est un déterminant qui prend un s (<em><strong>leurs</strong> cahiers</em>).</li>
+  <li><strong>« Tout » :</strong> devant un nom, il s’accorde (<em>tous les jours, toutes les nuits</em>). Devant un adjectif, c’est un adverbe invariable (<em>ils sont <strong>tout</strong> étonnés</em>), sauf devant un adjectif féminin commençant par une consonne (<em>elle est <strong>toute</strong> contente</em>).</li>
+</ul>`,
+            keywords: ['Sujet inversé', 'Couleurs invariables marron orange', 'Leur + verbe (jamais de s)', 'Accord de tout'],
+            memo: 'leur + VERBE = jamais de s ! • marron / orange / bleu clair = invariables !',
+            trap: 'Attention aux écrans devant le verbe : dans « Je les vois » ou « Il leur dit », le sujet est bien « Je » / « Il », jamais « les » ou « leur » !',
+            cloze: { template: 'Devant un verbe, « leur » ne prend jamais de [0]. Les adjectifs de couleur issus d’un nom (marron, orange) sont [1].', answers: ['s', 'invariables'] }
+          }
+        ]
+      },
+      {
+        title: '2. Homophones grammaticaux et terminaisons verbales',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Les homophones grammaticaux incontournables (tests de remplacement)',
+            text: `<p>Pour ne plus jamais hésiter en dictée, applique un test de remplacement infaillible pour chaque paire :</p>
+<ul class="fiche-ul">
+  <li><strong>a / à :</strong> on peut dire <em>avait</em> ⇒ <strong>a</strong> (verbe avoir) ; sinon ⇒ <strong>à</strong> (préposition).</li>
+  <li><strong>et / est :</strong> on peut dire <em>était</em> ⇒ <strong>est</strong> (verbe être) ; sinon ⇒ <strong>et</strong> (= et puis).</li>
+  <li><strong>son / sont :</strong> on peut dire <em>étaient</em> ⇒ <strong>sont</strong> ; sinon ⇒ <strong>son</strong> (= mon).</li>
+  <li><strong>ce / se :</strong> devant un nom ⇒ <strong>ce</strong> (<em>ce livre</em>) ; devant un verbe ⇒ <strong>se</strong> (<em>il se lave</em>).</li>
+  <li><strong>ces / ses / c’est / s’est :</strong> <strong>ces</strong> = ceux-là ; <strong>ses</strong> = les siens ; <strong>c’est</strong> = cela est ; <strong>s’est</strong> = devant un participe passé pronominal (<em>il s’est levé</em>).</li>
+  <li><strong>on / ont :</strong> on peut dire <em>avaient</em> ⇒ <strong>ont</strong> ; sinon ⇒ <strong>on</strong> (= il).</li>
+  <li><strong>quel(s) / quelle(s) / qu’elle(s) :</strong> on peut dire <em>qu’il(s)</em> ⇒ <strong>qu’elle(s)</strong> ; sinon ⇒ <strong>quel(s)/quelle(s)</strong> (s’accorde avec le nom).</li>
+</ul>`,
+            keywords: ['Homophones grammaticaux', 'a/à et/est son/sont', 'ce/se ces/ses c’est/s’est', 'quel/qu’elle'],
+            memo: 'Test imparfait : avait → a • était → est • étaient → sont • avaient → ont • qu’il → qu’elle !',
+            trap: 'Attention à « on n’a pas » : quand le verbe commence par une voyelle à la forme négative, ne jamais oublier le « n’ » (remplace par « il n’a pas » pour l’entendre !).',
+            cloze: { template: 'Pour vérifier s’il faut écrire « est », on remplace par [0]. Pour vérifier « qu’elle », on remplace par [1].', answers: ['était', 'qu’il'] }
           }
         ]
       }
@@ -1411,24 +1590,65 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Formation des mots et figures de style',
+        title: '1. Formation des mots, champs lexicaux et registres de langue',
         svg: 'figures_style',
         minis: [
           {
             star: true,
-            title: 'Décomposer un mot et identifier une figure de style',
-            text: `<p>Pour expliquer le sens d'un mot inconnu au Brevet, on s'appuie sur la <strong>dérivation</strong> — <em>préfixe</em> avant (<em>dé-, in-, re-</em>) + <em>radical</em> + <em>suffixe</em> après (<em>-tion, -ment, -able</em>) — et sur l'<strong>étymologie</strong> (racines grecques et latines : <em>bio</em> = vie, <em>chrono</em> = temps, <em>graph</em> = écrire, <em>philo</em> = aimer). On distingue aussi la <strong>dénotation</strong> (sens objectif du dictionnaire) de la <strong>connotation</strong> (sens suggéré ou affectif).</p>
-<p>En analyse de texte, les <strong>figures de style</strong> les plus fréquentes se regroupent par effets :</p>
+            title: 'Formation des mots (radical, préfixe, suffixe) et relations de sens',
+            text: `<p>Au Brevet, une question porte très souvent sur la <strong>formation d’un mot</strong> (dérivation) ou son <strong>étymologie</strong> (racines grecques/latines) :</p>
 <ul class="fiche-ul">
-  <li><strong>Comparaison vs Métaphore :</strong> toutes deux rapprochent deux éléments, avec un outil pour la comparaison (<em>Il est fort <strong>comme</strong> un lion</em>) et sans outil pour la métaphore (<em>C'est un lion</em>).</li>
-  <li><strong>Antithèse vs Oxymore :</strong> l'antithèse oppose deux contraires éloignés dans la phrase (<em>Il rit le jour et pleure la nuit</em>), tandis que l'oxymore les colle côte à côte (<em>Un silence assourdissant</em>).</li>
-  <li><strong>Insistance et détours :</strong> l'<strong>anaphore</strong> répète un mot en <strong>début</strong> de phrase ou de vers ; la <strong>périphrase</strong> remplace un mot par une expression qui le définit (<em>la ville lumière</em> = Paris) ; l'<strong>euphémisme</strong> atténue une réalité dure ; la <strong>litote</strong> dit moins pour suggérer plus ; la <strong>métonymie</strong> désigne un élément par un autre qui lui est lié (contenant pour contenu).</li>
+  <li><strong>Radical :</strong> partie centrale qui porte le sens principal (ex : <em>ter-</em> dans <em>enterrer, terrestre, atterrissage</em>).</li>
+  <li><strong>Préfixe :</strong> placé <strong>avant</strong> le radical, il modifie le sens (<em>in-, im-, dé-, mal-</em> = négation ; <em>re-</em> = répétition ; <em>anti-</em> = contre ; <em>auto-</em> = soi-même ; <em>bio-</em> = vie).</li>
+  <li><strong>Suffixe :</strong> placé <strong>après</strong> le radical, il change souvent la classe grammaticale (<em>-tion, -ment, -able, -eur</em>).</li>
 </ul>
-<p>Enfin, repérer le lexique et les figures permet d'identifier les <strong>registres (tonalités)</strong> d'un texte : <strong>comique</strong> (rire), <strong>tragique</strong> (destin fatal), <strong>pathétique</strong> (pitié, tristesse), <strong>lyrique</strong> (sentiments personnels), <strong>épique</strong> (exploits grandioses), <strong>ironique / satirique</strong> (moquerie critique) et <strong>polémique</strong> (combat d'idées vif, lexique accusateur pour dénoncer).</p>`,
-            keywords: ['Préfixe radical suffixe', 'Champ lexical', 'Comparaison vs Métaphore', 'Antithèse vs Oxymore', 'Hyperbole', 'Anaphore'],
-            memo: 'Oxymore = 2 contraires COLLÉS (« soleil noir ») • Comparaison = AVEC « comme / tel / semblable à ».',
-            trap: 'Au Brevet, identifier une figure de style ne suffit pas : il faut toujours expliquer son EFFET (pourquoi l’auteur l’utilise : dramatiser, critiquer, embellir…).',
-            cloze: { template: 'Une [0] rapproche deux éléments sans outil de comparaison. Deux mots contraires collés forment un [1]. Répéter un mot en début de vers est une [2].', answers: ['métaphore', 'oxymore', 'anaphore'] }
+<p>Maîtrise aussi les nuances de sens : <strong>synonymes</strong> (sens proche), <strong>antonymes</strong> (sens contraire), <strong>sens propre</strong> (sens concret) vs <strong>sens figuré</strong> (imagé : <em>dévorer un livre</em>), et <strong>champ lexical</strong> (ensemble de mots de toutes classes grammaticales liés à un même thème).</p>`,
+            keywords: ['Radical préfixe suffixe', 'Étymologie grecque et latine', 'Champ lexical', 'Sens propre vs sens figuré'],
+            memo: 'Préfixe = avant (sens) • Radical = cœur • Suffixe = après (classe grammaticale) • Champ lexical = mots d’un même thème.',
+            trap: 'Un champ lexical ne contient PAS que des noms : il peut mêler noms, verbes et adjectifs (ex : champ lexical de la peur = terreur, trembler, effrayé).',
+            cloze: { template: 'Dans « impossible », « im- » est le [0], « poss- » est le [1] et « -ible » est le [2].', answers: ['préfixe', 'radical', 'suffixe'] }
+          },
+          {
+            title: 'Niveaux de langue et modalisateurs (jugement de l’auteur)',
+            text: `<p>Selon la situation de communication, un texte utilise l’un des <strong>trois niveaux (ou registres) de langue</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>Familier :</strong> vocabulaire relâché, négation incomplète (<em>« J’ai pas pigé ce bouquin »</em>).</li>
+  <li><strong>Courant :</strong> langue correcte de tous les jours (<em>« Je n’ai pas compris ce livre »</em>).</li>
+  <li><strong>Soutenu :</strong> vocabulaire riche, tournures recherchées, passé simple ou subjonctif (<em>« Cet ouvrage m’est demeuré incompréhensible »</em>).</li>
+</ul>
+<p>Pour analyser le point de vue d’un auteur, repère le <strong>vocabulaire mélioratif</strong> (valorisant : <em>splendide, admirable</em>) ou <strong>péjoratif</strong> (dévalorisant : <em>hideux, lamentable</em>), ainsi que les <strong>modalisateurs</strong> (mots qui expriment le doute ou la certitude : <em>peut-être, sans doute, certainement</em>).</p>`,
+            keywords: ['Niveaux familier courant soutenu', 'Vocabulaire mélioratif vs péjoratif', 'Modalisateurs'],
+            memo: 'Mélioratif = positif (+) • Péjoratif = négatif (−) • 3 niveaux : Familier / Courant / Soutenu.',
+            trap: 'Ne pas confondre NIVEAU de langue (familier/courant/soutenu) et REGISTRE littéraire (comique, tragique, lyrique, ironique, fantastique) !',
+            cloze: { template: 'Un vocabulaire valorisant est dit [0], tandis qu’un vocabulaire dévalorisant est dit [1].', answers: ['mélioratif', 'péjoratif'] }
+          }
+        ]
+      },
+      {
+        title: '2. Les grandes figures de style incontournables au Brevet',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Figures d’analogie, d’insistance et d’opposition',
+            text: `<p>Pour réussir une question sur une <strong>figure de style</strong> au Brevet, il faut toujours : 1) la <strong>nommer</strong>, 2) la <strong>citer</strong> et 3) expliquer son <strong>effet</strong> sur le lecteur :</p>
+<ul class="fiche-ul">
+  <li><strong>Analogie (rapprochement) :</strong>
+    <br>• <strong>Comparaison :</strong> rapproche deux éléments <strong>AVEC un outil comparatif</strong> (<em>comme, tel, semblable à, pareil à</em>).
+    <br>• <strong>Métaphore :</strong> rapproche deux éléments <strong>SANS outil comparatif</strong> (<em>« Cet homme est un lion »</em>).
+    <br>• <strong>Personnification :</strong> donne des traits humains à un objet, un animal ou un élément naturel (<em>« Le vent hurle sa colère »</em>).</li>
+  <li><strong>Insistance et amplification :</strong>
+    <br>• <strong>Hyperbole :</strong> exagération forte (<em>« Mourir de faim », « des torrents de larmes »</em>).
+    <br>• <strong>Anaphore :</strong> répétition d’un même mot ou groupe en <strong>début</strong> de phrase ou de vers.
+    <br>• <strong>Énumération / Gradation :</strong> liste de termes (croissante ou décroissante : <em>« Va, cours, vole et nous venge »</em>).</li>
+  <li><strong>Opposition :</strong>
+    <br>• <strong>Antithèse :</strong> opposition de deux idées dans une même phrase (<em>« Il rit pendant que je pleure »</em>).
+    <br>• <strong>Oxymore :</strong> deux mots de sens contraires placés <strong>côte à côte</strong> (<em>« Cette obscure clarté », « un silence assourdissant »</em>).</li>
+</ul>`,
+            keywords: ['Comparaison vs Métaphore', 'Personnification', 'Hyperbole exagération', 'Anaphore début de vers', 'Antithèse vs Oxymore'],
+            memo: 'Comparaison = AVEC « comme » • Métaphore = SANS « comme » • Oxymore = 2 contraires COLLÉS (« obscure clarté »).',
+            trap: 'Ne jamais confondre ANTITHÈSE (deux contraires séparés dans la phrase) et OXYMORE (deux contraires collés dans le même groupe nominal) !',
+            cloze: { template: 'Une [0] rapproche deux éléments sans outil comparatif. Deux mots contraires collés côte à côte forment un [1]. Une exagération forte est une [2].', answers: ['métaphore', 'oxymore', 'hyperbole'] }
           }
         ]
       }
@@ -1485,19 +1705,57 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Codes et enjeux de l’écriture de soi',
+        title: '1. L’autobiographie : pacte, double « je » et enjeux',
         svg: null,
         minis: [
           {
             star: true,
-            title: 'Pacte autobiographique, double point de vue et témoignage',
-            text: `<p>Une <strong>autobiographie</strong> est un récit rétrospectif en prose dans lequel une personne réelle raconte sa propre existence à la première personne (« je ») : elle se reconnaît à l'équation fondamentale <strong>Auteur = Narrateur = Personnage</strong>. Son écriture repose sur le <strong>pacte autobiographique</strong> — promesse faite au lecteur de dire la vérité sur soi, fondée par <strong>Rousseau</strong> dans <em>Les Confessions</em> — et fait coexister <strong>deux temps</strong> (la double énonciation) : le temps du <strong>souvenir</strong> (imparfait et passé simple du « je » enfant qui vit la scène) et le temps de l'<strong>écriture</strong> (présent du « je » adulte qui commente, juge ou sourit de son passé avec recul).</p>
-<p>Au-delà de la quête de soi, l'écriture autobiographique sert souvent à <strong>témoigner de l'Histoire</strong>, comme chez <strong>Primo Levi</strong> (<em>Si c'est un homme</em>, sur la Shoah) ou <strong>Marjane Satrapi</strong> (<em>Persepolis</em>, bande dessinée autobiographique). On la distingue de plusieurs <strong>formes voisines</strong> : le <strong>journal intime</strong> (écrit au jour le jour sans connaître la suite, ex : <strong>Anne Frank</strong>), les <strong>mémoires</strong> (centrés sur les grands événements historiques vécus), l'<strong>autoportrait</strong> (en peinture ou littérature) et le <strong>roman autobiographique</strong> (inspiré de la vie de l'auteur mais mêlé de fiction).</p>
-<p>Enfin, dans tout récit (autobiographique ou romanesque), il faut savoir identifier les <strong>3 points de vue (focalisations)</strong> : <strong>omniscient / zéro</strong> (le narrateur sait tout de tous les personnages), <strong>interne</strong> (la scène est perçue à travers les yeux et les pensées d'un seul personnage) et <strong>externe</strong> (regard neutre de caméra, sans accès aux pensées).</p>`,
-            keywords: ['Auteur = Narrateur = Personnage', 'Pacte autobiographique', 'Double énonciation', 'Rétrospectif', 'Témoigner'],
-            memo: 'Autobiographie = « A = N = P » + 2 « je » (le « je » adulte qui regarde le « je » enfant).',
-            trap: 'Un texte écrit à la 1re personne « je » n’est PAS forcément une autobiographie ! Si le narrateur est inventé (ex : un héros de roman), c’est un roman à la 1re personne.',
-            cloze: { template: 'Dans une autobiographie, l’auteur, le [0] et le personnage principal sont la même personne. L’auteur signe un [1] autobiographique où il promet la [2].', answers: ['narrateur', 'pacte', 'vérité'] }
+            title: 'Définition, pacte autobiographique et double temporalité',
+            text: `<p>L’<strong>autobiographie</strong> (du grec <em>autos</em> = soi-même, <em>bios</em> = vie, <em>graphein</em> = écrire) est un récit rétrospectif en prose dans lequel un auteur raconte sa propre existence. Elle repose sur l’<strong>identité parfaite : Auteur = Narrateur = Personnage principal</strong>.</p>
+<p>L’auteur conclut avec son lecteur un <strong>pacte autobiographique</strong> (notion définie par Philippe Lejeune) : il s’engage à dire la <strong>vérité</strong>, avec sincérité, sans inventer ni masquer ses défauts (ex : <em>Les Confessions</em> de Jean-Jacques Rousseau).</p>
+<p>Toute autobiographie joue sur une <strong>double temporalité</strong> (et un double « je ») :</p>
+<ul class="fiche-ul">
+  <li><strong>Le « je » enfant / passé :</strong> temps des souvenirs racontés (imparfait, passé simple).</li>
+  <li><strong>Le « je » adulte / présent :</strong> moment de l’écriture (présent d’énonciation), où l’auteur prend du recul, commente ses souvenirs, juge ses actes passés ou souligne les failles de sa mémoire.</li>
+</ul>`,
+            keywords: ['Autobiographie Auteur = Narrateur = Personnage', 'Pacte autobiographique sincérité', 'Double temporalité', 'Je enfant vs Je adulte'],
+            memo: 'Autobiographie = Auteur = Narrateur = Personnage + Pacte de sincérité + Double « je » (enfant passé / adulte présent).',
+            trap: 'Attention : un roman écrit à la 1re personne (« je ») n’est PAS forcément une autobiographie ! Si le narrateur est un personnage inventé, c’est une fiction.',
+            cloze: { template: 'Dans une autobiographie, auteur, [0] et personnage sont une seule personne. L’auteur signe un [1] autobiographique de sincérité et alterne entre le « je » du passé et le « je » [2].', answers: ['narrateur', 'pacte', 'adulte'] }
+          },
+          {
+            title: 'Pourquoi se raconter ? Les différentes formes d’écriture de soi',
+            text: `<p>Les auteurs écrivent sur eux-mêmes pour plusieurs raisons : <strong>se comprendre</strong>, <strong>se justifier</strong> (Rousseau), <strong>lutter contre l’oubli</strong>, ou <strong>témoigner de l’Histoire</strong> (ex : <em>Le Journal d’Anne Frank</em>, <em>Si c’est un homme</em> de Primo Levi, <em>Persepolis</em> de Marjane Satrapi).</p>
+<p>Il existe plusieurs formes d’écriture de soi à bien distinguer :</p>
+<ul class="fiche-ul">
+  <li><strong>L’autobiographie :</strong> récit rétrospectif de sa vie écrit des années plus tard (ex : <em>Enfance</em> de Nathalie Sarraute, <em>La Gloire de mon père</em> de Marcel Pagnol).</li>
+  <li><strong>Le journal intime :</strong> écrit au jour le jour, daté, sans recul sur l’avenir (ex : Anne Frank).</li>
+  <li><strong>Les mémoires :</strong> l’auteur raconte surtout les grands événements historiques qu’il a vécus (ex : Charles de Gaulle, Chateaubriand).</li>
+  <li><strong>L’autoportrait :</strong> description de soi (physique et morale) organisée par thèmes (en texte ou en peinture, comme Frida Kahlo ou Rembrandt).</li>
+</ul>`,
+            keywords: ['Témoigner de l’Histoire', 'Journal intime au jour le jour', 'Mémoires', 'Autoportrait', 'Rousseau Sarraute Anne Frank'],
+            memo: 'Autobiographie = rétrospectif • Journal intime = au jour le jour • Mémoires = centré sur l’Histoire • Autoportrait = par thèmes.',
+            trap: 'Ne pas confondre AUTOBIOGRAPHIE (écrit par la personne elle-même) et BIOGRAPHIE (vie d’une personne racontée par un autre auteur à la 3e personne) !',
+            cloze: { template: 'Contrairement à l’autobiographie qui est rétrospective, le [0] intime s’écrit au jour le jour. Une vie racontée par quelqu’un d’autre est une [1].', answers: ['journal', 'biographie'] }
+          }
+        ]
+      },
+      {
+        title: '2. Analyser un extrait autobiographique au Brevet',
+        svg: null,
+        minis: [
+          {
+            title: 'Repérer les indices d’énonciation, les points de vue et les émotions',
+            text: `<p>Face à un extrait autobiographique au Brevet, repère quatre indices précis pour nourrir tes réponses :</p>
+<ul class="fiche-ul">
+  <li><strong>Les marques de la 1<sup>re</sup> personne :</strong> pronoms (<em>je, me, moi</em>) et déterminants possessifs (<em>mon, ma, mes</em>).</li>
+  <li><strong>Les indices de la mémoire :</strong> verbes comme <em>je me souviens, j’ai oublié, il me semble</em>, qui montrent que le souvenir est parfois flou ou reconstruit.</li>
+  <li><strong>La tonalité (registre) :</strong> souvent <strong>lyrique</strong> (expression intime des sentiments, nostalgie), parfois <strong>comique</strong> (autodérision de l’adulte qui sourit de ses bêtises d’enfant) ou <strong>pathétique</strong> (souffrance, deuil, guerre).</li>
+</ul>`,
+            keywords: ['Indices d’énonciation 1re personne', 'Verbes de mémoire', 'Registre lyrique', 'Autodérision et nostalgie'],
+            memo: 'Dans un texte autobiographique, cherche toujours le contraste entre l’émotion vécue autrefois et le regard critique ou nostalgique de l’adulte !',
+            trap: 'Le registre LYRIQUE ne concerne pas uniquement la poésie : il désigne l’expression personnelle des sentiments (joie, tristesse, nostalgie) en prose comme en vers.',
+            cloze: { template: 'L’expression intime des sentiments et de la nostalgie correspond au registre [0]. Lorsque l’adulte se moque gentiment de lui-même enfant, c’est de l’[1].', answers: ['lyrique', 'autodérision'] }
           }
         ]
       }
@@ -1554,19 +1812,56 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Les armes de la critique : satire, ironie, engagement et dystopie',
+        title: '1. Argumenter et dénoncer : satire, ironie et apologue',
         svg: null,
         minis: [
           {
             star: true,
-            title: 'Satire, ironie, dystopie et littérature engagée',
-            text: `<p>Tout au long de l'histoire littéraire, les écrivains et artistes ont utilisé leur œuvre pour critiquer les injustices et éveiller les consciences. La <strong>satire</strong> s'attaque aux travers de la société par le rire, en combinant l'<strong>ironie</strong> (dire le contraire de ce que l'on pense par <strong>antiphrase</strong> pour ridiculiser un défaut ou une injustice) et la <strong>caricature</strong> (portrait ou dessin qui exagère volontairement un trait physique ou moral). En argumentation, on distingue <strong>convaincre</strong> (faire appel à la raison et aux preuves) et <strong>persuader</strong> (toucher les émotions), et l'on reconnaît le <strong>registre polémique</strong> à son ton combatif et accusateur.</p>
-<p>L'<strong>engagement</strong> prend des formes variées : au théâtre, <em>Antigone</em> de <strong>Jean Anouilh</strong> (1944) incarne le courage de dire non à la tyrannie ; en poésie, <em>Liberté</em> de <strong>Paul Éluard</strong> devient un chant de la Résistance. Au XX<sup>e</sup> siècle, la <strong>dystopie</strong> (contre-utopie) imagine une société future sombre et autoritaire — comme <em>1984</em> ou <em>La Ferme des animaux</em> de <strong>George Orwell</strong> — pour dénoncer les régimes totalitaires, la surveillance et la propagande.</p>
-<p>Sur un extrait de pièce engagée, le <strong>vocabulaire du théâtre</strong> est incontournable : les <strong>didascalies</strong> (indications scéniques en italique), la <strong>tirade</strong> (longue réplique), l'<strong>aparté</strong> (parole dite à part au public), la <strong>stichomythie</strong> (échange de répliques très courtes et rapides), le <strong>quiproquo</strong> (malentendu) et la <strong>double énonciation</strong> (le personnage s'adresse à un autre personnage tout en étant entendu par le public).</p>`,
-            keywords: ['Satire', 'Ironie antiphrase', 'Caricature', 'Littérature engagée', 'Dystopie Orwell', 'Antigone'],
-            memo: '4 armes pour dénoncer : Rire (Satire/Ironie), Dessiner (Caricature), Résister (Engagement), Imaginer le pire (Dystopie).',
-            trap: 'Ne pas prendre un texte ironique au premier degré ! Si un auteur fait l’éloge exagéré de la guerre ou de l’esclavage (comme Voltaire ou Montesquieu), il les DÉNONCE.',
-            cloze: { template: 'La [0] critique la société par le rire ou l’[1] (antiphrase). Une [2] imagine une société future oppressive pour alerter le lecteur.', answers: ['satire', 'ironie', 'dystopie'] }
+            title: 'Thèse, arguments, exemples et dénonciation par le rire (satire, ironie)',
+            text: `<p>S’engager en littérature, c’est utiliser les mots pour <strong>dénoncer les injustices</strong> (guerre, dictature, racisme, pauvreté, inégalités) et faire réfléchir le lecteur. Un texte argumentatif défend une <strong>thèse</strong> (opinion de l’auteur) à l’aide d’<strong>arguments</strong> (idées) illustrés par des <strong>exemples</strong> concrets.</p>
+<p>Pour contourner la censure ou frapper davantage les esprits, les auteurs utilisent souvent des armes indirectes :</p>
+<ul class="fiche-ul">
+  <li><strong>La satire :</strong> critique virulente des défauts de la société ou des puissants par le <strong>rire et la moquerie</strong> (en texte comme en dessin de presse / caricature).</li>
+  <li><strong>L’ironie (et l’antiphrase) :</strong> dire le <strong>contraire</strong> de ce que l’on pense pour se moquer (ex : Voltaire parlant de la <em>« boucherie héroïque »</em> dans <em>Candide</em> pour dénoncer l’horreur de la guerre).</li>
+  <li><strong>L’apologue :</strong> court récit fictif à visée morale (fable de La Fontaine, conte philosophique, allégorie comme <em>La Ferme des animaux</em> de George Orwell).</li>
+</ul>`,
+            keywords: ['Thèse arguments exemples', 'Satire critique par le rire', 'Ironie antiphrase', 'Apologue fable conte'],
+            memo: 'Ironie = dire le contraire pour dénoncer (antiphrase) • Satire = critiquer par le rire • Apologue = histoire fictive à morale.',
+            trap: 'Attention au piège de l’ironie au Brevet : ne prends jamais un texte ironique au premier degré ! Repère les exagérations, les guillemets et les contradictions.',
+            cloze: { template: 'Dans une argumentation, l’auteur défend une [0] avec des arguments et des exemples. Dire le contraire de ce qu’on pense pour se moquer est de l’[1] (ou antiphrase).', answers: ['thèse', 'ironie'] }
+          },
+          {
+            star: true,
+            title: 'Utopie vs Dystopie : dénoncer les dérives politiques et sociales',
+            text: `<p>Pour critiquer les travers de leur époque ou avertir contre les dangers futurs, les écrivains inventent des sociétés imaginaires :</p>
+<ul class="fiche-ul">
+  <li><strong>L’utopie :</strong> description d’une société <strong>idéale et parfaite</strong> (justice, paix, égalité) qui sert de modèle critique face aux défauts du monde réel.</li>
+  <li><strong>La dystopie (ou contre-utopie) :</strong> récit décrivant une société imaginaire <strong>cauchemardesque et totalitaire</strong> (surveillance permanente, propagande, suppression des libertés) pour mettre en garde le lecteur contre les dérives politiques ou technologiques.</li>
+</ul>
+<p><strong>Œuvres de référence à connaître au Brevet :</strong> <em>1984</em> (Big Brother, surveillance) et <em>La Ferme des animaux</em> de <strong>George Orwell</strong>, <em>Fahrenheit 451</em> de Ray Bradbury (livres brûlés), <em>Matin brun</em> de Franck Pavloff (lâcheté face à la dictature).</p>`,
+            keywords: ['Utopie société idéale', 'Dystopie société cauchemardesque', 'George Orwell 1984', 'La Ferme des animaux', 'Matin brun'],
+            memo: 'Utopie = monde idéal • Dystopie = monde cauchemardesque totalitaire (ex : 1984 d’Orwell, Matin brun).',
+            trap: 'Une dystopie n’est pas écrite pour « prédire » l’avenir, mais pour AVERTIR et dénoncer les dangers déjà présents dans notre société.',
+            cloze: { template: 'Une société imaginaire idéale est une [0], tandis qu’une société imaginaire totalitaire et cauchemardesque (comme 1984 d’Orwell) est une [1].', answers: ['utopie', 'dystopie'] }
+          }
+        ]
+      },
+      {
+        title: '2. La littérature engagée face à l’Histoire (XXe siècle)',
+        svg: null,
+        minis: [
+          {
+            title: 'Poésie de la Résistance, théâtre engagé et plaidoyers célèbres',
+            text: `<p>L’engagement littéraire prend aussi des formes directes et graves face aux tragédies historiques :</p>
+<ul class="fiche-ul">
+  <li><strong>La poésie engagée (Résistance, 1940-1944) :</strong> pendant l’Occupation, des poètes clandestins comme <strong>Paul Éluard</strong> (<em>« Liberté »</em>, 1942), <strong>Louis Aragon</strong> (<em>« La Rose et le Réséda »</em>) ou <strong>Robert Desnos</strong> utilisent la poésie comme une arme d’espoir et de résistance contre le nazisme.</li>
+  <li><strong>Le théâtre engagé :</strong> des pièces comme <em>Antigone</em> de <strong>Jean Anouilh</strong> (1944) mettent en scène le refus d’obéir à une loi injuste (Antigone face au roi Créon).</li>
+  <li><strong>Le plaidoyer / réquisitoire :</strong> discours direct pour défendre une cause (ex : Victor Hugo contre la peine de mort dans <em>Le Dernier Jour d’un condamné</em>, Émile Zola dans <em>« J’accuse… ! »</em>).</li>
+</ul>`,
+            keywords: ['Poésie engagée Résistance', 'Paul Éluard Liberté', 'Jean Anouilh Antigone', 'Victor Hugo', 'Plaidoyer et réquisitoire'],
+            memo: 'Plaidoyer = défendre une cause (pour) • Réquisitoire = accuser / condamner (contre) • Éluard « Liberté » (1942) = poésie engagée.',
+            trap: 'Ne pas confondre PLAIDOYER (discours pour défendre quelqu’un ou une cause) et RÉQUISITOIRE (discours violent pour accuser et condamner).',
+            cloze: { template: 'Un discours qui défend une cause est un [0] ; un discours qui accuse et condamne est un [1]. En 1942, Paul [2] écrit le poème engagé « Liberté ».', answers: ['plaidoyer', 'réquisitoire', 'Éluard'] }
           }
         ]
       }
@@ -1623,28 +1918,55 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Lire un poème et réfléchir au progrès scientifique',
+        title: '1. Visions poétiques du monde : versification et lyrisme',
         svg: 'poesie_progres',
         minis: [
           {
             star: true,
-            title: 'Visions poétiques du monde : versification, sonorités et lyrisme',
-            text: `<p>La poésie transforme le regard porté sur le monde grâce au rythme, aux images et à la musicalité des mots. Pour analyser un poème classique au Brevet, on commence par observer la <strong>versification</strong> : les mètres les plus courants sont l'<strong>alexandrin</strong> (12 syllabes), le décasyllabe (10) et l'<strong>octosyllabe</strong> (8). Pour compter juste, on applique la <strong>règle du « e » muet</strong> : en fin de mot, le « e » compte pour une syllabe devant une consonne, mais s'élide (compte pour 0) devant une voyelle ou en fin de vers.</p>
-<p>Les vers se regroupent en strophes — un <strong>quatrain</strong> (4 vers), un <strong>tercet</strong> (3 vers) — formant par exemple un <strong>sonnet</strong> (2 quatrains + 2 tercets, soit 14 vers). Les <strong>rimes</strong> peuvent être plates/suivies (AABB), croisées (ABAB) ou embrassées (ABBA). La musicalité est renforcée par les sonorités — <strong>allitération</strong> (répétition d'un son consonne) et <strong>assonance</strong> (répétition d'un son voyelle) — ainsi que par l'<strong>enjambement</strong> (lorsque la phrase déborde sur le vers suivant). Enfin, le <strong>lyrisme</strong> désigne l'expression des sentiments personnels (amour, deuil, nature, nostalgie) portée par le « je », la ponctuation expressive et les images, comme chez <strong>Baudelaire</strong> (qui a aussi popularisé le poème en prose).</p>`,
-            keywords: ['Alexandrin 12 syllabes', 'Rimes plates croisées embrassées', 'Sonnet 14 vers', 'Allitération assonance', 'Lyrisme'],
-            memo: 'Rimes « P – C – E » : Plates (AABB), Croisées (ABAB), Embrassées (ABBA : les A « embrassent » les B).',
-            trap: 'Un poème n’a pas toujours de rimes ni de vers réguliers : il existe le vers libre et le poème en prose (ex : Baudelaire).',
-            cloze: { template: 'Un vers de 12 syllabes est un [0]. Des rimes disposées en ABBA sont des rimes [1]. Le [2] exprime les sentiments personnels du poète.', answers: ['alexandrin', 'embrassées', 'lyrisme'] }
+            title: 'Versification : compter les syllabes (e muet), vers et rimes',
+            text: `<p>En poésie, la <strong>versification</strong> crée une musique qui renforce le sens du poème. Pour compter les syllabes d’un vers, retiens la <strong>règle du « e » muet</strong> : le « e » final d’un mot <strong>se prononce (+1 syllabe) devant une consonne</strong>, mais <strong>s’élide (0 syllabe) devant une voyelle, un h muet ou en fin de vers</strong>.</p>
+<ul class="fiche-ul">
+  <li><strong>Les vers classiques :</strong> <strong>alexandrin</strong> (<strong>12 syllabes</strong>), <strong>décasyllabe</strong> (10 syllabes), <strong>octosyllabe</strong> (8 syllabes). Un poème sans rimes ni mètre fixe est en <strong>vers libres</strong>.</li>
+  <li><strong>Les strophes :</strong> quatrain (4 vers), tercet (3 vers). Un <strong>sonnet</strong> = 2 quatrains + 2 tercets (14 vers).</li>
+  <li><strong>La disposition des rimes :</strong> <strong>suivies / plates</strong> (AABB), <strong>croisées</strong> (ABAB) ou <strong>embrassées</strong> (ABBA).</li>
+  <li><strong>Les sonorités :</strong> <strong>allitération</strong> (répétition d’un son <em>consonne</em> : « Pour qui sont ces serpents qui sifflent sur vos têtes ? ») et <strong>assonance</strong> (répétition d’un son <em>voyelle</em>).</li>
+</ul>`,
+            keywords: ['Alexandrin 12 syllabes', 'Règle du e muet', 'Rimes suivies croisées embrassées', 'Sonnet 14 vers', 'Allitération vs Assonance'],
+            memo: 'Alexandrin = 12 • Sonnet = 4+4+3+3 (14 vers) • Rimes : AABB suivies, ABAB croisées, ABBA embrassées • Allitération = Consonnes / Assonance = Voyelles.',
+            trap: 'Attention : en fin de vers, le « e » muet ne compte JAMAIS pour une syllabe !',
+            cloze: { template: 'Un vers de 12 syllabes est un [0]. Des rimes ABBA sont dites [1]. La répétition d’un son consonne s’appelle une [2].', answers: ['alexandrin', 'embrassées', 'allitération'] }
           },
           {
+            title: 'Le lyrisme et les grands thèmes poétiques (nature, amour, temps)',
+            text: `<p>La poésie permet de porter un regard neuf et sensible sur le monde. Le <strong>registre lyrique</strong> (du nom de la lyre d’Orphée) exprime les émotions personnelles du poète (amour, mélancolie, fuite du temps, émerveillement devant la nature ou la ville moderne) grâce à :</p>
+<ul class="fiche-ul">
+  <li>La <strong>1<sup>re</sup> personne</strong> (<em>je, mon</em>), les interjections (<em>Ô ! Hélas !</em>) et la ponctuation expressive (<strong>!</strong>, <strong>?</strong>).</li>
+  <li>Les <strong>images poétiques</strong> (comparaisons, métaphores, personnifications) qui transforment le quotidien (ex : Baudelaire, Rimbaud, Apollinaire, Prévert).</li>
+</ul>`,
+            keywords: ['Registre lyrique', 'Fuite du temps et nature', 'Images poétiques', 'Baudelaire Rimbaud Apollinaire Prévert'],
+            memo: 'Lyrisme = 1re personne + émotions intimes + ponctuation expressive + images (métaphores/personnifications).',
+            trap: 'Un poème n’est pas forcément triste pour être lyrique : la joie, l’amour et l’admiration de la nature relèvent aussi du lyrisme !',
+            cloze: { template: 'Le registre [0] exprime les sentiments personnels du poète. Il s’appuie sur la 1re personne, la ponctuation expressive et des [1] poétiques.', answers: ['lyrique', 'images'] }
+          }
+        ]
+      },
+      {
+        title: '2. Progrès et rêves scientifiques : science-fiction et éthique',
+        svg: null,
+        minis: [
+          {
             star: true,
-            title: 'Progrès et rêves scientifiques (de Jules Verne à la science-fiction)',
-            text: `<p>Depuis le XIX<sup>e</sup> siècle, la littérature accompagne les révolutions scientifiques en oscillant entre fascination et inquiétude. D'un côté, des auteurs comme <strong>Jules Verne</strong> célèbrent les <strong>promesses de la science</strong>, les rêves d'exploration (océans, espace) et l'ingéniosité humaine capable de repousser les limites du connu grâce au progrès technique.</p>
-<p>De l'autre, de Mary Shelley (<em>Frankenstein</em>, qui met en garde contre la démesure du savant) jusqu'à la <strong>science-fiction</strong> contemporaine (robots, intelligence artificielle, clonage, dérèglement écologique), les écrivains posent des questions d'<strong>éthique</strong> fondamentales : tout ce qui est techniquement possible est-il moralement souhaitable ? Comment profiter des avancées scientifiques sans perdre son humanité ? La célèbre formule humaniste de <strong>Rabelais</strong> — <em>« Science sans conscience n'est que ruine de l'âme »</em> — résume parfaitement cet équilibre et constitue une référence idéale pour conclure un sujet de réflexion au Brevet.</p>`,
-            keywords: ['Jules Verne', 'Science-fiction', 'Éthique progrès', 'Rabelais Science sans conscience'],
-            memo: 'Sujet Progrès = toujours équilibrer : 1) Bienfaits (médecine, savoir) + 2) Risques (IA, écologie, perte d’autonomie) + 3) Citation de Rabelais.',
-            trap: 'Ne pas confondre science-fiction (basée sur la science et les technologies futures) et fantastique (irruption du surnaturel dans le réel).',
-            cloze: { template: 'Au XIXe siècle, [0] popularise les romans d’anticipation scientifique. Selon [1], « Science sans [2] n’est que ruine de l’âme ».', answers: ['Jules Verne', 'Rabelais', 'conscience'] }
+            title: 'Science-fiction, anticipation et dilemmes du progrès scientifique',
+            text: `<p>Depuis le XIX<sup>e</sup> siècle (révolution industrielle), la littérature et le cinéma interrogent les <strong>progrès scientifiques</strong> entre fascination et inquiétude :</p>
+<ul class="fiche-ul">
+  <li><strong>L’enthousiasme et le rêve :</strong> des romans d’anticipation comme ceux de <strong>Jules Verne</strong> (<em>Vingt mille lieues sous les mers</em>, <em>De la Terre à la Lune</em>) célèbrent l’aventure, l’ingéniosité humaine et la découverte scientifique.</li>
+  <li><strong>La mise en garde et les dilemmes éthiques :</strong> dès <em>Frankenstein</em> de <strong>Mary Shelley</strong> (1818), puis dans la <strong>science-fiction</strong> moderne (Isaac Asimov et les robots, intelligence artificielle, clonage, écologie), les auteurs posent une question centrale : <em>tout ce qui est techniquement possible est-il moralement souhaitable ?</em></li>
+</ul>
+<p>Comme l’écrivait déjà Rabelais à la Renaissance : <strong>« Science sans conscience n’est que ruine de l’âme. »</strong></p>`,
+            keywords: ['Jules Verne anticipation', 'Mary Shelley Frankenstein', 'Science-fiction et robots', 'Éthique du progrès', 'Science sans conscience'],
+            memo: 'Progrès scientifique = 2 faces : Fascination (Jules Verne) vs Mise en garde éthique (Mary Shelley / science-fiction).',
+            trap: 'Ne pas confondre FANTASTIQUE (irruption du surnaturel dans le réel, ex : fantôme) et SCIENCE-FICTION (monde futuriste ou technologique reposant sur des hypothèses scientifiques) !',
+            cloze: { template: 'Contrairement au fantastique (surnaturel), la [0] repose sur des hypothèses scientifiques ou futuristes. Mary Shelley met en garde contre les dérives de la science dans [1].', answers: ['science-fiction', 'Frankenstein'] }
           }
         ]
       }
@@ -1701,22 +2023,65 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Organisation des 3 heures et réflexes gagnants',
+        title: '1. Première partie (1 h 30 / 50 pts) : Compréhension, Réécriture & Dictée',
         svg: 'epreuve_fr',
         minis: [
           {
             star: true,
-            title: 'Questions, réécriture et rédaction : gagner un maximum de points',
-            text: `<p>Pour maximiser sa note sur les 100 points de l'épreuve écrite de Français (3 heures), la méthode compte autant que les connaissances. Face au texte, commence toujours par repérer la <strong>situation d'énonciation</strong> (<em>qui parle ? à qui ? où ? quand ?</em> grâce aux pronoms et aux indices de temps et de lieu). Pour chaque question de compréhension, applique la méthode <strong>R-C-E</strong> : rédige une phrase complète, <strong>cite le texte entre guillemets</strong> avec le numéro de ligne — <em>« … » (l. X)</em> — puis explique ton idée. Pour l'<strong>analyse de l'image</strong>, présente le document (nature, auteur, date), décris les <strong>plans</strong> (gros plan = émotion, plan d'ensemble = décor) et l'<strong>angle de vue</strong> (<strong>plongée</strong> = écrase ou fragilise ; <strong>contre-plongée</strong> = grandit ou rend puissant), puis relie toujours l'image au texte.</p>
-<p>Lors de la <strong>réécriture</strong> (10 points faciles à sécuriser), surligne d'abord tous les mots touchés par la consigne sur le sujet, puis relis ta copie mot par mot en vérifiant les accords en chaîne. Enfin, pour la <strong>rédaction</strong> (40 points, 1 h 30), choisis clairement ton camp :</p>
+            title: 'Réussir les questions sur le texte et l’image (méthode C-J-I)',
+            text: `<p>La 1<sup>re</sup> partie de l’épreuve de Français dure <strong>1 h 30</strong> et vaut <strong>50 points</strong> : Compréhension &amp; compétences linguistiques (~30 pts), Réécriture (~10 pts) et Dictée (10 pts).</p>
+<p>Pour répondre parfaitement aux <strong>questions de compréhension</strong>, applique toujours la méthode <strong>« Réponse – Citation – Explication »</strong> :</p>
+<ol class="fiche-ul">
+  <li><strong>Répondre par une phrase complète</strong> en reprenant les mots de la question.</li>
+  <li><strong>Justifier en citant le texte entre guillemets</strong> (avec le numéro de ligne : <em>« … » (l. 12)</em>).</li>
+  <li><strong>Expliquer / analyser</strong> brièvement l’effet produit (ex : figure de style, temps verbal, champ lexical).</li>
+</ol>
+<p>Pour la <strong>question sur l’image</strong> (tableau, photo, affiche), décris d’abord ce que tu vois (plans, couleurs, lumière, cadrage), puis fais un <strong>lien précis avec le texte</strong> (ressemblances et différences).</p>`,
+            keywords: ['1re partie 1h30 / 50 pts', 'Phrase complète', 'Citation entre guillemets', 'Analyse de l’image'],
+            memo: 'Question de texte = 1) Réponse rédigée + 2) Citation entre guillemets (« … » l. X) + 3) Explication.',
+            trap: 'Ne jamais répondre par « Oui » ou par un mot isolé, et ne jamais oublier les guillemets quand tu cites le texte !',
+            cloze: { template: 'Pour justifier une réponse de compréhension, on cite le texte entre [0] en indiquant la ligne. La 1re partie du Brevet de Français vaut [1] points.', answers: ['guillemets', '50'] }
+          },
+          {
+            star: true,
+            title: 'Réécriture (méthode 10/10) et Dictée (relecture ciblée en 3 passes)',
+            text: `<p><strong>La réécriture (~10 pts faciles !) :</strong> on te demande de recopier un court passage en changeant le temps, le genre ou le nombre (ex : passer de « il » à « elles » et du présent à l’imparfait).</p>
 <ul class="fiche-ul">
-  <li><strong>Sujet d'imagination :</strong> fais un court brouillon (début, péripétie, fin), respecte fidèlement le <strong>système des temps</strong> et les personnages du texte, et aère ta copie en paragraphes.</li>
-  <li><strong>Sujet de réflexion :</strong> développe 1 idée par paragraphe illustrée par un <strong>exemple précis</strong> (lecture, film, Histoire), en articulant ton texte avec des <strong>connecteurs logiques</strong> variés : <em>Addition</em> (De plus, En outre), <em>Cause</em> (Car, En effet), <em>Conséquence</em> (Donc, Ainsi), <em>Opposition</em> (Cependant, Toutefois) et <em>Conclusion</em> (Enfin, En somme). Garde toujours 10 minutes finales pour la relecture orthographique.</li>
-</ul>`,
-            keywords: ['Méthode R-C-E', 'Citer entre guillemets', 'Surligner réécriture', 'Connecteurs logiques', 'Relecture 10 minutes'],
-            memo: 'Questions = « R – C – E » (Réponse + Citation + Explication) • Rédaction = « Brouillon + Paragraphes + 10 min Relecture ».',
-            trap: 'Ne JAMAIS mélanger passé et présent au hasard dans un sujet d’imagination, et ne JAMAIS rendre un bloc compact sans alinéas ni paragraphes !',
-            cloze: { template: 'Pour répondre à une question sur le texte, on utilise la méthode R-C-E : Répondre, [0] entre guillemets, et [1]. En rédaction, on garde toujours [2] minutes pour relire.', answers: ['Citer', 'Expliquer', '10'] }
+  <li><strong>Méthode anti-oubli :</strong> sur le sujet, <strong>entoure au crayon tous les mots qui vont changer</strong> (pronoms, déterminants, noms, adjectifs, verbes, participes passés), puis recopie très soigneusement sans ajouter de fautes aux mots qui ne changent pas !</li>
+</ul>
+<p><strong>La dictée (20 min / 10 pts) :</strong> garde toujours 5 minutes à la fin pour une <strong>relecture en 3 passes</strong> :</p>
+<ol class="fiche-ul">
+  <li><strong>Passe 1 (Verbes) :</strong> relis chaque verbe conjugué et vérifie son sujet + son temps.</li>
+  <li><strong>Passe 2 (Accords GN &amp; Participes) :</strong> vérifie les « s / x / e » dans chaque groupe nominal et les participes passés (être/avoir).</li>
+  <li><strong>Passe 3 (Homophones) :</strong> vérifie <em>a/à, et/est, son/sont, ce/se, ces/ses, -é/-er</em>.</li>
+</ol>`,
+            keywords: ['Réécriture entourer les changements', 'Dictée 10 points', 'Relecture en 3 passes', 'Verbes accords homophones'],
+            memo: 'Réécriture = entourer chaque mot modifié avant de recopier • Dictée = 3 passes (Verbes → Accords → Homophones).',
+            trap: 'En réécriture, une faute de copie sur un mot qui ne devait PAS changer retire aussi des points : relis mot à mot !',
+            cloze: { template: 'En réécriture, on [0] au brouillon tous les mots à modifier. En dictée, on relit en 3 passes : les [1], les accords, puis les [2].', answers: ['entoure', 'verbes', 'homophones'] }
+          }
+        ]
+      },
+      {
+        title: '2. Seconde partie (1 h 30 / 40 pts) : La Rédaction au choix',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Choisir entre sujet d’imagination et sujet de réflexion (plan & critères)',
+            text: `<p>La 2<sup>e</sup> partie dure <strong>1 h 30</strong> et vaut <strong>40 points</strong> (soit 40 % de la note de Français !). Tu choisis <strong>un seul sujet parmi deux</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>Sujet d’imagination :</strong> suite de texte, lettre, dialogue, récit à un autre point de vue. <strong>Clés du succès :</strong> respecter strictement la consigne (personnages, lieu, <strong>temps du récit</strong> — imparfait/passé simple ou présent), varier le vocabulaire, insérer des sensations/émotions et soigner la ponctuation des dialogues (retour à la ligne + tiret).</li>
+  <li><strong>Sujet de réflexion :</strong> dissertation guidée sur une question de société ou de littérature (ex : « Le progrès scientifique est-il toujours positif ? »). <strong>Clés du succès :</strong>
+    <br>1) <strong>Introduction :</strong> accroche + problématique + annonce du plan.
+    <br>2) <strong>Développement (2 ou 3 paragraphes organisés par connecteurs logiques) :</strong> 1 paragraphe = 1 <strong>argument</strong> clair + 1 <strong>exemple précis</strong> (tiré du texte, d’un livre, d’un film ou de l’actualité).
+    <br>3) <strong>Conclusion :</strong> bilan nuancé qui répond à la question.</li>
+</ul>
+<p><strong>Gestion du temps (1 h 30) :</strong> 20 min brouillon/plan → 55 min rédaction (sauter des lignes ou aérer en paragraphes !) → <strong>15 min de relecture orthographique</strong>.</p>`,
+            keywords: ['Rédaction 1h30 / 40 pts', 'Sujet d’imagination', 'Sujet de réflexion', 'Intro développement conclusion', '15 min de relecture'],
+            memo: 'Réflexion = Intro (problématique) + Paragraphes (Connecteur + Argument + Exemple précis) + Conclusion • Toujours garder 15 min pour relire !',
+            trap: 'En sujet de réflexion, ne donne pas seulement ton avis (« moi je pense que… ») : nuance toujours ton propos (avantages ET limites) avec des exemples précis !',
+            cloze: { template: 'La rédaction vaut [0] points. Dans un sujet de réflexion, chaque paragraphe contient un connecteur, un [1] et un [2] précis.', answers: ['40', 'argument', 'exemple'] }
           }
         ]
       }

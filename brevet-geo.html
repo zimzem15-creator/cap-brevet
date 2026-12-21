@@ -1146,28 +1146,60 @@ const CHAPTERS = [
         minis: [
           {
             star: true,
-            title: 'Comment s’organise une aire urbaine ?',
+            title: 'Comment s’organise une aire urbaine ? (Ville-centre, banlieue, périurbain)',
             text: `<p>Aujourd’hui, plus de <strong>85 % des Français</strong> vivent sous l’influence d’une ville. Pour décrire cette réalité, les géographes utilisent la notion d’<strong>aire urbaine</strong> (désormais appelée <strong>aire d'attraction des villes</strong> par l’INSEE). Il s’agit d’un ensemble territorial continu composé de trois espaces emboîtés :</p>
 <ul class="fiche-ul">
-  <li><strong>Le pôle urbain :</strong> il regroupe la <strong>ville-centre</strong> (qui concentre le cœur historique, les commerces, les services et de nombreux emplois) et sa <strong>banlieue</strong> (communes voisines bâties en continuité). Mais ce pôle connaît de fortes inégalités : la <strong>ségrégation socio-spatiale</strong> sépare les quartiers aisés des quartiers populaires, tandis que la <strong>gentrification</strong> (embourgeoisement des centres-villes anciens) fait grimper les prix des logements et repousse les ménages modestes en périphérie.</li>
-  <li><strong>La couronne périurbaine :</strong> c’est un espace rural de plus en plus habité par des citadins qui travaillent dans le pôle urbain.</li>
+  <li><strong>La ville-centre :</strong> cœur historique de l’agglomération, elle concentre les commerces, les services administratifs, les universités et une grande part des emplois.</li>
+  <li><strong>La banlieue :</strong> ensemble des communes urbaines bâties en continuité autour de la ville-centre (ensemble, ville-centre + banlieue forment le <strong>pôle urbain</strong>). Elle est très diverse : quartiers pavillonnaires aisés, zones commerciales ou grands ensembles HLM.</li>
+  <li><strong>La couronne périurbaine :</strong> espace rural (villages, lotissements de maisons individuelles entourés de champs) dont au moins 40 % des habitants actifs travaillent dans le pôle urbain.</li>
 </ul>
-<p>Depuis les années 1970, la <strong>périurbanisation</strong> s’accélère : de nombreuses familles s’installent en couronne périurbaine pour accéder à une maison individuelle avec jardin à un prix plus abordable. Ce phénomène entraîne un fort <strong>étalement urbain</strong> (grignotage et artificialisation des terres agricoles) et multiplie les <strong>mobilités pendulaires</strong> (trajets quotidiens domicile ⇄ travail, souvent effectués en voiture). Pour réduire les embouteillages et la pollution, les métropoles développent les <strong>transports en commun</strong> (RER, tramway, métro), le covoiturage et les pistes cyclables.</p>`,
-            keywords: ['Aire urbaine', 'Pôle urbain', 'Ville-centre banlieue', 'Couronne périurbaine', 'Étalement urbain', 'Mobilités pendulaires'],
-            memo: '3 cercles « V – B – P » : Ville-centre → Banlieue → Périurbain (reliés par les navettes pendulaires).',
-            trap: 'Ne pas confondre BANLIEUE (continue, collée à la ville-centre, souvent dense) et COURONNE PÉRIURBAINE (villages et lotissements entourés de champs, plus éloignés).',
-            cloze: { template: 'Une aire urbaine associe un [0] urbain (ville-centre + [1]) et une couronne [2], reliés par des mobilités [3].', answers: ['pôle', 'banlieue', 'périurbaine', 'pendulaires'] }
+<p>Au sein du pôle urbain, les contrastes sociaux restent marqués : la <strong>ségrégation socio-spatiale</strong> sépare les quartiers riches des quartiers populaires, tandis que la <strong>gentrification</strong> (embourgeoisement des centres-villes anciens rénovés) fait grimper les loyers et repousse les ménages modestes vers la périphérie.</p>`,
+            keywords: ['Aire urbaine 85 %', 'Pôle urbain', 'Ville-centre et banlieue', 'Couronne périurbaine', 'Ségrégation socio-spatiale', 'Gentrification'],
+            memo: '3 cercles « V – B – P » : Ville-centre → Banlieue (= Pôle urbain) → Couronne périurbaine.',
+            trap: 'Ne pas confondre BANLIEUE (bâti continu, collé à la ville-centre) et COURONNE PÉRIURBAINE (villages et lotissements entourés de champs, plus éloignés).',
+            cloze: { template: 'Une aire urbaine associe un [0] urbain (ville-centre + [1]) et une couronne [2]. L’embourgeoisement des centres anciens s’appelle la [3].', answers: ['pôle', 'banlieue', 'périurbaine', 'gentrification'] }
           },
           {
             star: true,
-            title: 'Métropolisation et domination de Paris',
-            text: `<p>La mondialisation renforce la <strong>métropolisation</strong> : les populations, les richesses, les emplois qualifiés et les fonctions de commandement (politique, finance, recherche, culture) se concentrent de plus en plus dans les plus grandes villes. Aujourd’hui, <strong>85 %</strong> des Français vivent dans une aire urbaine.</p>
-<p>En France, ce réseau urbain est marqué par une exceptionnelle domination de la capitale, appelée <strong>macrocéphalie</strong>. Avec plus de <strong>12 millions d’habitants</strong>, l’aire urbaine de <strong>Paris</strong> rassemble près d’un cinquième de la population française et produit environ <strong>30 % du PIB français</strong>. Elle est l’unique ville mondiale du pays grâce à son quartier d’affaires européen (<strong>La Défense</strong>), son nœud de lignes <strong>TGV</strong> en étoile et ses grands aéroports internationaux (comme <strong>Roissy-Charles-de-Gaulle</strong>).</p>
-<p>Derrière Paris, certaines <strong>métropoles régionales</strong> connaissent un dynamisme remarquable, en particulier au <strong>Sud et à l’Ouest</strong> (<strong>Toulouse</strong>, <strong>Bordeaux</strong>, <strong>Nantes</strong>, <strong>Montpellier</strong>, ainsi que <strong>Lyon</strong>). Elles attirent de nouveaux habitants et des entreprises grâce à l’<strong>héliotropisme</strong> (attrait du soleil et d’un cadre de vie agréable), à la <strong>littoralisation</strong> (proximité des mers et océans) et à leurs universités. En géographie, sur un croquis de synthèse, ces dynamiques se traduisent en choisissant bien les <strong>figurés cartographiques</strong> : ponctuel (métropoles), linéaire (axes TGV, flux) et de surface (aires dynamiques).</p>`,
-            keywords: ['Métropolisation', 'Paris 12 millions', 'La Défense', 'Sud et Ouest dynamiques', 'Héliotropisme'],
-            memo: 'France urbaine = Paris (n°1 géant) + croissance forte au Sud et à l’Ouest (soleil + mer = héliotropisme).',
-            trap: 'L’aire urbaine de Paris dépasse largement Paris intra-muros (2,1 M d’hab.) : avec sa banlieue et son périurbain, elle atteint 12 millions d’habitants.',
-            cloze: { template: 'La [0] renforce les grandes villes. [1] domine avec 12 millions d’habitants, mais les métropoles du Sud et de l’[2] progressent le plus vite.', answers: ['métropolisation', 'Paris', 'Ouest'] }
+            title: 'Périurbanisation, étalement urbain et mobilités pendulaires',
+            text: `<p>Depuis les années 1970, la <strong>périurbanisation</strong> s’accélère autour de toutes les grandes villes françaises. De nombreuses familles quittent les centres-villes trop chers ou trop denses pour accéder à une <strong>maison individuelle avec jardin</strong> en couronne périurbaine, rendue accessible par la démocratisation de la voiture et la construction de rocades et d’autoroutes.</p>
+<p>Ce modèle entraîne cependant de lourdes conséquences économiques et environnementales :</p>
+<ul class="fiche-ul">
+  <li><strong>L’étalement urbain :</strong> la ville grignote sans cesse les campagnes voisines, provoquant l’<strong>artificialisation des sols</strong> (disparition de terres agricoles fertiles, perte de biodiversité et risques accrus d’inondations).</li>
+  <li><strong>Les mobilités pendulaires :</strong> chaque matin et chaque soir, des millions d’actifs font l’aller-retour domicile ⇄ travail (comme un pendule), le plus souvent en voiture individuelle, ce qui crée d’importants embouteillages aux entrées de villes et de la pollution atmosphérique.</li>
+</ul>
+<p>Pour répondre à ces défis, les métropoles développent les <strong>transports en commun</strong> (RER, tramway, métro, bus en site propre), les parkings-relais, le covoiturage et les pistes cyclables.</p>`,
+            keywords: ['Périurbanisation', 'Étalement urbain', 'Artificialisation des sols', 'Mobilités pendulaires', 'Transports en commun'],
+            memo: 'Périurbanisation = envie de maison + jardin → 2 effets : Étalement urbain (champs perdus) + Mobilités pendulaires (bouchons/pollution).',
+            trap: 'La couronne périurbaine a un paysage de campagne, mais ses habitants ont un mode de vie URBAIN (travail, achats et loisirs en ville).',
+            cloze: { template: 'La [0] provoque l’[1] urbain (artificialisation des terres agricoles) et multiplie les mobilités [2] quotidiennes en voiture.', answers: ['périurbanisation', 'étalement', 'pendulaires'] }
+          }
+        ]
+      },
+      {
+        title: '2. Métropolisation, domination de Paris et attractivité régionale',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Paris, une ville mondiale qui domine le territoire (macrocéphalie)',
+            text: `<p>La mondialisation renforce la <strong>métropolisation</strong> : les populations, les richesses, les emplois qualifiés et les fonctions de commandement (politique, finance, recherche, culture) se concentrent de plus en plus dans les plus grandes villes.</p>
+<p>En France, le réseau urbain est marqué par une domination écrasante de la capitale, appelée <strong>macrocéphalie</strong>. Avec plus de <strong>12 millions d’habitants</strong> (près d’un cinquième de la population française), l’aire urbaine de <strong>Paris</strong> est cinq fois plus peuplée que la 2<sup>e</sup> métropole (<strong>Lyon</strong>) et produit à elle seule environ <strong>30 % du PIB français</strong>.</p>
+<p>Paris est l’unique <strong>ville mondiale</strong> française : elle rassemble le pouvoir politique, le 1<sup>er</sup> quartier d’affaires européen (<strong>La Défense</strong>), des universités et musées de renommée mondiale, un réseau de lignes <strong>TGV</strong> organisé en étoile autour d’elle, ainsi que le grand hub aérien international de <strong>Roissy</strong>-Charles-de-Gaulle.</p>`,
+            keywords: ['Métropolisation', 'Macrocéphalie', 'Paris 12 millions', '30 % du PIB', 'La Défense', 'Roissy TGV'],
+            memo: 'Paris = macrocéphalie : 12 M d’habitants + 30 % du PIB + La Défense + étoile TGV + Roissy.',
+            trap: 'L’aire urbaine de Paris (12 M d’hab.) dépasse largement Paris intra-muros (2,1 M d’hab.) : elle englobe toute sa banlieue et sa vaste couronne périurbaine.',
+            cloze: { template: 'La [0] renforce les grandes villes. La domination écrasante de [1] (12 M d’hab., 30 % du PIB) s’appelle la [2].', answers: ['métropolisation', 'Paris', 'macrocéphalie'] }
+          },
+          {
+            title: 'Le dynamisme des métropoles du Sud et de l’Ouest et les grands repères',
+            text: `<p>Derrière Paris, les <strong>métropoles régionales</strong> organisent et dynamisent le territoire (<strong>Lyon</strong>, Marseille, Lille, <strong>Toulouse</strong>, Bordeaux, Nantes, Montpellier, Strasbourg, Rennes). Mais toutes ne connaissent pas la même croissance : ce sont aujourd’hui les métropoles du <strong>Sud et de l’Ouest</strong> qui attirent le plus de nouveaux habitants et d’entreprises.</p>
+<p>Ce dynamisme s’explique par deux facteurs majeurs : l’<strong>héliotropisme</strong> (attirance pour le soleil et un cadre de vie agréable), la <strong>littoralisation</strong> (proximité de l’Atlantique et de la Méditerranée) et la présence d’universités et d’industries innovantes (comme l’aéronautique à Toulouse). À l’inverse, certaines villes moyennes de l’intérieur ou du Nord-Est industriel connaissent une croissance plus lente.</p>
+<p>Au Brevet, pour réussir un croquis sur la France urbaine, il faut maîtriser les <strong>5 grands fleuves</strong> (Seine, Loire, Garonne, Rhône, Rhin), les <strong>3 façades maritimes</strong> (Manche, Atlantique, Méditerranée) et bien utiliser les <strong>figurés cartographiques</strong> : ponctuel (métropoles), linéaire (axes TGV, flux) et de surface (aires dynamiques).</p>`,
+            keywords: ['Métropoles régionales', 'Sud et Ouest dynamiques', 'Héliotropisme', 'Littoralisation', '5 grands fleuves', 'Figurés cartographiques'],
+            memo: 'Croissance forte au Sud et à l’Ouest = Héliotropisme (soleil) + Littoralisation (mer) + Emplois innovants.',
+            trap: 'Sur un croquis au Brevet, ne jamais oublier le titre, la légende organisée en parties et le bon type de figuré (ponctuel pour une ville, linéaire pour un axe).',
+            cloze: { template: 'Les métropoles du Sud et de l’Ouest progressent vite grâce à l’[0] (soleil) et à la [1] (mer). Sur un croquis, une ville se représente par un figuré [2].', answers: ['héliotropisme', 'littoralisation', 'ponctuel'] }
           }
         ]
       }
@@ -1229,35 +1261,67 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Des espaces agricoles, industriels et de services mondialisés',
+        title: '1. Les espaces agricoles : entre productivisme et qualité',
         svg: 'productifs',
         minis: [
           {
             star: true,
-            title: 'Les espaces agricoles : entre productivisme et qualité',
-            text: `<p>La France demeure la <strong>première puissance agricole de l’Union européenne</strong>, soutenue depuis 1962 par la <strong>PAC</strong> (Politique Agricole Commune). Pourtant, à cause de la mécanisation et de la modernisation, l’agriculture ne représente plus qu’environ <strong>3 % des emplois</strong> français. Les espaces agricoles s’organisent aujourd’hui autour de deux grands modèles :</p>
+            title: 'L’agriculture productiviste : puissance exportatrice et limites écologiques',
+            text: `<p>La France demeure la <strong>première puissance agricole de l’Union européenne</strong>, soutenue depuis 1962 par la <strong>PAC</strong> (Politique Agricole Commune). Pourtant, en raison de la mécanisation et de la modernisation des exploitations, l’agriculture n’emploie plus qu’environ <strong>3 % des actifs</strong>.</p>
+<p>Une grande part de la production repose sur l’<strong>agriculture productiviste</strong> (ou intensive), qui vise des rendements très élevés grâce à de vastes exploitations, des machines modernes, l’usage d’engrais chimiques et une forte spécialisation régionale :</p>
 <ul class="fiche-ul">
-  <li><strong>L’agriculture productiviste (ou intensive) :</strong> elle vise des rendements très élevés grâce à de grandes exploitations, une forte mécanisation, l’usage d’engrais chimiques et une spécialisation régionale poussée. C’est le cas de la grande céréaliculture dans la <strong>Beauce</strong> ou de l’élevage intensif (porcs, volailles, lait) en <strong>Bretagne</strong>, étroitement relié à une puissante <strong>industrie agroalimentaire</strong> tournée vers l’exportation. Mais ce modèle pose de sérieux problèmes environnementaux : pollution des nappes phréatiques par les <strong>nitrates</strong>, prolifération d’<strong>algues vertes</strong> sur les plages bretonnes et recul de la biodiversité.</li>
-  <li><strong>L’agriculture de qualité et durable :</strong> face aux attentes des consommateurs, de plus en plus d’agriculteurs se tournent vers l’agriculture biologique (<strong>Bio</strong>), les <strong>circuits courts</strong> (vente directe du producteur au consommateur sur les marchés ou à la ferme) et les labels officiels de qualité comme les <strong>AOP/AOC</strong> (vignobles de Champagne et de Bordeaux, fromages de montagne), qui valorisent les terroirs et créent une forte valeur ajoutée.</li>
-</ul>`,
-            keywords: ['1re agriculture UE', 'PAC', 'Agriculture productiviste Beauce Bretagne', 'Agriculture Bio et AOP'],
-            memo: 'Agriculture = 2 modèles : Productiviste (Beauce/Bretagne) + Qualité (Vignobles/Bio/AOP).',
+  <li>La grande céréaliculture (blé, maïs) dans les plaines fertiles du Bassin parisien, comme la <strong>Beauce</strong>.</li>
+  <li>L’élevage intensif (porcs, volailles, lait) en <strong>Bretagne</strong>, relié à une puissante <strong>industrie agroalimentaire</strong> tournée vers l’exportation mondiale.</li>
+</ul>
+<p>Mais ce modèle intensif pose de graves problèmes environnementaux : pollution des nappes phréatiques par les <strong>nitrates</strong> et pesticides, marées d’<strong>algues vertes</strong> sur les plages bretonnes et recul de la biodiversité.</p>`,
+            keywords: ['1re puissance agricole UE', 'PAC', '3 % des emplois', 'Agriculture productiviste', 'Beauce et Bretagne', 'Nitrates et algues vertes'],
+            memo: 'Agriculture productiviste = Beauce (blé) + Bretagne (élevage/agroalimentaire) → forts rendements mais pollution (nitrates/algues vertes).',
             trap: 'La France est une grande puissance agricole même si très peu de Français sont agriculteurs (~3 %) : c’est grâce à la mécanisation et aux rendements élevés.',
-            cloze: { template: 'Première puissance agricole de l’UE, la France associe agriculture [0] (Beauce, Bretagne) et agriculture de [1] (Bio, labels [2]).', answers: ['productiviste', 'qualité', 'AOP'] }
+            cloze: { template: 'Soutenue par la [0], l’agriculture [1] (ex : Beauce, Bretagne) assure de forts rendements mais entraîne une pollution aux [2].', answers: ['PAC', 'productiviste', 'nitrates'] }
           },
           {
             star: true,
-            title: 'Industries (reconversion vs technopôles) et tertiarisation',
-            text: `<p>Depuis les années 1970, les espaces industriels français connaissent une profonde <strong>mutation</strong> liée à la mondialisation et à la concurrence des pays à bas coûts de main-d’œuvre :</p>
+            title: 'L’essor de l’agriculture de qualité, durable et des circuits courts',
+            text: `<p>Face aux crises environnementales et aux nouvelles attentes des consommateurs (santé, goût, traçabilité), un second modèle progresse fortement en France : l’<strong>agriculture de qualité</strong> et durable, qui mise sur la valeur ajoutée et le terroir plutôt que sur les volumes massifs.</p>
 <ul class="fiche-ul">
-  <li><strong>Désindustrialisation et reconversion :</strong> les anciennes régions minières, textiles et sidérurgiques du <strong>Nord</strong> et de la <strong>Lorraine</strong> ont subi de nombreuses fermetures d’usines et <strong>délocalisations</strong>. Aujourd’hui, ces territoires mènent une difficile <strong>reconversion</strong> vers les services, la logistique ou la culture (ex : le Louvre-Lens).</li>
-  <li><strong>Industries de pointe et façades maritimes :</strong> les activités innovantes se concentrent dans les <strong>technopôles</strong>, qui associent entreprises de haute technologie, universités et centres de recherche (comme <strong>Paris-Saclay</strong> ou <strong>Toulouse</strong> avec l’aéronautique d’<strong>Airbus</strong>), ainsi que dans les <strong>ZIP</strong> (Zones Industrialo-Portuaires) ouvertes sur le monde comme <strong>Le Havre</strong> ou <strong>Marseille-Fos</strong>.</li>
-</ul>
-<p>Parallèlement, l’économie française est massivement dominée par la <strong>tertiarisation</strong> : le secteur tertiaire (les services) concentre aujourd’hui plus de <strong>75 % des emplois</strong>. Il s’appuie sur la finance et les sièges sociaux (quartier d’affaires de <strong>La Défense</strong>), le commerce, l’économie du <strong>numérique</strong> (start-ups, recherche) et surtout le <strong>tourisme</strong> : grâce à la diversité de ses paysages et de son patrimoine (<strong>Paris</strong>, <strong>littoraux</strong>, <strong>Alpes</strong>), la France est la <strong>première destination touristique mondiale</strong>.</p>`,
-            keywords: ['Reconversion Nord Lorraine', 'Technopôles Airbus Toulouse', 'ZIP Le Havre', 'Tertiarisation 75 %', '1re destination touristique'],
-            memo: 'Industrie : Nord-Est se reconvertit, Sud-Ouest innove (Airbus). Services : 75 % des emplois + n°1 mondial du tourisme.',
-            trap: 'Ne pas confondre TECHNOPÔLE (avec accent circonflexe : parc d’activités de haute technologie + universités) et MÉTROPOLE (grande ville).',
-            cloze: { template: 'L’industrie de pointe se concentre dans les [0] (comme Airbus à [1]). Aujourd’hui, [2] % des emplois sont dans les services et le [3].', answers: ['technopôles', 'Toulouse', '75', 'tourisme'] }
+  <li><strong>Les labels officiels (AOP/AOC) :</strong> ils garantissent qu’un produit a été fabriqué dans un terroir précis selon un savoir-faire traditionnel. C’est la force des grands vignobles exportateurs (Champagne, Bordeaux, Bourgogne) et des fromages de montagne (Comté, Roquefort).</li>
+  <li><strong>L’agriculture biologique (Bio) et les circuits courts :</strong> en supprimant les pesticides chimiques de synthèse et en vendant directement du producteur au consommateur (marchés, vente à la ferme, AMAP), les agriculteurs préservent les sols, limitent les transports et améliorent leurs revenus.</li>
+</ul>`,
+            keywords: ['Agriculture de qualité', 'Labels AOP/AOC', 'Vignobles', 'Agriculture biologique', 'Circuits courts'],
+            memo: 'Agriculture française = 2 modèles qui coexistent : Productiviste (volumes) + Qualité (AOP/AOC, Bio, circuits courts).',
+            trap: 'L’agriculture de qualité (vignobles de Champagne ou Bordeaux) est aussi un pilier majeur des EXPORTATIONS françaises dans le monde !',
+            cloze: { template: 'L’agriculture de [0] valorise les terroirs grâce aux labels [1], à l’agriculture biologique et aux [2] courts.', answers: ['qualité', 'AOP/AOC', 'circuits'] }
+          }
+        ]
+      },
+      {
+        title: '2. Espaces industriels en mutation et domination des services',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Industries : reconversion des anciens bassins, technopôles et ZIP',
+            text: `<p>Depuis les années 1970, les espaces industriels français subissent une profonde mutation liée à la mondialisation et à la concurrence des pays à bas coûts de main-d’œuvre :</p>
+<ul class="fiche-ul">
+  <li><strong>Désindustrialisation et reconversion :</strong> les anciennes régions minières, textiles et sidérurgiques du <strong>Nord</strong> et de la <strong>Lorraine</strong> ont souffert de fermetures d’usines et de <strong>délocalisations</strong>. Elles mènent aujourd’hui une difficile <strong>reconversion</strong> vers les services, la logistique ou la culture (ex : Louvre-Lens, Centre Pompidou-Metz).</li>
+  <li><strong>Industries de pointe et technopôles :</strong> les secteurs innovants (aéronautique, spatial, numérique, pharmacie) se concentrent dans les <strong>technopôles</strong> associant entreprises, universités et laboratoires de recherche, comme <strong>Paris-Saclay</strong> ou <strong>Aerospace Valley</strong> à <strong>Toulouse</strong> (siège d’<strong>Airbus</strong>).</li>
+  <li><strong>Façades maritimes (ZIP) :</strong> pour importer matières premières et exporter des marchandises par porte-conteneurs, l’industrie s’appuie sur les grandes <strong>ZIP</strong> (Zones Industrialo-Portuaires) comme <strong>Le Havre</strong> (1<sup>er</sup> port français à conteneurs) et <strong>Marseille-Fos</strong>.</li>
+</ul>`,
+            keywords: ['Désindustrialisation', 'Reconversion Nord Lorraine', 'Technopôles Toulouse Paris-Saclay', 'Airbus', 'ZIP Le Havre Marseille-Fos'],
+            memo: 'Industrie française : Nord-Est se reconvertit • Sud/Ouest & Paris innovent (technopôles) • Littoraux échangent (ZIP).',
+            trap: 'Ne pas confondre TECHNOPÔLE (parc d’activités de haute technologie + universités) et MÉTROPOLE (grande ville).',
+            cloze: { template: 'Le Nord et la Lorraine mènent une [0], tandis que l’industrie de pointe se concentre dans les [1] (Airbus à Toulouse) et les [2] portuaires (Le Havre).', answers: ['reconversion', 'technopôles', 'ZIP'] }
+          },
+          {
+            star: true,
+            title: 'Tertiarisation de l’économie et 1re destination touristique mondiale',
+            text: `<p>L’économie française est aujourd’hui massivement dominée par la <strong>tertiarisation</strong> : le secteur tertiaire (les services) concentre plus de <strong>75 % des emplois</strong>. Il rassemble des activités très variées : commerces, santé, enseignement, transports, banques, assurances, recherche et économie du numérique.</p>
+<p>Les services supérieurs (sièges sociaux de grandes entreprises, finance internationale) se concentrent dans les grandes métropoles, en particulier dans le quartier d’affaires de <strong>La Défense</strong> à Paris (1<sup>er</sup> d’Europe).</p>
+<p>Enfin, le <strong>tourisme</strong> est un moteur économique essentiel : avec environ 90 à 100 millions de visiteurs étrangers par an, la France est la <strong>première destination touristique mondiale</strong>. Elle le doit à la diversité exceptionnelle de ses espaces : tourisme culturel et urbain (<strong>Paris</strong>, châteaux, patrimoine UNESCO), tourisme balnéaire sur les littoraux (Côte d’Azur, Atlantique), tourisme de montagne (<strong>Alpes</strong>, Pyrénées) et gastronomie.</p>`,
+            keywords: ['Tertiarisation 75 %', 'La Défense', 'Première destination touristique mondiale', 'Paris littoraux Alpes'],
+            memo: 'Tertiaire = 75 % des emplois + La Défense (finance) + France 1re destination touristique mondiale.',
+            trap: 'Le tourisme crée des centaines de milliers d’emplois, mais il peut aussi provoquer des nuisances (bétonisation des littoraux, hausse des loyers, surtourisme saisonnier).',
+            cloze: { template: 'La [0] fait que plus de [1] % des emplois sont dans les services. Grâce à Paris, ses littoraux et ses montagnes, la France est la [2] destination touristique mondiale.', answers: ['tertiarisation', '75', 'première'] }
           }
         ]
       }
@@ -1316,33 +1380,65 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Contraintes et atouts des espaces de faible densité',
+        title: '1. Les espaces de faible densité : contraintes et déprise rurale',
         svg: 'faible_densite',
         minis: [
           {
             star: true,
-            title: 'Déprise rurale et « diagonale des faibles densités »',
-            text: `<p>En France, les <strong>espaces de faible densité</strong> (moins de <strong>30 habitants par km²</strong>) occupent encore une large part du territoire national. Ils se concentrent principalement dans les zones de hautes montagnes (Alpes du Sud, Pyrénées) et surtout le long d’une vaste bande orientée du Nord-Est au Sud-Ouest : la <strong>diagonale des faibles densités</strong>, qui s’étend des <strong>Ardennes</strong> jusqu’aux <strong>Pyrénées</strong> en passant par le <strong>Massif central</strong> (départements très peu peuplés comme la <strong>Lozère</strong> ou la <strong>Creuse</strong>).</p>
-<p>Longtemps frappés par l’exode rural vers les grandes villes, beaucoup de ces territoires connaissent une situation de <strong>déprise rurale</strong> : la population y diminue et vieillit, ce qui entraîne la fermeture progressive des services publics et privés de proximité (écoles, bureaux de poste, petits commerces de village).</p>
-<p>Cet éloignement des grandes métropoles accentue le sentiment d’<strong>isolement</strong> et d’abandon des habitants. Ils sont souvent confrontés à des <strong>déserts médicaux</strong> (manque de médecins généralistes et d’hôpitaux à proximité), à une forte dépendance à la voiture individuelle faute de transports en commun, ainsi qu’à des <strong>fractures numériques</strong> (zones blanches mal couvertes par la téléphonie mobile ou la fibre optique).</p>`,
-            keywords: ['Moins de 30 hab/km²', 'Diagonale des faibles densités', 'Déprise rurale', 'Déserts médicaux'],
-            memo: 'Faible densité = &lt; 30 hab./km² = Diagonale (Ardennes → Pyrénées) → Déprise + Déserts médicaux.',
-            trap: 'On ne dit plus « diagonale du vide » (expression péjorative) : au Brevet, utilise le terme officiel « diagonale des faibles densités » !',
-            cloze: { template: 'Les espaces de faible densité comptent moins de [0] hab./km². La [1] rurale y provoque des [2] médicaux et la fermeture de services.', answers: ['30', 'déprise', 'déserts'] }
+            title: 'Où se situent les espaces de faible densité ? (Diagonale et montagnes)',
+            text: `<p>En géographie, un <strong>espace de faible densité</strong> compte <strong>moins de 30 habitants par km²</strong>. Ces territoires couvrent encore près de 40 % de la superficie de la France métropolitaine, mais ne regroupent qu’environ 6 % de la population nationale.</p>
+<p>Ils se localisent principalement dans deux grands ensembles :</p>
+<ul class="fiche-ul">
+  <li><strong>La diagonale des faibles densités :</strong> vaste bande orientée du Nord-Est au Sud-Ouest, qui s’étend des <strong>Ardennes</strong> jusqu’aux <strong>Pyrénées</strong> en passant par le <strong>Massif central</strong> (départements très peu peuplés comme la <strong>Lozère</strong> ou la <strong>Creuse</strong>, autour de 15 à 20 hab./km²).</li>
+  <li><strong>Les espaces de haute montagne et reliefs isolés :</strong> parties élevées des <strong>Alpes</strong>, des <strong>Pyrénées</strong>, du <strong>Jura</strong>, des <strong>Vosges</strong> ou de l’intérieur de la Corse, où la pente et le climat rigoureux limitent historiquement le peuplement.</li>
+</ul>`,
+            keywords: ['Moins de 30 hab/km²', 'Diagonale des faibles densités', 'Ardennes Massif central Pyrénées', 'Lozère et Creuse'],
+            memo: 'Faible densité = < 30 hab./km² = Diagonale des faibles densités (Ardennes → Massif central → Pyrénées).',
+            trap: 'On ne dit plus « diagonale du vide » (expression péjorative et fausse) : au Brevet, utilise toujours le terme officiel « diagonale des faibles densités » !',
+            cloze: { template: 'Un espace de faible densité compte moins de [0] hab./km². En France, ils forment la [1] des faibles densités, des Ardennes aux Pyrénées via le [2].', answers: ['30', 'diagonale', 'Massif central'] }
           },
           {
             star: true,
-            title: 'Des espaces qui se réinventent : tourisme, nature et néoruraux',
-            text: `<p>Pourtant, les espaces de faible densité ne sont pas tous en déclin : beaucoup disposent d’atouts majeurs (calme, paysages préservés, patrimoine, prix de l’immobilier accessibles) qui leur permettent de se réinventer autour de trois dynamiques :</p>
+            title: 'Déprise rurale, déserts médicaux et fracture numérique',
+            text: `<p>Longtemps frappés par l’<strong>exode rural</strong> (départ des habitants vers les villes aux XIX<sup>e</sup> et XX<sup>e</sup> siècles), de nombreux territoires de faible densité subissent encore une situation de <strong>déprise rurale</strong> : la population y diminue et vieillit, ce qui entraîne la fermeture progressive des services publics et privés de proximité (écoles de village, bureaux de poste, petits commerces).</p>
+<p>Cet éloignement des grandes métropoles et des grands axes de transport crée plusieurs difficultés majeures au quotidien :</p>
 <ul class="fiche-ul">
-  <li><strong>Le dynamisme touristique :</strong> les montagnes (<strong>Alpes</strong>, <strong>Pyrénées</strong>) attirent chaque hiver des millions de vacanciers grâce aux stations de <strong>sports d'hiver</strong>, tandis que les campagnes valorisent le <strong>tourisme vert</strong> (randonnée, gîtes ruraux, gastronomie, patrimoine historique), créant de nombreux emplois, même s’ils restent souvent saisonniers.</li>
-  <li><strong>La protection et la valorisation de la nature :</strong> pour préserver une biodiversité exceptionnelle tout en soutenant l’économie locale, l’État et les régions ont créé des <strong>Parcs nationaux</strong> très protégés (comme la <strong>Vanoise</strong> ou les <strong>Cévennes</strong>) et des <strong>Parcs naturels régionaux (PNR)</strong> qui concilient activités humaines durables et sauvegarde des paysages.</li>
-  <li><strong>L’arrivée de nouveaux habitants :</strong> de plus en plus de <strong>néoruraux</strong> (retraités, familles en quête d’espace, télétravailleurs) quittent les métropoles pour s’installer à la campagne. Si cette arrivée redynamise les villages, elle peut aussi provoquer des <strong>conflits d'usage</strong> — c’est-à-dire des oppositions sur l’utilisation d’un même espace — par exemple autour des bruits ou odeurs d’exploitations agricoles, du partage de l’eau ou de l’installation d’éoliennes.</li>
+  <li><strong>Les déserts médicaux :</strong> manque de médecins généralistes, de spécialistes et d’hôpitaux à proximité, obligeant les habitants à effectuer de longs trajets pour se soigner.</li>
+  <li><strong>La dépendance à la voiture :</strong> faute de transports en commun fréquents, la voiture individuelle est indispensable pour travailler, faire ses courses ou aller au lycée.</li>
+  <li><strong>Les fractures numériques :</strong> certaines campagnes ou vallées de montagne restent en <strong>zones blanches</strong> (mauvaise couverture mobile ou accès tardif à la fibre optique), ce qui freine l’installation d’entreprises.</li>
 </ul>`,
-            keywords: ['Tourisme vert', 'Parcs nationaux et PNR', 'Néoruraux', 'Agriculture de qualité', 'Conflits d’usage'],
-            memo: '3 atouts des faibles densités : Nature (Parcs) + Tourisme (vert/ski) + Néoruraux (cadre de vie).',
-            trap: 'Les espaces de faible densité ne sont PAS tous en déclin : les Alpes ou certains espaces ruraux proches du Sud gagnent des habitants grâce au tourisme et aux néoruraux.',
-            cloze: { template: 'Ces espaces valorisent la nature via les [0] naturels et le tourisme [1], et attirent des [2] cherchant un meilleur cadre de vie.', answers: ['Parcs', 'vert', 'néoruraux'] }
+            keywords: ['Exode rural', 'Déprise rurale', 'Déserts médicaux', 'Fractures numériques zones blanches'],
+            memo: 'Difficultés des faibles densités : Déprise rurale → fermeture de services → Déserts médicaux + Zones blanches.',
+            trap: 'Les espaces de faible densité ne sont PAS tous en déclin : certains gagnent des habitants grâce au tourisme, au télétravail ou à leur proximité avec le Sud.',
+            cloze: { template: 'L’exode rural a provoqué la [0] rurale : fermeture de services, apparition de [1] médicaux et [2] numériques (zones blanches).', answers: ['déprise', 'déserts', 'fractures'] }
+          }
+        ]
+      },
+      {
+        title: '2. Des territoires qui se réinventent : nature, tourisme et néoruraux',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Tourisme vert, sports d’hiver et protection de la nature (Parcs)',
+            text: `<p>Loin d’être condamnés, les espaces de faible densité disposent d’atouts précieux : grands espaces, paysages préservés, patrimoine historique et calme. Ils s’appuient sur deux leviers majeurs :</p>
+<ul class="fiche-ul">
+  <li><strong>Le dynamisme touristique :</strong> les montagnes (<strong>Alpes</strong>, <strong>Pyrénées</strong>) accueillent chaque hiver des millions de vacanciers grâce aux stations de <strong>sports d'hiver</strong> (qui doivent toutefois s’adapter au réchauffement climatique en développant le tourisme d’été), tandis que les campagnes valorisent le <strong>tourisme vert</strong> (randonnée, vélo, gîtes, gastronomie), source d’emplois souvent saisonniers.</li>
+  <li><strong>La protection de la biodiversité :</strong> l’État crée des <strong>Parcs nationaux</strong> à protection stricte (comme la <strong>Vanoise</strong> dans les Alpes ou les <strong>Cévennes</strong> dans le Massif central) et les régions soutiennent des <strong>Parcs naturels régionaux (PNR)</strong> qui concilient sauvegarde des paysages, agriculture de qualité (AOP/Bio) et tourisme durable.</li>
+</ul>`,
+            keywords: ['Tourisme vert', 'Sports d’hiver Alpes', 'Parcs nationaux Vanoise Cévennes', 'PNR', 'Agriculture de qualité'],
+            memo: 'Atouts nature : Tourisme (vert + ski) + Parcs (nationaux = protection stricte ; PNR = protection + développement local).',
+            trap: 'Ne pas confondre Parc national (très réglementé, géré par l’État) et Parc naturel régional (PNR, territoire habité misant sur le développement durable).',
+            cloze: { template: 'Les espaces peu denses valorisent le tourisme [0] et la nature grâce aux [1] nationaux (Vanoise, Cévennes) et aux [2] (Parcs naturels régionaux).', answers: ['vert', 'Parcs', 'PNR'] }
+          },
+          {
+            title: 'L’arrivée des néoruraux et les conflits d’usage',
+            text: `<p>Depuis une vingtaine d’années — et encore plus avec le développement du télétravail et de la <strong>fibre optique</strong> —, certaines campagnes retrouvent une croissance démographique grâce à l’installation de <strong>néoruraux</strong>. Ces anciens citadins (retraités, jeunes familles, télétravailleurs) recherchent un meilleur cadre de vie, la nature et des logements beaucoup moins chers que dans les métropoles.</p>
+<p>Si l’arrivée de ces nouveaux habitants permet de rouvrir des classes, de soutenir les commerces locaux et de dynamiser la vie associative, elle peut aussi faire naître des <strong>conflits d'usage</strong> — c’est-à-dire des oppositions entre acteurs (agriculteurs, néoruraux, écologistes, touristes) sur l’utilisation d’un même espace. Par exemple : tensions autour des bruits ou odeurs d’exploitations agricoles, débats sur le partage de l’eau, ou opposition à l’installation d’éoliennes et d’antennes.</p>`,
+            keywords: ['Néoruraux', 'Télétravail et fibre', 'Cadre de vie', 'Conflits d’usage'],
+            memo: 'Néoruraux = anciens citadins venus vivre à la campagne → redynamisent les villages, mais parfois conflits d’usage.',
+            trap: 'Un « conflit d’usage » n’est pas une guerre : c’est un désaccord entre différents usagers (agriculteurs, habitants, touristes) sur la façon d’utiliser un territoire.',
+            cloze: { template: 'L’arrivée de [0] (anciens citadins) redynamise certains villages, mais peut aussi provoquer des [1] d’usage avec les agriculteurs ou autour des éoliennes.', answers: ['néoruraux', 'conflits'] }
           }
         ]
       }
@@ -1402,38 +1498,69 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Acteurs, moyens et enjeux de l’aménagement',
+        title: '1. Pourquoi aménager le territoire et qui décide ?',
         svg: 'amenagement',
         minis: [
           {
             star: true,
-            title: 'Pourquoi aménager et qui décide ? (Acteurs et décentralisation)',
-            text: `<p>L’<strong>aménagement du territoire</strong> désigne l’ensemble des actions publiques et privées menées pour organiser et équiper le territoire français. Il répond à un <strong>double objectif</strong> : d’une part, <strong>réduire les inégalités</strong> entre les régions en désenclavant les territoires isolés (équité territoriale) ; d’autre part, <strong>accroître la compétitivité</strong> de la France et de ses métropoles dans la mondialisation.</p>
-<p>Depuis les lois de <strong>décentralisation (1982)</strong>, l’<strong>État</strong> n’est plus le seul à décider. Il fixe les grandes orientations nationales et finance les grands chantiers stratégiques, mais partage désormais ses compétences avec les <strong>collectivités territoriales</strong> élues par les citoyens :</p>
+            title: 'Le double objectif de l’aménagement : réduire les inégalités et rester compétitif',
+            text: `<p>L’<strong>aménagement du territoire</strong> désigne l’ensemble des actions publiques et privées menées pour organiser, équiper et transformer le territoire français. Parce que la mondialisation creuse les écarts entre les grandes métropoles dynamiques et les espaces ruraux ou anciens bassins industriels en difficulté, l’aménagement répond à un <strong>double objectif</strong> :</p>
 <ul class="fiche-ul">
-  <li>Les <strong>communes</strong> (et intercommunalités) gèrent l’urbanisme local, les écoles primaires et les équipements de proximité.</li>
-  <li>Les <strong>départements</strong> s’occupent des collèges, des routes départementales et de l’action sociale.</li>
-  <li>Les <strong>régions</strong> ont en charge les lycées, les trains régionaux (<strong>TER</strong>), le développement économique et l’aménagement régional.</li>
-</ul>
-<p>D’autres acteurs interviennent également : l’<strong>Union européenne</strong> cofinance les projets des régions en difficulté grâce au fonds <strong>FEDER</strong>, les <strong>entreprises privées</strong> participent à la construction d’infrastructures (via des partenariats public-privé), et les <strong>citoyens</strong> s’expriment à travers des débats publics et des associations.</p>`,
-            keywords: ['Aménagement du territoire', 'Réduire les inégalités', 'Décentralisation 1982', 'Communes départements régions', 'UE fonds FEDER'],
-            memo: '4 acteurs de l’aménagement « É-C-U-E » : État, Collectivités, UE (FEDER), Entreprises. (Commune = écoles, Département = collèges, Région = lycées/TER).',
-            trap: 'Depuis les lois de décentralisation de 1982, l’État ne décide plus seul : un projet comme une LGV ou un écoquartier est presque toujours cofinancé par plusieurs acteurs.',
-            cloze: { template: 'Aménager le territoire vise à réduire les [0] et renforcer l’[1]. Les projets sont cofinancés par l’État, les collectivités et l’UE via le fonds [2].', answers: ['inégalités', 'attractivité', 'FEDER'] }
+  <li><strong>Réduire les inégalités territoriales (solidarité) :</strong> il s’agit de <strong>désenclaver</strong> les espaces isolés (routes, trains, fibre optique), d’y maintenir les services publics et de rénover les quartiers urbains défavorisés pour offrir les mêmes chances à tous les citoyens.</li>
+  <li><strong>Renforcer l’attractivité et la compétitivité :</strong> il faut équiper les grandes métropoles, les ports et les axes de transport rapides afin d’attirer les entreprises, les chercheurs et les touristes à l’échelle européenne et mondiale.</li>
+</ul>`,
+            keywords: ['Aménagement du territoire', 'Réduire les inégalités', 'Désenclaver', 'Compétitivité et attractivité'],
+            memo: 'Aménager = 2 objectifs : Solidarité (réduire les inégalités, désenclaver) + Compétitivité (attirer entreprises et emplois).',
+            trap: 'Aménager ne consiste pas seulement à construire des routes ou des immeubles : c’est aussi déployer la fibre optique, créer un parc naturel ou rénover un quartier.',
+            cloze: { template: 'L’[0] du territoire vise un double objectif : réduire les [1] en désenclavant les territoires isolés, et renforcer la [2] dans la mondialisation.', answers: ['aménagement', 'inégalités', 'compétitivité'] }
           },
           {
             star: true,
-            title: 'Grands projets, solidarité urbaine et conflits d’usage',
-            text: `<p>Pour répondre à son double objectif, l’aménagement du territoire français combine des projets d’envergure internationale et des actions de solidarité locale :</p>
+            title: 'Les acteurs de l’aménagement et la décentralisation (1982)',
+            text: `<p>Depuis les lois de <strong>décentralisation</strong> de 1982, l’<strong>État</strong> n’est plus le seul à décider depuis Paris. Un projet d’aménagement associe désormais quatre grands types d’acteurs :</p>
 <ul class="fiche-ul">
-  <li><strong>Transports et compétitivité :</strong> la France investit dans son réseau de lignes à grande vitesse (<strong>LGV</strong>), construit le <strong>Grand Paris Express</strong> (200 km de métro automatique en rocade autour de la capitale pour relier les banlieues entre elles) et soutient des <strong>pôles de compétitivité</strong> innovants comme <strong>Aerospace Valley</strong> à Toulouse.</li>
-  <li><strong>Réduire les fractures territoriales et sociales :</strong> dans les campagnes, l’État déploie la <strong>fibre optique</strong> et ouvre des <strong>Maisons France Services</strong> pour maintenir l’accès aux démarches administratives. Dans les villes, la politique de la ville rénove les <strong>QPV</strong> (Quartiers Prioritaires de la politique de la Ville) et encourage la création d’<strong>écoquartiers</strong> (comme <strong>Confluence</strong> à Lyon ou <strong>Euroméditerranée</strong> à Marseille) qui associent <strong>développement durable</strong> (transports doux, bâtiments économes en énergie) et <strong>mixité sociale</strong>.</li>
+  <li><strong>L’État :</strong> il fixe les grandes orientations nationales, vote les lois et finance les grands chantiers stratégiques (autoroutes, LGV, politique de la ville).</li>
+  <li><strong>Les collectivités territoriales élues :</strong> les <strong>communes</strong> (et intercommunalités) gèrent l’urbanisme et les écoles primaires ; les <strong>départements</strong> gèrent les collèges, les routes départementales et l’action sociale ; les <strong>régions</strong> gèrent les lycées, les trains régionaux (<strong>TER</strong>) et le développement économique.</li>
+  <li><strong>L’Union européenne :</strong> elle cofinance les projets des régions en difficulté grâce au fonds <strong>FEDER</strong>.</li>
+  <li><strong>Les entreprises privées et les citoyens :</strong> les entreprises construisent et financent parfois les ouvrages (partenariats public-privé), tandis que les citoyens participent aux débats publics et s’expriment via des associations.</li>
+</ul>`,
+            keywords: ['Décentralisation 1982', 'État', 'Collectivités territoriales', 'Communes départements régions', 'Union européenne FEDER'],
+            memo: '4 acteurs « É-C-U-E » : État, Collectivités (Commune = écoles, Département = collèges, Région = lycées/TER), UE (FEDER), Entreprises.',
+            trap: 'Un grand projet (LGV, écoquartier, fibre) n’est presque jamais payé par un seul acteur : il est cofinancé par l’État, les collectivités et souvent l’UE (FEDER).',
+            cloze: { template: 'Depuis la [0] (1982), l’État partage l’aménagement avec les [1] territoriales (communes, départements, régions) et l’Union européenne via le fonds [2].', answers: ['décentralisation', 'collectivités', 'FEDER'] }
+          }
+        ]
+      },
+      {
+        title: '2. Grands projets, solidarité et débats autour de l’aménagement',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Transports (LGV, Grand Paris), numérique et solidarité urbaine (QPV, écoquartiers)',
+            text: `<p>L’aménagement du territoire se traduit par des réalisations concrètes à toutes les échelles :</p>
+<ul class="fiche-ul">
+  <li><strong>Transports et innovation :</strong> construction de Lignes à Grande Vitesse (<strong>LGV</strong> Est, Tours-Bordeaux) pour rapprocher les métropoles, chantier du <strong>Grand Paris Express</strong> (200 km de métro automatique en rocade pour relier les banlieues parisiennes entre elles sans passer par le centre), et soutien aux <strong>pôles de compétitivité</strong> innovants (ex : <strong>Aerospace Valley</strong> à Toulouse).</li>
+  <li><strong>Désenclavement rural :</strong> déploiement national de la <strong>fibre optique</strong> contre les zones blanches et ouverture de <strong>Maisons France Services</strong> pour regrouper les démarches administratives (impôts, santé, CAF, retraite) dans les petites communes.</li>
+  <li><strong>Villes durables et solidaires :</strong> rénovation des <strong>QPV</strong> (Quartiers Prioritaires de la politique de la Ville) et aménagement d’<strong>écoquartiers</strong> (comme <strong>Confluence</strong> à Lyon ou <strong>Euroméditerranée</strong> à Marseille), qui reconvertissent d’anciennes friches en conciliant <strong>développement durable</strong> (tramway, bâtiments basse consommation) et <strong>mixité sociale</strong>.</li>
+</ul>`,
+            keywords: ['LGV', 'Grand Paris Express', 'Pôles de compétitivité', 'Fibre optique Maisons France Services', 'QPV et écoquartiers Confluence'],
+            memo: 'Exemples béton Brevet : LGV / Grand Paris Express (transports) • Fibre / France Services (campagnes) • Confluence / QPV (villes).',
+            trap: 'Un écoquartier ne se limite pas à planter des arbres : il doit combiner les 3 piliers du développement durable (économie, écologie et mixité sociale).',
+            cloze: { template: 'Pour désenclaver les campagnes, on déploie la [0] optique et les Maisons France Services. En ville, on rénove les [1] et on crée des [2] durables comme Confluence à Lyon.', answers: ['fibre', 'QPV', 'écoquartiers'] }
+          },
+          {
+            title: 'Les limites de l’aménagement : effet tunnel et conflits d’usage',
+            text: `<p>Les grands projets d’aménagement ne font pas toujours l’unanimité et révèlent parfois des <strong>limites</strong> importantes :</p>
+<ul class="fiche-ul">
+  <li><strong>L’« effet tunnel » des LGV :</strong> si une Ligne à Grande Vitesse relie très rapidement deux grandes métropoles (ex : Paris–Bordeaux en 2 heures), elle traverse sans s’arrêter les villes moyennes et campagnes intermédiaires, qui peuvent se sentir encore plus isolées.</li>
+  <li><strong>Les conflits d’usage et débats écologiques :</strong> de nombreux grands chantiers (autoroutes, nouvelles lignes LGV, aéroports, zones commerciales) déclenchent une forte opposition de riverains et d’associations écologistes, qui dénoncent leur coût public élevé, les nuisances sonores et la destruction de terres agricoles ou d’espaces naturels.</li>
 </ul>
-<p>Cependant, ces aménagements soulèvent des <strong>limites et des débats</strong> : les nouvelles <strong>LGV</strong> peuvent créer un <strong>effet tunnel</strong> en reliant très vite deux grandes métropoles tout en isolant les villes moyennes traversées sans arrêt. De plus, de nombreux grands projets (autoroutes, aéroports, lignes ferroviaires) déclenchent des <strong>conflits d'usage</strong> avec des riverains et associations écologistes qui dénoncent la pollution ou la destruction de terres agricoles.</p>`,
-            keywords: ['LGV effet tunnel', 'Grand Paris Express', 'Pôles de compétitivité', 'QPV et écoquartiers', 'Fibre optique', 'Conflits d’usage'],
-            memo: 'Exemples béton Brevet : LGV / Grand Paris Express (transports) + Fibre / France Services (campagnes) + Confluence / QPV (villes).',
-            trap: 'Un grand aménagement (ex : LGV) ne profite pas toujours à tout le monde : il relie vite deux métropoles mais peut renforcer l’« effet tunnel » pour les villes moyennes non desservies, et déclencher des conflits environnementaux.',
-            cloze: { template: 'Pour réduire les fractures, on déploie la [0] optique et les Maisons France Services, et on rénove les [1] en ville. Mais les LGV peuvent créer un effet [2].', answers: ['fibre', 'QPV', 'tunnel'] }
+<p>Aujourd’hui, tout grand projet doit donc passer par des phases de concertation publique et intégrer davantage la sobriété foncière et la transition écologique.</p>`,
+            keywords: ['Effet tunnel LGV', 'Conflits d’usage', 'Débats écologiques', 'Concertation publique'],
+            memo: 'Limites à citer au Brevet : LGV = « effet tunnel » pour les villes moyennes + Conflits d’usage (écologie / riverains vs économie).',
+            trap: 'Un aménagement de transport rapide ne réduit pas automatiquement toutes les inégalités : il peut renforcer les grandes métropoles au détriment des espaces traversés.',
+            cloze: { template: 'Une LGV qui traverse des villes moyennes sans s’arrêter crée un effet [0]. Les grands chantiers déclenchent souvent des [1] d’usage avec les riverains et écologistes.', answers: ['tunnel', 'conflits'] }
           }
         ]
       }
@@ -1496,38 +1623,67 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Contraintes spécifiques et atouts des DROM-COM',
+        title: '1. Statuts et contraintes spécifiques des territoires ultra-marins',
         svg: 'outre_mer',
         minis: [
           {
             star: true,
-            title: 'DROM-COM : éloignement, risques et aménagements',
-            text: `<p>Hérités de l’histoire coloniale, les <strong>territoires ultra-marins</strong> situés dans les océans Atlantique, Indien et Pacifique font partie intégrante de la République française. Ils se répartissent en plusieurs statuts :</p>
+            title: 'Les 5 DROM, les COM et la Nouvelle-Calédonie : présence sur 3 océans',
+            text: `<p>Hérités de l’histoire coloniale, les <strong>territoires ultra-marins</strong> situés dans les océans Atlantique, Indien et Pacifique font partie intégrante de la République française. Ils comptent près de 2,8 millions d’habitants et se répartissent selon plusieurs statuts :</p>
 <ul class="fiche-ul">
-  <li>Les <strong>5 DROM</strong> (Départements et Régions d’Outre-Mer) : <strong>Guadeloupe</strong>, <strong>Martinique</strong>, <strong>Guyane</strong>, <strong>La Réunion</strong> et <strong>Mayotte</strong>, où s’appliquent les mêmes lois qu’en métropole.</li>
-  <li>Les <strong>COM</strong> (Collectivités d’Outre-Mer), plus autonomes, comme la <strong>Polynésie française</strong>, <strong>Wallis-et-Futuna</strong> ou <strong>Saint-Martin</strong>.</li>
-  <li>La <strong>Nouvelle-Calédonie</strong>, qui dispose d’un statut très autonome et possède d’importantes réserves de <strong>nickel</strong>.</li>
-</ul>
-<p>Ces territoires cumulent de lourdes <strong>contraintes</strong> géographiques et sociales : un fort <strong>éloignement</strong> par rapport à la métropole (de 7 000 à 17 000 km), l’<strong>insularité</strong> (sauf pour la Guyane, couverte à 90 % par la forêt amazonienne), une exposition élevée aux <strong>risques naturels</strong> (cyclones tropicaux, séismes, éruptions volcaniques), un chômage élevé (surtout chez les jeunes) et une forte dépendance aux importations qui entraîne une <strong>vie chère</strong>.</p>
-<p>Pour compenser ces handicaps et assurer la <strong>continuité territoriale</strong>, l’État et l’Union européenne (qui leur accorde le statut de <strong>RUP</strong> — Régions Ultrapériphériques — et des aides du FEDER) financent des aménagements majeurs : ports, aéroports, routes sécurisées (comme la <strong>Nouvelle Route du Littoral</strong> à La Réunion) et aides aux billets d’avion.</p>`,
-            keywords: ['5 DROM', 'Éloignement insularité', 'Risques naturels cyclones', 'Continuité territoriale', 'RUP Union européenne'],
+  <li><strong>Les 5 DROM (Départements et Régions d’Outre-Mer) :</strong> <strong>Guadeloupe</strong>, <strong>Martinique</strong> (Antilles), <strong>Guyane</strong> (Amérique du Sud), <strong>La Réunion</strong> et <strong>Mayotte</strong> (océan Indien). Les mêmes lois qu’en métropole s’y appliquent, et ils utilisent l’euro.</li>
+  <li><strong>Les COM (Collectivités d’Outre-Mer) :</strong> plus autonomes, comme la <strong>Polynésie française</strong>, Wallis-et-Futuna, Saint-Martin, Saint-Barthélemy ou Saint-Pierre-et-Miquelon.</li>
+  <li><strong>La Nouvelle-Calédonie :</strong> archipel du Pacifique doté d’un statut très autonome et possédant d’importantes réserves mondiales de <strong>nickel</strong>.</li>
+</ul>`,
+            keywords: ['5 DROM', 'Guadeloupe Martinique Guyane Réunion Mayotte', 'COM Polynésie', 'Nouvelle-Calédonie nickel'],
             memo: 'Les 5 DROM « G-M-G-R-M » : Guadeloupe, Martinique, Guyane, Réunion, Mayotte.',
             trap: 'La Guyane (en Amérique du Sud) n’est PAS une île ! C’est le seul DROM continental, mais elle reste enclavée par la forêt amazonienne.',
-            cloze: { template: 'Les 5 DROM (Guadeloupe, Martinique, [0], La Réunion, Mayotte) souffrent d’[1] et de risques naturels. L’État et l’UE assurent la [2] territoriale.', answers: ['Guyane', 'éloignement', 'continuité'] }
+            cloze: { template: 'La France compte 5 [0] (Guadeloupe, Martinique, [1], La Réunion, Mayotte), des COM (Polynésie…) et la [2], riche en nickel.', answers: ['DROM', 'Guyane', 'Nouvelle-Calédonie'] }
           },
           {
             star: true,
-            title: 'Des atouts géostratégiques et économiques précieux',
-            text: `<p>Malgré leurs difficultés économiques et leur éloignement, les territoires ultra-marins représentent des <strong>atouts géostratégiques, scientifiques et économiques considérables</strong> pour la France et l’Union européenne :</p>
+            title: 'Éloignement, insularité, risques naturels et difficultés sociales',
+            text: `<p>Ces territoires ultra-marins cumulent des contraintes géographiques et socio-économiques beaucoup plus lourdes qu’en métropole :</p>
 <ul class="fiche-ul">
-  <li><strong>Une puissance maritime mondiale :</strong> grâce à ses îles et littoraux répartis sur <strong>trois océans</strong> (Atlantique, Indien, Pacifique), la France dispose de la <strong>2<sup>e</sup> ZEE (Zone Économique Exclusive) mondiale</strong> derrière les États-Unis, avec <strong>10,7 millions de km²</strong> d’espaces maritimes. Cette immense zone lui assure des ressources halieutiques (pêche), des minerais sous-marins, des bases militaires stratégiques et une présence géopolitique planétaire.</li>
-  <li><strong>Un atout scientifique et spatial unique :</strong> la <strong>Guyane</strong> abrite le centre spatial européen de <strong>Kourou</strong>. Situé près de l’équateur et ouvert sur l’océan Atlantique, c’est un site idéal pour lancer les fusées européennes <strong>Ariane</strong>, faisant de l’Europe une puissance spatiale autonome.</li>
-  <li><strong>Un patrimoine naturel et touristique exceptionnel :</strong> plages tropicales, lagons, volcans actifs et forêts équatoriales attirent le <strong>tourisme</strong> et concentrent à eux seuls <strong>80 % de la biodiversité française</strong>, un capital écologique précieux à protéger.</li>
+  <li><strong>Éloignement et insularité :</strong> situés entre 7 000 km (Antilles, Guyane) et 17 000 km (Polynésie, Nouvelle-Calédonie) de Paris, presque tous sont des îles au marché intérieur étroit, très dépendantes des ports et aéroports pour s’approvisionner (sauf la Guyane, couverte à plus de 90 % par la forêt amazonienne).</li>
+  <li><strong>Forte exposition aux risques naturels :</strong> situés en zone tropicale et sur des failles tectoniques, ils sont menacés par les <strong>cyclones</strong>, les séismes et les éruptions volcaniques (Piton de la Fournaise à La Réunion, Soufrière en Guadeloupe, Montagne Pelée en Martinique).</li>
+  <li><strong>Difficultés sociales :</strong> le taux de chômage y est nettement plus élevé qu’en métropole (surtout chez les jeunes), et la forte dépendance aux importations entraîne une <strong>vie chère</strong> (alimentation et produits courants plus coûteux).</li>
 </ul>`,
-            keywords: ['2e ZEE mondiale', 'Kourou Guyane', 'Tourisme tropical', 'Biodiversité'],
-            memo: '3 atouts Outre-mer : ZEE n°2 mondiale + Fusées à Kourou + Tourisme/Biodiversité.',
-            trap: 'La France n’est pas 1re mais 2e ZEE mondiale (juste derrière les États-Unis), ce qui reste un atout géopolitique gigantesque.',
-            cloze: { template: 'Grâce à ses territoires ultra-marins, la France dispose de la 2e [0] mondiale et de la base spatiale européenne de [1] en Guyane.', answers: ['ZEE', 'Kourou'] }
+            keywords: ['Éloignement 7000 à 17000 km', 'Insularité', 'Risques naturels cyclones volcans', 'Chômage et vie chère'],
+            memo: 'Contraintes DROM-COM : Distance + Îles + Cyclones/Volcans + Chômage et Vie chère.',
+            trap: 'La vie chère dans les DROM-COM n’est pas due au manque de ressources locales seules, mais surtout à l’éloignement et à la dépendance aux importations par bateau ou avion.',
+            cloze: { template: 'Les DROM-COM cumulent l’[0], l’[1], des risques naturels (cyclones, volcans) ainsi qu’un chômage élevé et la [2] chère.', answers: ['éloignement', 'insularité', 'vie'] }
+          }
+        ]
+      },
+      {
+        title: '2. Aménager les DROM-COM et valoriser leurs atouts majeurs',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Assurer la continuité territoriale : État, UE (RUP) et grands chantiers',
+            text: `<p>Pour compenser ces handicaps et réduire les inégalités avec la métropole, l’État et l’Union européenne mènent une politique spécifique fondée sur la <strong>continuité territoriale</strong> : il s’agit de relier ces territoires à la métropole malgré la distance (modernisation des ports et aéroports, câbles internet sous-marins, aides financières aux billets d’avion pour les étudiants ou habitants).</p>
+<p>L’<strong>Union européenne</strong> accorde aux 5 DROM (et à Saint-Martin) le statut de <strong>RUP (Régions Ultrapériphériques)</strong>, qui leur permet de recevoir d’importantes subventions européennes via le fonds <strong>FEDER</strong>.</p>
+<p>Un exemple concret très apprécié au Brevet est la <strong>Nouvelle Route du Littoral</strong> à <strong>La Réunion</strong> : ce gigantesque viaduc construit au-dessus de la mer (cofinancé par la Région, l’État et l’UE) sécurise l’axe vital entre Saint-Denis et le port principal, remplaçant l’ancienne route de la corniche exposée aux éboulements mortels et aux cyclones.</p>`,
+            keywords: ['Continuité territoriale', 'Statut RUP', 'Fonds FEDER', 'Nouvelle Route du Littoral La Réunion'],
+            memo: 'Réponses aux contraintes : Continuité territoriale (ports/avions) + Statut RUP (fonds FEDER) + Grands aménagements (Nouvelle Route du Littoral).',
+            trap: 'Les 5 DROM font pleinement partie de l’Union européenne (ils sont RUP et utilisent l’euro), contrairement à certaines COM du Pacifique qui utilisent le franc Pacifique.',
+            cloze: { template: 'Pour compenser la distance, l’État assure la [0] territoriale. L’UE aide les DROM grâce à leur statut de [1] (fonds FEDER), par exemple pour la Nouvelle Route du [2] à La Réunion.', answers: ['continuité', 'RUP', 'Littoral'] }
+          },
+          {
+            star: true,
+            title: 'Des atouts géostratégiques, spatiaux et écologiques considérables',
+            text: `<p>Malgré leurs difficultés, les territoires ultra-marins représentent des atouts inestimables pour la puissance de la France et de l’Europe dans le monde :</p>
+<ul class="fiche-ul">
+  <li><strong>Une puissance maritime mondiale :</strong> grâce à ses îles réparties sur trois océans, la France possède la <strong>2e ZEE mondiale</strong> (Zone Économique Exclusive) derrière les États-Unis, couvrant <strong>10,7 millions de km²</strong>. Elle lui assure des ressources de pêche, des minerais sous-marins et des bases militaires sur tout le globe.</li>
+  <li><strong>Un atout spatial unique :</strong> la <strong>Guyane</strong> abrite le centre spatial européen de <strong>Kourou</strong>. Sa position proche de l’équateur et ouverte sur l’Atlantique en fait un site idéal pour lancer les fusées européennes <strong>Ariane</strong>, garantissant l’autonomie spatiale de l’Europe.</li>
+  <li><strong>Un patrimoine naturel et touristique exceptionnel :</strong> plages tropicales, lagons, volcans et forêt amazonienne attirent le tourisme et concentrent à eux seuls <strong>80 % de la biodiversité française</strong>.</li>
+</ul>`,
+            keywords: ['2e ZEE mondiale 10,7 millions km²', 'Centre spatial de Kourou', 'Fusées Ariane', 'Tourisme tropical', '80 % biodiversité française'],
+            memo: '3 atouts Outre-mer : 2e ZEE mondiale + Fusées Ariane à Kourou + Tourisme & 80 % de la biodiversité française.',
+            trap: 'La France possède la 2e ZEE mondiale (et non la 1re, qui appartient aux États-Unis), ce qui reste un atout géopolitique gigantesque.',
+            cloze: { template: 'Grâce à l’Outre-mer, la France détient la 2e [0] mondiale (10,7 M de km²), la base spatiale de [1] en Guyane (fusées Ariane) et 80 % de sa [2].', answers: ['ZEE', 'Kourou', 'biodiversité'] }
           }
         ]
       }
@@ -1586,38 +1742,66 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Un territoire contrasté mais solidaire et intégré',
+        title: '1. L’Union européenne : un espace d’appartenance et de solidarité',
         svg: 'ue_territoire',
         minis: [
           {
             star: true,
-            title: 'Un espace d’appartenance : Schengen, zone euro et solidarité',
-            text: `<p>Depuis le départ du Royaume-Uni (Brexit en 2020), l’<strong>Union européenne (UE)</strong> rassemble <strong>27 États membres</strong> et environ <strong>450 millions d’habitants</strong>. Son fonctionnement démocratique s’appuie sur <strong>trois capitales institutionnelles</strong> : <strong>Bruxelles</strong> (Commission européenne), <strong>Strasbourg</strong> (Parlement européen) et <strong>Luxembourg</strong> (Cour de justice).</p>
-<p>Pour les citoyens européens, l’UE est un espace concret d’appartenance et de mobilité au quotidien, même si tous les pays ne participent pas à tous les dispositifs :</p>
+            title: '27 États, 3 capitales et la vie quotidienne des citoyens (Schengen, euro, Erasmus+)',
+            text: `<p>Depuis le départ du Royaume-Uni (Brexit en 2020), l’<strong>Union européenne (UE)</strong> rassemble <strong>27 États membres</strong> et environ <strong>450 millions d’habitants</strong>. Ses grandes institutions se répartissent entre trois <strong>capitales de l'UE</strong> : <strong>Bruxelles</strong> (Commission européenne), <strong>Strasbourg</strong> (Parlement européen) et <strong>Luxembourg</strong> (Cour de justice).</p>
+<p>Au quotidien, l’UE est un espace concret d’appartenance et de mobilité pour ses citoyens, même si tous les États ne participent pas à tous les dispositifs :</p>
 <ul class="fiche-ul">
-  <li>La libre circulation des personnes sans contrôle systématique aux frontières intérieures dans l’<strong>espace Schengen</strong>.</li>
-  <li>Une monnaie unique partagée par 20 États membres au sein de la <strong>zone euro</strong>, qui facilite les échanges et les voyages.</li>
-  <li>La mobilité des jeunes, étudiants et apprentis grâce au programme d’échanges <strong>Erasmus+</strong>.</li>
-</ul>
-<p>Parce que de forts écarts de richesse persistent (le PIB par habitant reste nettement plus faible dans les pays de l’Est et du Sud que dans ceux du Nord-Ouest), l’UE mène une active <strong>politique de cohésion</strong> : elle verse des aides financières — notamment via le fonds <strong>FEDER</strong> — pour équiper les régions en retard et les <strong>RUP</strong> d’Outre-mer, tout en soutenant l’agriculture grâce à la <strong>PAC</strong>.</p>`,
-            keywords: ['27 États 450 millions', 'Espace Schengen', 'Zone euro 20 États', 'Erasmus+', 'Politique de cohésion FEDER'],
-            memo: 'UE = 27 pays • Zone euro = 20 pays • Schengen = libre circulation • Erasmus+ = mobilité étudiante.',
-            trap: 'Ne pas confondre l’Union européenne (27 États), la zone euro (20 États) et l’espace Schengen (qui inclut des pays hors UE comme la Suisse ou la Norvège, mais pas l’Irlande).',
-            cloze: { template: 'Dans l’UE (27 États), on circule librement grâce à l’espace [0], 20 pays partagent la zone [1] et les étudiants voyagent avec [2].', answers: ['Schengen', 'euro', 'Erasmus+'] }
+  <li><strong>L’espace Schengen :</strong> permet la libre circulation des personnes sans contrôle systématique aux frontières intérieures (il inclut aussi des pays hors UE comme la Suisse ou la Norvège, mais pas l’Irlande).</li>
+  <li><strong>La zone euro :</strong> réunit les <strong>20 États membres</strong> qui partagent la monnaie unique (l’euro), facilitant les voyages et le commerce.</li>
+  <li><strong>Le programme Erasmus+ :</strong> finance les séjours d’études et stages des jeunes Européens dans un autre pays membre.</li>
+</ul>`,
+            keywords: ['27 États 450 millions', 'Bruxelles Strasbourg Luxembourg', 'Espace Schengen', 'Zone euro 20 États', 'Erasmus+'],
+            memo: 'UE = 27 États • Zone euro = 20 États • Schengen = libre circulation • 3 capitales = Bruxelles, Strasbourg, Luxembourg.',
+            trap: 'Ne pas confondre l’UE (27 États), la zone euro (20 États) et l’espace Schengen (qui inclut des pays non membres de l’UE comme la Suisse).',
+            cloze: { template: 'L’UE compte [0] États membres. On circule librement grâce à l’espace [1], 20 pays partagent la zone [2] et les étudiants voyagent avec Erasmus+.', answers: ['27', 'Schengen', 'euro'] }
           },
           {
             star: true,
-            title: 'Contrastes spatiaux, axes de transport et régions transfrontalières',
-            text: `<p>L’organisation spatiale de l’Union européenne est marquée par de forts <strong>contrastes entre un centre très riche et des périphéries</strong> :</p>
+            title: 'Inégalités territoriales et politique de cohésion (FEDER et PAC)',
+            text: `<p>L’Union européenne reste marquée par de forts <strong>écarts de richesse</strong> entre ses régions : le <strong>PIB/habitant</strong> est très élevé dans les métropoles d’Europe de l’Ouest et du Nord (Luxembourg, Île-de-France, Bavière), mais nettement plus faible dans de nombreuses régions d’Europe de l’Est (Bulgarie, Roumanie, Pologne), du Sud (Grèce, sud de l’Italie) et dans les <strong>RUP</strong> d’Outre-mer.</p>
+<p>Pour réduire ces déséquilibres et renforcer la solidarité européenne, l’UE mène une active <strong>politique de cohésion</strong> : elle prélève une part de son budget pour verser des subventions aux régions en retard, principalement via le fonds <strong>FEDER</strong> (Fonds Européen de Développement Régional). Ces aides financent des autoroutes, des lignes ferroviaires, des universités, la fibre optique ou la transition écologique. En parallèle, la <strong>PAC</strong> soutient les agriculteurs européens.</p>`,
+            keywords: ['Écarts de PIB/habitant', 'Ouest vs Est et Sud', 'Politique de cohésion', 'Fonds FEDER', 'PAC'],
+            memo: 'Solidarité UE = Politique de cohésion → Fonds FEDER (aider les régions en retard : Est, Sud, Outre-mer/RUP).',
+            trap: 'Le FEDER n’aide pas seulement les pays d’Europe de l’Est : en France, les 5 DROM (RUP) et certaines régions en reconversion en bénéficient aussi largement.',
+            cloze: { template: 'Pour réduire les écarts de richesse entre régions, l’UE mène une politique de [0] grâce aux aides du fonds [1] et soutient l’agriculture via la [2].', answers: ['cohésion', 'FEDER', 'PAC'] }
+          }
+        ]
+      },
+      {
+        title: '2. Organisation spatiale : mégalopole, corridors et régions transfrontalières',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Un cœur puissant (mégalopole européenne) face aux périphéries',
+            text: `<p>L’espace européen s’organise autour d’un contraste net entre un centre économique majeur et des périphéries :</p>
 <ul class="fiche-ul">
-  <li><strong>Le cœur économique (la mégalopole européenne) :</strong> s’étendant du Sud de l’Angleterre au Nord de l’Italie en suivant la <strong>vallée du Rhin</strong>, cette dorsale concentre les plus fortes densités, les grandes métropoles, les centres de décision et les richesses. Elle s’ouvre sur le monde par la première façade maritime d’Europe, la <strong>Northern Range</strong> (du Havre à Hambourg), dominée par le premier port européen : <strong>Rotterdam</strong>.</li>
-  <li><strong>Les périphéries et les corridors de transport :</strong> autour de ce cœur s’étendent des <strong>périphéries intégrées</strong> et dynamiques (Sud et Ouest de la France, Espagne) et des <strong>périphéries plus en retard</strong> (Europe de l’Est, régions ultrapériphériques). Pour mieux relier l’ensemble du continent, l’UE finance de grands <strong>corridors européens</strong> de transport (lignes LGV, autoroutes, tunnels alpins comme le <strong>Saint-Gothard</strong>).</li>
-</ul>
-<p>Enfin, l’ouverture des frontières intérieures a transformé les anciens espaces frontaliers en <strong>régions transfrontalières</strong> dynamiques : les frontières ne séparent plus mais deviennent des interfaces d’échanges, comme dans la <strong>Grande Région</strong> (Lorraine/Metz – Luxembourg – Sarre – Wallonie), où des centaines de milliers de travailleurs frontaliers franchissent chaque jour la frontière et où transports et universités coopèrent étroitement.</p>`,
-            keywords: ['Mégalopole européenne', 'Rotterdam Northern Range', 'Périphéries intégrées et en retard', 'Corridors européens', 'Régions transfrontalières Grande Région'],
-            memo: 'UE = Cœur riche (Mégalopole + Rotterdam) + Solidarité (FEDER) + Frontières ouvertes (Grande Région, Schengen).',
-            trap: 'La mégalopole européenne ne couvre PAS toute la France : seule la partie Est (Alsace-Lorraine) et Paris (connectée) y sont directement reliées.',
-            cloze: { template: 'Le cœur riche de l’UE forme la [0] européenne, ouverte sur le port de [1]. Les frontières deviennent des régions [2] comme la Grande Région.', answers: ['mégalopole', 'Rotterdam', 'transfrontalières'] }
+  <li><strong>La mégalopole européenne :</strong> vaste dorsale très urbanisée et très riche s’étendant du bassin de Londres au Nord de l’Italie (Milan) en suivant la <strong>vallée du Rhin</strong>. Elle concentre les grandes métropoles (Paris connectée, Bruxelles, Francfort, Zurich), les sièges sociaux et les centres de décision. Elle s’ouvre sur le commerce mondial par la <strong>Northern Range</strong>, 1<sup>re</sup> façade maritime d’Europe (du Havre à Hambourg), dominée par le 1<sup>er</sup> port européen : <strong>Rotterdam</strong>.</li>
+  <li><strong>Les périphéries et les corridors européens :</strong> autour de ce cœur s’étendent des <strong>périphéries intégrées</strong> et dynamiques (Sud et Ouest de la France, Espagne) et des <strong>périphéries en retard</strong> (Est, RUP). Pour mieux relier le continent, l’UE finance de grands <strong>corridors européens</strong> de transport (LGV, autoroutes, tunnels alpins comme le tunnel de base du <strong>Saint-Gothard</strong> en Suisse).</li>
+</ul>`,
+            keywords: ['Mégalopole européenne', 'Vallée du Rhin', 'Northern Range Rotterdam', 'Périphéries intégrées et en retard', 'Corridors européens Saint-Gothard'],
+            memo: 'Cœur riche = Mégalopole européenne (Londres – Rhin – Milan) + Porte maritime = Northern Range (Rotterdam).',
+            trap: 'La mégalopole européenne ne couvre PAS toute la France : seule sa partie Est (Alsace-Lorraine) et Paris (qui y est connectée) y sont directement rattachées.',
+            cloze: { template: 'Le cœur riche de l’UE forme la [0] européenne (axe du Rhin), ouverte sur la Northern Range et le port de [1]. Des [2] européens (ex : tunnel du Saint-Gothard) relient les périphéries.', answers: ['mégalopole', 'Rotterdam', 'corridors'] }
+          },
+          {
+            star: true,
+            title: 'Les régions transfrontalières : l’exemple de la Grande Région',
+            text: `<p>Grâce à l’ouverture des frontières intérieures (espace Schengen) et au marché unique, les anciens espaces frontaliers ne sont plus des barrières mais deviennent des <strong>interfaces</strong> d’échanges intenses : les <strong>régions transfrontalières</strong>.</p>
+<p>L’exemple emblématique à connaître au Brevet est la <strong>Grande Région</strong>, qui réunit la <strong>Lorraine</strong> (Metz, Nancy), le <strong>Luxembourg</strong>, la Sarre et la Rhénanie-Palatinat (Allemagne) ainsi que la Wallonie (Belgique) :</p>
+<ul class="fiche-ul">
+  <li>C’est le <strong>1<sup>er</sup> bassin de travailleurs frontaliers d’Europe</strong> : des centaines de milliers d’habitants de Lorraine traversent chaque jour la frontière pour travailler au Luxembourg (attirés par les emplois et les salaires plus élevés).</li>
+  <li>Les collectivités coopèrent avec l’aide de l’UE (fonds européens) sur des projets communs : lignes ferroviaires et bus transfrontaliers, universités partagées, hôpitaux et culture.</li>
+</ul>`,
+            keywords: ['Interface frontalière', 'Régions transfrontalières', 'Grande Région', 'Lorraine Luxembourg Sarre', 'Travailleurs frontaliers'],
+            memo: 'Grande Région (Lorraine/Metz – Luxembourg – Sarre – Wallonie) = 1er bassin de travailleurs frontaliers d’Europe.',
+            trap: 'Dans une région transfrontalière, la frontière n’a pas disparu juridiquement (lois et salaires restent différents), mais elle est devenue une couture d’échanges quotidiens.',
+            cloze: { template: 'Avec Schengen, les frontières deviennent des [0] d’échanges : dans la [1] Région (Lorraine–Luxembourg–Sarre), des milliers de travailleurs [2] passent la frontière chaque jour.', answers: ['interfaces', 'Grande', 'frontaliers'] }
           }
         ]
       }
@@ -1681,36 +1865,68 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Une influence mondiale multiforme mais concurrencée',
+        title: '1. Influence géopolitique, militaire et économique',
         svg: 'france_monde',
         minis: [
           {
             star: true,
-            title: 'Influence géopolitique et militaire (Hard Power)',
-            text: `<p>Malgré une superficie modeste à l’échelle de la planète, la <strong>France</strong> conserve un rayonnement géopolitique et militaire de premier plan (son <strong>Hard Power</strong>), hérité de son histoire et de ses choix stratégiques :</p>
+            title: 'La France : un rayonnement géopolitique et militaire mondial (Hard Power)',
+            text: `<p>Malgré une superficie modeste à l’échelle de la planète, la <strong>France</strong> conserve une influence géopolitique et militaire de premier plan (son <strong>Hard Power</strong>), héritée de son histoire et de ses choix stratégiques :</p>
 <ul class="fiche-ul">
-  <li><strong>Une puissance diplomatique majeure :</strong> la France est l’un des cinq membres permanents du Conseil de sécurité de l’<strong>ONU</strong>, ce qui lui confère le <strong>droit de veto</strong>. Elle s’appuie également sur le <strong>3<sup>e</sup> réseau d’ambassades au monde</strong> pour défendre ses positions et agir dans les grandes organisations internationales.</li>
-  <li><strong>Une puissance militaire autonome :</strong> depuis le Brexit, la France est le seul État membre de l’UE à posséder l’arme atomique (<strong>dissuasion nucléaire</strong>). Son armée professionnelle est capable d’intervenir rapidement à l’étranger lors d’opérations extérieures (<strong>OPEX</strong>), tandis que ses territoires ultra-marins lui assurent la <strong>2<sup>e</sup> ZEE mondiale</strong> et des bases navales sur trois océans.</li>
+  <li><strong>Une puissance diplomatique majeure :</strong> la France est l’un des 5 membres permanents du Conseil de sécurité de l’<strong>ONU</strong>, ce qui lui confère le <strong>droit de veto</strong>. Elle s’appuie aussi sur le <strong>3<sup>e</sup> réseau diplomatique mondial</strong> (ambassades et consulats) pour défendre ses positions.</li>
+  <li><strong>Une puissance militaire autonome :</strong> depuis le Brexit, la France est le seul État membre de l’UE à posséder l’arme atomique (<strong>dissuasion nucléaire</strong>). Son armée professionnelle est capable d’intervenir loin de ses frontières lors d’opérations extérieures (<strong>OPEX</strong>), appuyée par sa <strong>2e ZEE mondiale</strong> et ses bases navales sur trois océans (grâce aux DROM-COM).</li>
 </ul>
-<p>À l’échelle continentale, l’<strong>Union européenne</strong> pèse par ses valeurs démocratiques, la défense des droits humains et son rôle de <strong>1<sup>er</sup> donateur mondial d’aide au développement</strong>. Toutefois, sur le plan géopolitique, elle reste un « nain diplomatique » relatif : les 27 États membres ne disposent pas d’une armée commune unifiée et peinent souvent à parler d’une seule voix face aux grandes crises internationales.</p>`,
-            keywords: ['ONU droit de veto', 'Dissuasion nucléaire', 'OPEX', '2e ZEE mondiale', 'UE aide au développement', 'Hard Power'],
-            memo: 'Hard Power français = ONU (veto) + Nucléaire + OPEX + 2e ZEE mondiale.',
-            trap: 'Ne pas confondre HARD POWER (force militaire et économique) et SOFT POWER (influence culturelle : langue, tourisme, cinéma, gastronomie).',
-            cloze: { template: 'La France possède un siège permanent avec droit de [0] à l’ONU, la dissuasion [1] et la 2e [2] mondiale grâce à l’Outre-mer.', answers: ['veto', 'nucléaire', 'ZEE'] }
+<p>À l’échelle continentale, l’<strong>Union européenne</strong> est le <strong>1<sup>er</sup> donateur mondial d’aide au développement</strong>, mais reste un « nain diplomatique » relatif : les 27 États n’ont pas d’armée commune unifiée et peinent parfois à parler d’une seule voix face aux crises internationales.</p>`,
+            keywords: ['Hard Power', 'ONU droit de veto', 'Dissuasion nucléaire', 'OPEX', '2e ZEE mondiale', 'UE 1er donateur'],
+            memo: 'Hard Power français = ONU (veto) + Nucléaire + OPEX + 2e ZEE mondiale + 3e réseau diplomatique.',
+            trap: 'Ne pas confondre HARD POWER (force militaire et poids économique) et SOFT POWER (influence culturelle : langue, tourisme, cinéma, gastronomie).',
+            cloze: { template: 'Le Hard Power français repose sur son siège avec droit de [0] à l’ONU, sa dissuasion [1], ses interventions extérieures ([2]) et sa 2e ZEE mondiale.', answers: ['veto', 'nucléaire', 'OPEX'] }
           },
           {
             star: true,
-            title: 'Puissance économique, Soft Power et concurrences mondiales',
-            text: `<p>L’influence de la France et de l’Union européenne repose tout autant sur leur poids économique que sur leur rayonnement culturel (le <strong>Soft Power</strong>) :</p>
+            title: 'L’UE et la France : des acteurs économiques majeurs de la mondialisation',
+            text: `<p>Sur le plan économique, l’<strong>Union européenne</strong> forme un géant de la mondialisation : elle constitue le <strong>1<sup>er</sup> pôle commercial mondial</strong> (grâce au grand marché unique de 450 millions de consommateurs) et l’<strong>euro</strong> est la 2<sup>e</sup> monnaie d’échanges internationaux derrière le dollar américain.</p>
+<p>Au sein de l’UE, la <strong>France</strong> (7<sup>e</sup> puissance économique mondiale) rayonne grâce à l’innovation, au tourisme et surtout à ses grandes <strong>FTN</strong> (Firmes Transnationales) présentes sur tous les continents et leaders mondiaux dans leurs secteurs :</p>
 <ul class="fiche-ul">
-  <li><strong>Une grande puissance économique :</strong> l’<strong>UE</strong> forme le <strong>1<sup>er</sup> pôle commercial mondial</strong> et l’<strong>euro</strong> est la 2<sup>e</sup> monnaie d’échanges internationaux derrière le dollar. La France (7<sup>e</sup> puissance économique mondiale) rayonne grâce à ses grandes <strong>FTN</strong> (Firmes Transnationales) leaders dans le luxe (<strong>LVMH</strong>), l’aéronautique (<strong>Airbus</strong>), les cosmétiques (<strong>L'Oréal</strong>), l’agroalimentaire (<strong>Danone</strong>) ou l’énergie (<strong>TotalEnergies</strong>).</li>
-  <li><strong>Un Soft Power français reconnu :</strong> la France influence le monde par sa langue grâce à la <strong>Francophonie</strong> (~320 millions de locuteurs dans le monde, animée par l’<strong>OIF</strong>), par son réseau unique de <strong>lycées français à l'étranger</strong>, son statut de <strong>1<sup>re</sup> destination touristique mondiale</strong>, son patrimoine classé à l’<strong>UNESCO</strong>, sa gastronomie, sa mode et son cinéma.</li>
-</ul>
-<p>Pour autant, cette puissance est aujourd’hui fragilisée par de <strong>fortes concurrences mondiales</strong> : le poids démographique et économique de l’Europe recule face aux <strong>États-Unis</strong> et à la montée rapide des <strong>puissances émergentes</strong> (notamment la <strong>Chine</strong> et l’<strong>Inde</strong>), tandis que l’influence politique et militaire de la France est de plus en plus contestée dans certaines régions du monde, comme en <strong>Afrique sahélienne</strong>.</p>`,
-            keywords: ['UE 1er pôle commercial', 'FTN françaises', 'Soft Power', 'Francophonie OIF', 'Patrimoine UNESCO', 'Concurrence USA Chine'],
-            memo: '3 piliers du rayonnement « G – É – C » : Géopolitique (ONU/ZEE) + Économique (FTN/Euro) + Culturel (Francophonie/Tourisme).',
-            trap: 'La France et l’UE restent des acteurs majeurs de la mondialisation, mais ne dominent plus le monde seules face aux États-Unis et aux puissances émergentes (Chine, Inde).',
-            cloze: { template: 'Économiquement, la France s’appuie sur ses grandes entreprises ([0]) et l’UE. Son [1] Power repose sur le tourisme et la [2] (~320 millions).', answers: ['FTN', 'Soft', 'Francophonie'] }
+  <li>Luxe et cosmétiques : <strong>LVMH</strong>, <strong>L'Oréal</strong>.</li>
+  <li>Aéronautique et spatial : <strong>Airbus</strong> (symbole de la coopération industrielle européenne, assemblé à Toulouse) et les lanceurs <strong>Ariane</strong>.</li>
+  <li>Énergie, agroalimentaire et industrie : <strong>TotalEnergies</strong>, <strong>Danone</strong>, Michelin, Sanofi.</li>
+</ul>`,
+            keywords: ['UE 1er pôle commercial', 'Euro 2e monnaie', '7e puissance mondiale', 'FTN françaises', 'LVMH Airbus L’Oréal TotalEnergies'],
+            memo: 'Économie : UE = 1er pôle commercial + Euro (2e monnaie) • France = 7e puissance + FTN (LVMH, Airbus, L’Oréal, Danone, Total).',
+            trap: 'Airbus n’est pas une entreprise uniquement française : c’est une FTN européenne (France, Allemagne, Espagne) symbole de la puissance industrielle de l’UE.',
+            cloze: { template: 'L’UE est le 1er pôle [0] mondial et l’[1] est la 2e monnaie internationale. La France rayonne grâce à ses grandes [2] comme LVMH, Airbus ou L’Oréal.', answers: ['commercial', 'euro', 'FTN'] }
+          }
+        ]
+      },
+      {
+        title: '2. Rayonnement culturel (Soft Power) et concurrences mondiales',
+        svg: null,
+        minis: [
+          {
+            star: true,
+            title: 'Le Soft Power français : Francophonie, tourisme et patrimoine',
+            text: `<p>Au-delà de la force militaire et de l’économie, la France dispose d’un puissant <strong>Soft Power</strong> (puissance douce) : elle influence le monde par sa langue, sa culture et son art de vivre :</p>
+<ul class="fiche-ul">
+  <li><strong>La Francophonie :</strong> environ <strong>320 millions de personnes</strong> parlent français dans le monde (en forte croissance en Afrique), animées par l’<strong>OIF</strong> (Organisation Internationale de la Francophonie). La France possède aussi un réseau unique de <strong>lycées français à l'étranger</strong> et de médias internationaux (TV5 Monde, France 24, RFI).</li>
+  <li><strong>Le tourisme et le patrimoine :</strong> <strong>première destination touristique mondiale</strong>, la France séduit par son patrimoine classé à l’<strong>UNESCO</strong> (Mont-Saint-Michel, Versailles, gastronomie française), sa mode, son luxe, sa littérature et son cinéma (Festival de Cannes).</li>
+</ul>`,
+            keywords: ['Soft Power', 'Francophonie 320 millions OIF', 'Lycées français à l’étranger', '1re destination touristique', 'Patrimoine UNESCO'],
+            memo: 'Soft Power français = Francophonie (~320 M / OIF) + Lycées français + 1re destination touristique + UNESCO/Gastronomie.',
+            trap: 'La Francophonie ne se limite pas à la France, la Belgique, la Suisse et le Québec : la majorité des francophones vit aujourd’hui en Afrique, où leur nombre augmente vite.',
+            cloze: { template: 'Le [0] Power français s’appuie sur la [1] (~320 millions de locuteurs, animée par l’OIF), ses lycées à l’étranger et son patrimoine classé à l’[2].', answers: ['Soft', 'Francophonie', 'UNESCO'] }
+          },
+          {
+            title: 'Une puissance aujourd’hui concurrencée et contestée',
+            text: `<p>Si la France et l’Union européenne restent des acteurs majeurs de la mondialisation, leur influence relative recule et fait face à de nouvelles limites au XXI<sup>e</sup> siècle :</p>
+<ul class="fiche-ul">
+  <li><strong>La concurrence économique et technologique :</strong> le poids démographique et économique de l’Europe vieillissante diminue face aux <strong>États-Unis</strong> (géants du numérique, IA) et à la montée rapide des <strong>puissances émergentes</strong>, en particulier la <strong>Chine</strong> (2<sup>e</sup> économie mondiale) et l’<strong>Inde</strong>.</li>
+  <li><strong>Des contestations géopolitiques et culturelles :</strong> la langue anglaise domine très largement les échanges internationaux, le cinéma et internet (Soft Power américain), tandis que l’influence politique et militaire de la France est de plus en plus contestée dans certaines régions du monde, notamment en <strong>Afrique sahélienne</strong> (retrait de troupes françaises face à la concurrence russe et chinoise).</li>
+</ul>`,
+            keywords: ['Concurrence USA', 'Puissances émergentes Chine Inde', 'Domination de l’anglais', 'Contestations Afrique sahélienne'],
+            memo: 'Limites du rayonnement : Vieillissement UE + Concurrence USA/Chine/Inde + Domination de l’anglais + Contestations en Afrique.',
+            trap: 'La France et l’UE ne sont pas en « effondrement », mais elles ne dominent plus le monde seules : elles doivent s’unir pour peser face aux USA et à la Chine.',
+            cloze: { template: 'L’influence de l’UE et de la France est concurrencée par les États-Unis et les puissances [0] (Chine, [1]), ainsi que par la domination mondiale de la langue [2].', answers: ['émergentes', 'Inde', 'anglaise'] }
           }
         ]
       }

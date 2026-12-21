@@ -1246,69 +1246,86 @@ const CHAPTERS = [
         minis: [
           {
             star: true,
-            title: 'Le pouvoir exécutif : Président et Gouvernement',
-            text: `<p>Selon la <strong>Constitution de 1958</strong> (V<sup>e</sup> République), la démocratie française repose sur la séparation des trois pouvoirs afin d’éviter toute dictature. Le <strong>pouvoir exécutif</strong> est chargé de diriger la politique du pays et d’appliquer les lois votées par le Parlement. En France, il est partagé entre deux têtes :</p>
+            title: 'Le pouvoir exécutif : Président de la République et Gouvernement',
+            text: `<p>En démocratie, pour éviter toute dérive autoritaire, la <strong>séparation des pouvoirs</strong> (théorisée par Montesquieu) confie trois missions distinctes à des institutions indépendantes. Sous la <strong>V<sup>e</sup> République</strong> (Constitution du 4 octobre 1958), le <strong>pouvoir exécutif</strong> est chargé d’appliquer les lois et de conduire la politique de la Nation. Il est partagé entre deux têtes :</p>
 <ul class="fiche-ul">
-  <li><strong>Le Président de la République :</strong> élu pour <strong>5 ans</strong> (quinquennat) au suffrage universel direct, il incarne l’unité nationale et veille au respect de la Constitution. Il est le <strong>chef des armées</strong>, conduit la politique étrangère, <strong>nomme le Premier ministre</strong>, <strong>promulgue les lois</strong> et dispose du pouvoir de <strong>dissoudre l'Assemblée nationale</strong>.</li>
-  <li><strong>Le Gouvernement (Premier ministre et ministres) :</strong> dirigé par le <strong>Premier ministre</strong>, il détermine et conduit la politique de la Nation, dispose de l’administration et <strong>exécute les lois</strong> en publiant des décrets.</li>
-</ul>
-<p>Enfin, grâce aux lois de <strong>décentralisation</strong> (dès 1982), l’État ne gère pas tout depuis Paris : il partage des compétences avec les <strong>collectivités territoriales</strong> élues par les citoyens : la <strong>commune</strong> (écoles primaires, urbanisme), le <strong>département</strong> (collèges, routes, action sociale) et la <strong>région</strong> (lycées, trains TER, développement économique).</p>`,
-            keywords: ['Président 5 ans', 'Suffrage universel direct', 'Premier ministre', 'Gouvernement', 'Exécute les lois'],
-            memo: 'Exécutif = Élysée (Président) + Matignon (Premier ministre) → ils EXÉCUTENT les lois.',
-            trap: 'Le Président ne vote PAS les lois ! Il les promulgue après leur vote par le Parlement.',
-            cloze: { template: 'Le Président de la République est élu pour [0] ans au suffrage universel direct. Il nomme le [1], qui dirige le [2].', answers: ['5', 'Premier ministre', 'Gouvernement'] }
+  <li><strong>Le Président de la République (Élysée) :</strong> élu au <strong>suffrage universel direct</strong> pour <strong>5 ans</strong> (quinquennat), il est le chef de l’État, le chef des armées, garantit le respect de la Constitution, nomme le Premier ministre, promulgue les lois et peut dissoudre l’Assemblée nationale.</li>
+  <li><strong>Le Gouvernement (Matignon) :</strong> dirigé par le <strong>Premier ministre</strong> et composé des ministres, il « détermine et conduit la politique de la Nation », dispose de l’administration et propose des <strong>projets de loi</strong>. Il est responsable devant l’Assemblée nationale (qui peut le renverser par une motion de censure).</li>
+</ul>`,
+            keywords: ['Séparation des pouvoirs', 'Pouvoir exécutif', 'Président quinquennat Élysée', 'Premier ministre Gouvernement Matignon', 'Dissolution et motion de censure'],
+            memo: 'Exécutif = Président (Élysée, 5 ans, chef des armées) + Gouvernement / Premier ministre (Matignon, applique les lois).',
+            trap: 'En période de COHABITATION (Président et majorité à l’Assemblée de camps opposés), c’est le Premier ministre qui dirige réellement la politique intérieure !',
+            cloze: { template: 'Le pouvoir [0] applique les lois. Le Président est élu pour [1] ans au suffrage universel direct et nomme le [2] ministre.', answers: ['exécutif', '5', 'Premier'] }
           },
           {
             star: true,
             title: 'Le pouvoir législatif : le Parlement et la fabrication de la loi',
-            text: `<p>Le <strong>pouvoir législatif</strong> — qui discute, modifie (amende) et vote les lois, tout en contrôlant l’action du Gouvernement — est exercé par le <strong>Parlement</strong>, composé de deux chambres complémentaires :</p>
+            text: `<p>Le <strong>pouvoir législatif</strong> vote les lois, adopte le budget de l’État et contrôle l’action du Gouvernement. Il est exercé par le <strong>Parlement</strong>, composé de deux chambres (bicamérisme) :</p>
 <ul class="fiche-ul">
-  <li><strong>L’Assemblée nationale :</strong> <strong>577 députés</strong> élus pour <strong>5 ans</strong> au suffrage universel direct par les citoyens.</li>
-  <li><strong>Le Sénat :</strong> <strong>348 sénateurs</strong> élus pour <strong>6 ans</strong> au suffrage universel indirect par les grands électeurs (maires, conseillers locaux).</li>
+  <li><strong>L’Assemblée nationale (Palais-Bourbon) :</strong> 577 <strong>députés</strong> élus au suffrage universel direct pour 5 ans.</li>
+  <li><strong>Le Sénat (Palais du Luxembourg) :</strong> 348 <strong>sénateurs</strong> élus au suffrage universel indirect (par des grands électeurs) pour 6 ans.</li>
 </ul>
-<p>La <strong>fabrication de la loi</strong> suit un parcours démocratique précis. L’initiative peut venir du Gouvernement — on parle alors d’un <strong>projet de loi</strong> — ou d’un parlementaire (député ou sénateur) — on parle d’une <strong>proposition de loi</strong>. Le texte circule ensuite entre les deux chambres : c’est la <strong>navette parlementaire</strong> (Assemblée nationale ⇄ Sénat), jusqu’à ce qu’elles votent le texte dans les mêmes termes. En cas de désaccord persistant, c’est l’<strong>Assemblée nationale</strong> qui a le <strong>dernier mot</strong>.</p>
-<p>Avant d’entrer en vigueur, la loi peut être vérifiée par le <strong>Conseil constitutionnel</strong>, qui garantit la <strong>hiérarchie des normes</strong> (<strong>Constitution &gt; Lois &gt; Décrets</strong> : une loi ne peut jamais contredire la Constitution). Enfin, le Président assure la <strong>promulgation</strong> de la loi en la signant et en la publiant au <strong>Journal officiel</strong>.</p>`,
-            keywords: ['Assemblée nationale', 'Sénat', 'Projet de loi', 'Proposition de loi', 'Navette parlementaire', 'Promulgation'],
-            memo: 'PROjet = Premier ministre (Gouvernement) ; PROPOsition = Parlementaires (députés/sénateurs).',
-            trap: 'En cas de désaccord persistant entre députés et sénateurs, c’est toujours l’Assemblée nationale qui a le dernier mot.',
-            cloze: { template: 'Un texte déposé par le Gouvernement est un [0] de loi ; par un député, c’est une [1] de loi. Le texte circule entre l’Assemblée et le Sénat : c’est la [2] parlementaire.', answers: ['projet', 'proposition', 'navette'] }
+<p>Un texte de loi — appelé <strong>projet de loi</strong> s’il vient du Gouvernement, ou <strong>proposition de loi</strong> s’il vient d’un parlementaire — fait des allers-retours entre les deux chambres : c’est la <strong>navette parlementaire</strong>. En cas de désaccord persistant, c’est l’<strong>Assemblée nationale</strong> qui a le dernier mot. Enfin, le <strong>Conseil constitutionnel</strong> peut vérifier que la loi respecte la Constitution avant que le Président ne la <strong>promulgue</strong> au Journal officiel.</p>`,
+            keywords: ['Pouvoir législatif Parlement', 'Assemblée nationale 577 députés', 'Sénat 348 sénateurs', 'Navette parlementaire', 'Conseil constitutionnel', 'Promulgation'],
+            memo: 'Projet de loi = Gouvernement • Proposition de loi = Parlementaire • Navette = allers-retours Assemblée ⇄ Sénat (l’Assemblée a le dernier mot).',
+            trap: 'Ne pas confondre PROJET de loi (Gouvernement) et PROPOSITION de loi (député ou sénateur) !',
+            cloze: { template: 'Le pouvoir [0] est exercé par le Parlement (Assemblée nationale et [1]). Les allers-retours d’un texte entre les deux chambres forment la [2] parlementaire.', answers: ['législatif', 'Sénat', 'navette'] }
           }
         ]
       },
       {
-        title: '2. Le parcours de la loi et la justice indépendante',
+        title: '2. Le pouvoir judiciaire : principes, justice civile et justice pénale',
         svg: 'loi',
         minis: [
           {
             star: true,
-            title: 'Le pouvoir judiciaire : justice civile et justice pénale',
-            text: `<p>Troisième pilier de l’État de droit, le <strong>pouvoir judiciaire</strong> fait respecter les lois et sanctionne ceux qui les enfreignent. Pour garantir son impartialité, il est strictement <strong>indépendant</strong> des pouvoirs exécutif et législatif : aucun homme politique ne peut dicter sa décision à un juge.</p>
-<p>En France, la justice se divise en deux grandes branches selon la nature de l’affaire :</p>
+            title: 'Les grands principes d’une justice indépendante en démocratie',
+            text: `<p>Le <strong>pouvoir judiciaire</strong> veille au respect des lois, tranche les conflits et sanctionne les infractions. Pour garantir un procès équitable à chaque citoyen (État de droit), la justice française repose sur des <strong>principes fondamentaux</strong> :</p>
 <ul class="fiche-ul">
-  <li><strong>La justice civile :</strong> elle règle les litiges entre particuliers ou entreprises (divorce, conflit de voisinage, loyer impayé, rupture de contrat). Son but n’est pas d’envoyer en prison, mais de <strong>réparer un préjudice</strong> (par exemple en versant des dommages et intérêts).</li>
-  <li><strong>La justice pénale :</strong> elle juge les infractions commises contre la société et prononce des sanctions (amendes, travaux d’intérêt général, prison), selon trois niveaux de gravité : la <strong>contravention</strong> (tribunal de police), le <strong>délit</strong> comme un vol ou des violences (tribunal correctionnel) et le <strong>crime</strong> comme un meurtre (<strong>Cour d'assises</strong>, où siègent des juges professionnels et un <strong>jury</strong> de citoyens tirés au sort).</li>
-</ul>
-<p>Tout justiciable bénéficie de garanties démocratiques fondamentales : la <strong>présomption d'innocence</strong> (toute personne est considérée innocente tant qu’elle n’a pas été définitivement jugée coupable), le droit à un <strong>avocat</strong> et le droit de <strong>faire appel</strong> devant une <strong>Cour d'appel</strong> pour être rejugé.</p>`,
-            keywords: ['Indépendance', 'Justice civile', 'Justice pénale', 'Contravention délit crime', 'Présomption d’innocence'],
-            memo: '3 niveaux au pénal : Police (contravention) → Correctionnel (délit) → Assises (crime).',
-            trap: 'Ne pas confondre justice CIVILE (réparer un litige entre citoyens) et justice PÉNALE (punir une infraction à la loi).',
-            cloze: { template: 'Un vol est un [0] jugé au tribunal [1]. Un meurtre est un [2] jugé devant la Cour d’[3].', answers: ['délit', 'correctionnel', 'crime', 'assises'] }
+  <li><strong>Indépendance et impartialité :</strong> les juges ne reçoivent d’ordres ni du Président ni du Gouvernement.</li>
+  <li><strong>Égalité et gratuité :</strong> tous les citoyens sont jugés selon les mêmes lois, et l’<strong>aide juridictionnelle</strong> permet aux personnes à faibles revenus d’avoir un avocat.</li>
+  <li><strong>Présomption d’innocence :</strong> toute personne accusée est considérée innocente tant qu’elle n’a pas été définitivement jugée coupable.</li>
+  <li><strong>Publicité des débats et droit de faire appel :</strong> les audiences sont publiques (sauf huis clos, notamment pour les mineurs) et tout condamné peut demander à être rejugé par une <strong>Cour d’appel</strong>.</li>
+</ul>`,
+            keywords: ['Pouvoir judiciaire', 'Indépendance des juges', 'Présomption d’innocence', 'Aide juridictionnelle', 'Droit de faire appel'],
+            memo: 'Principes de la justice : Indépendante + Gratuite + Égalitaire + Présomption d’innocence + Droit d’appel.',
+            trap: 'La justice est rendue « au nom du peuple français » (et non au nom du Président ou du Gouvernement !).',
+            cloze: { template: 'Toute personne accusée bénéficie de la [0] d’innocence jusqu’à sa condamnation définitive. Un condamné peut contester un jugement devant une Cour d’[1].', answers: ['présomption', 'appel'] }
+          },
+          {
+            star: true,
+            title: 'Justice civile vs Justice pénale (contraventions, délits, crimes)',
+            text: `<p>En France, les tribunaux de l’ordre judiciaire se répartissent en deux branches distinctes selon la nature de l’affaire :</p>
+<ul class="fiche-ul">
+  <li><strong>La justice civile :</strong> elle règle les <strong>conflits entre particuliers</strong> (divorce, loyers impayés, héritage, litige de voisinage ou de travail aux Prud’hommes). Elle ne prononce <strong>jamais de prison</strong>, mais des réparations financières (<strong>dommages et intérêts</strong>).</li>
+  <li><strong>La justice pénale :</strong> elle juge les <strong>infractions à la loi</strong>, classées en trois niveaux de gravité croissante :
+    <br>— <strong>Contravention</strong> (excès de vitesse, tapage) → Tribunal de police (amende).
+    <br>— <strong>Délit</strong> (vol, harcèlement, coups et blessures) → <strong>Tribunal correctionnel</strong> (jusqu’à 10 ans de prison, amende, TIG).
+    <br>— <strong>Crime</strong> (meurtre, viol, terrorisme) → <strong>Cour d’assises</strong> (composée de juges professionnels et d’un <strong>jury populaire</strong> de citoyens tirés au sort ; jusqu’à la réclusion criminelle à perpétuité).</li>
+</ul>`,
+            keywords: ['Justice civile litiges particuliers', 'Dommages et intérêts', 'Justice pénale infractions', 'Contravention délit crime', 'Tribunal correctionnel', 'Cour d’assises jury populaire'],
+            memo: 'Civile = conflits privés (dommages et intérêts, pas de prison) • Pénale = infractions : Contravention → Délit (correctionnel) → Crime (Cour d’assises + jury).',
+            trap: 'Attention : la peine de mort est ABOLIE en France depuis 1981 (loi Badinter) ! La peine maximale est la réclusion criminelle à perpétuité.',
+            cloze: { template: 'La justice [0] règle les conflits entre particuliers. La justice [1] sanctionne les infractions : un délit est jugé au tribunal [2] et un crime à la Cour d’assises.', answers: ['civile', 'pénale', 'correctionnel'] }
           }
         ]
       },
       {
-        title: '3. Justice civile vs pénale & justice des mineurs',
+        title: '3. La justice des mineurs : éduquer avant de punir',
         svg: 'justice',
         minis: [
           {
-            title: 'La justice des mineurs',
-            text: `<p>En France, les mineurs (personnes de moins de 18 ans) qui commettent une infraction ou qui sont en danger ne sont pas jugés comme des adultes : ils relèvent d’une <strong>justice spécialisée</strong>, adaptée à leur âge et à leur degré de discernement.</p>
-<p>Cette justice repose sur des <strong>acteurs dédiés</strong> — principalement le <strong>juge des enfants</strong> et le <strong>tribunal pour enfants</strong> (ainsi que la Cour d’assises des mineurs pour les crimes les plus graves commis à partir de 16 ans). Les audiences se déroulent à huis clos (sans public) afin de protéger l’avenir et la vie privée du jeune.</p>
-<p>Le <strong>principe fondamental</strong> de la justice des mineurs est de toujours privilégier l’<strong>éducation</strong>, l’accompagnement et la <strong>réinsertion</strong> avant la répression : suivi éducatif, réparation envers la victime, placement en centre éducatif. Toutefois, des <strong>sanctions pénales</strong> (amende, peine de prison adaptée) restent possibles selon l’âge du mineur (à partir de 13 ans) et la gravité de l’infraction commise.</p>`,
-            keywords: ['Juge des enfants', 'Éducation prioritaire', 'Réinsertion', 'Excuses de minorité'],
-            memo: 'Justice des mineurs = Éduquer d’abord, sanctionner si nécessaire.',
-            trap: 'Un mineur n’est PAS irresponsable : dès qu’il a le discernement, il peut être jugé.',
-            cloze: { template: 'La justice des mineurs fait appel au juge des [0] et privilégie les mesures [1] pour favoriser la [2].', answers: ['enfants', 'éducatives', 'réinsertion'] }
+            star: true,
+            title: 'Responsabilité pénale des mineurs et priorité à l’éducation',
+            text: `<p>Parce qu’un enfant ou un adolescent est en cours de construction, la <strong>justice des mineurs</strong> (héritée de l’ordonnance de 1945 et modernisée par le Code de la justice pénale des mineurs) suit un principe fondamental : <strong>privilégier les mesures éducatives avant les sanctions pénales</strong>.</p>
+<ul class="fiche-ul">
+  <li><strong>Des juges spécialisés et le huis clos :</strong> un mineur est jugé par un <strong>juge des enfants</strong> ou un <strong>tribunal pour enfants</strong> (et par la Cour d’assises des mineurs pour les crimes des 16-18 ans), toujours à <strong>huis clos</strong> (sans public) pour protéger son avenir et sa réinsertion.</li>
+  <li><strong>L’âge de discernement :</strong> en dessous de <strong>13 ans</strong>, un mineur est présumé sans discernement et ne peut pas aller en prison (mesures éducatives uniquement). Entre <strong>13 et 18 ans</strong>, des sanctions pénales sont possibles (amende, TIG dès 16 ans, prison en dernier recours), mais la peine encourue est réduite de moitié par rapport à un adulte (excuse de minorité).</li>
+</ul>`,
+            keywords: ['Justice des mineurs', 'Priorité aux mesures éducatives', 'Juge des enfants', 'Huis clos', 'Excuse de minorité 13-18 ans'],
+            memo: 'Mineurs = Juge des enfants + Huis clos + Priorité à l’ÉDUCATION (pas de prison avant 13 ans).',
+            trap: 'Un mineur n’est PAS « intouchable » devant la loi : dès qu’il a le discernement (surtout entre 13 et 18 ans), il est responsable de ses actes et peut être sanctionné !',
+            cloze: { template: 'La justice des mineurs privilégie les mesures [0]. Les audiences ont lieu à [1] clos devant le juge des [2] pour protéger l’avenir du jeune.', answers: ['éducatives', 'huis', 'enfants'] }
           }
         ]
       }
@@ -1357,40 +1374,66 @@ const CHAPTERS = [
     ],
     sections: [
       {
-        title: '1. Liberté d’expression, presse et pluralisme',
+        title: '1. Liberté d’expression, presse et pluralisme des médias',
         svg: null,
         minis: [
           {
             star: true,
-            title: 'Liberté de la presse et ses limites légales',
-            text: `<p>En démocratie, la liberté d’informer et de s’informer est un droit fondamental qui permet aux citoyens de se forger une opinion libre et éclairée. Elle repose sur deux grands textes historiques : l’<strong>article 11 de la DDHC de 1789</strong> (qui proclame la libre communication des pensées et des opinions) et la <strong>loi du 29 juillet 1881</strong> sur la <strong>liberté de la presse</strong>, qui supprime la censure préalable.</p>
-<p>Pour faire vivre ce droit, la démocratie garantit le <strong>pluralisme des médias</strong> : l’existence de journaux, radios, télévisions et sites d’information variés exprimant des points de vue différents, afin qu’aucun pouvoir politique ou économique ne contrôle seul l’information.</p>
-<p>Cependant, la liberté d’expression n’est pas le droit de tout dire ou de tout publier. La loi fixe des <strong>limites légales</strong> strictes pour protéger la dignité des personnes et l’ordre public : la <strong>diffamation</strong> (fausse accusation portant atteinte à l’honneur), l’<strong>injure</strong>, l’<strong>incitation à la haine et au racisme</strong>, l’<strong>apologie du terrorisme</strong> et le <strong>cyberharcèlement</strong> sont des délits sévèrement punis (en cas de harcèlement en ligne, les jeunes peuvent appeler gratuitement le <strong>3018</strong> ; sur internet, le <strong>pseudonymat</strong> n’est pas l’anonymat, car la police peut retrouver l’auteur). Chacun doit aussi respecter le <strong>droit à l'image</strong> d’autrui et la protection des données personnelles (<strong>RGPD / CNIL</strong>).</p>`,
-            keywords: ['DDHC 1789 art. 11', 'Loi de 1881', 'Pluralisme', 'Limites légales', 'Diffamation et haine'],
-            memo: '1881 = Liberté de la presse. Liberté d’expression ≠ droit de tout dire (haine, injure, diffamation interdites).',
-            trap: 'Critiquer une idée est autorisé ; attaquer ou inciter à la haine contre des personnes est un DÉLIT.',
-            cloze: { template: 'La liberté de la presse est établie par la loi de [0]. En démocratie, le [1] garantit la diversité des opinions, mais la [2] et l’incitation à la haine restent interdites.', answers: ['1881', 'pluralisme', 'diffamation'] }
+            title: 'La liberté d’expression et de la presse : un pilier de la démocratie',
+            text: `<p>Proclamée dès l’<strong>article 11 de la DDHC de 1789</strong> (« la libre communication des pensées et des opinions est un des droits les plus précieux de l’homme »), la <strong>liberté d’expression</strong> est indispensable à la démocratie : sans débat libre, les citoyens ne peuvent pas choisir éclairés.</p>
+<p>Elle s’appuie sur la <strong>liberté de la presse</strong> (garantie par la grande <strong>loi du 29 juillet 1881</strong>) et sur le <strong>pluralisme des médias</strong> : il doit exister une grande diversité de journaux, radios, télévisions et sites d’information exprimant des opinions politiques différentes. En France, l’<strong>ARCOM</strong> veille au pluralisme à la télévision et à la radio.</p>
+<p>En informant les citoyens et en enquêtant sur les abus des dirigeants, la presse joue un rôle de <strong>contre-pouvoir</strong> (souvent appelé le « quatrième pouvoir »), essentiel pour protéger les libertés.</p>`,
+            keywords: ['Article 11 DDHC 1789', 'Liberté d’expression', 'Loi de 1881 liberté de la presse', 'Pluralisme des médias', 'ARCOM', 'Contre-pouvoir'],
+            memo: '1789 (DDHC art. 11) + 1881 (Loi liberté de la presse) = Pluralisme + Presse « contre-pouvoir » en démocratie.',
+            trap: 'La liberté de la presse ne veut pas dire que tous les journaux doivent être neutres : c’est leur DIVERSITÉ (pluralisme) qui permet au citoyen de comparer !',
+            cloze: { template: 'La liberté d’expression est garantie par la DDHC de [0] et la liberté de la presse par la loi de [1]. La diversité des médias s’appelle le [2].', answers: ['1789', '1881', 'pluralisme'] }
+          },
+          {
+            star: true,
+            title: 'Les limites légales de la liberté d’expression (réel et réseaux sociaux)',
+            text: `<p>En démocratie, la liberté d’expression n’est pas le droit de tout dire ni d’écraser autrui : <em>« la liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui »</em> (DDHC, art. 4). La loi fixe donc des <strong>limites strictes</strong>, valables aussi bien dans la rue que sur <strong>Internet et les réseaux sociaux</strong> :</p>
+<ul class="fiche-ul">
+  <li><strong>L’injure et la diffamation :</strong> insulter quelqu’un ou porter une fausse accusation qui nuit à son honneur.</li>
+  <li><strong>L’incitation à la haine, au racisme, à l’antisémitisme ou à la discrimination :</strong> ce ne sont pas des « opinions », mais des <strong>délits</strong> punis par la justice.</li>
+  <li><strong>L’apologie du terrorisme</strong> et le <strong>négationnisme</strong> (nier un crime contre l’humanité comme la Shoah).</li>
+  <li><strong>Le cyberharcèlement et l’atteinte à la vie privée / au droit à l’image :</strong> diffuser une photo ou une vidéo d’une personne sans son accord ou la harceler en ligne (délit passible de prison et d’amende ; numéro national d’aide : <strong>3018</strong>).</li>
+</ul>`,
+            keywords: ['Limites légales', 'Injure et diffamation', 'Incitation à la haine = délit', 'Cyberharcèlement 3018', 'Droit à l’image'],
+            memo: 'Liberté d’expression ≠ tout dire : racisme, diffamation, harcèlement et atteinte au droit à l’image sont des DÉLITS (même sur les réseaux sociaux !).',
+            trap: 'Le pseudonyme sur un réseau social ne garantit PAS l’impunité : la justice peut identifier l’auteur d’un message haineux ou de cyberharcèlement via son adresse IP.',
+            cloze: { template: 'Le racisme, la [0] et le [1] ne sont pas des opinions mais des délits punis par la loi. En cas de harcèlement en ligne, on peut appeler le [2].', answers: ['diffamation', 'cyberharcèlement', '3018'] }
           }
         ]
       },
       {
-        title: '2. Vérifier une information et résister aux infox',
+        title: '2. Esprit critique, vérification de l’information et algorithmes',
         svg: 'info',
         minis: [
           {
             star: true,
-            title: 'Infox, algorithmes et bulles de filtres',
-            text: `<p>Avec les réseaux sociaux et l’intelligence artificielle, l’information circule instantanément mais la désinformation s’est aussi fortement développée. Les <strong>infox (fake news)</strong> sont de fausses informations fabriquées volontairement pour manipuler l’opinion, faire peur ou générer des clics et de l’argent. Elles alimentent souvent des <strong>théories du complot</strong>, c’est-à-dire des récits sans preuve scientifique ou journalistique accusant un groupe secret de manipuler les événements dans l’ombre.</p>
-<p>Sur les plateformes numériques, ce phénomène est amplifié par deux mécanismes techniques :</p>
-<ul class="fiche-ul">
-  <li><strong>Les algorithmes et bulles de filtres :</strong> les réseaux sociaux analysent nos clics pour nous montrer en priorité des contenus qui confirment déjà nos opinions (<strong>biais de confirmation</strong>), nous enfermant dans des <strong>bulles de filtres</strong> qui réduisent notre ouverture aux autres points de vue.</li>
-  <li><strong>Les manipulations visuelles et l’IA :</strong> images sorties de leur contexte, montages et vidéos ou voix truquées par intelligence artificielle (<strong>deepfakes</strong>) rendent aujourd’hui les fausses informations beaucoup plus crédibles.</li>
-</ul>
-<p>Face à ces risques, le citoyen doit exercer son <strong>esprit critique</strong> : vérifier systématiquement l’auteur (qui parle ?), la date, la source et l’origine de l’image, consulter des rubriques de <strong>fact-checking</strong> (vérification des faits par des journalistes) et toujours <strong>croiser au moins 2 sources fiables</strong> avant de relayer une information.</p>`,
-            keywords: ['Infox / Fake news', 'Algorithmes', 'Bulle de filtres', 'Biais de confirmation', 'Croiser les sources'],
-            memo: 'Réflexe « Q-Q-C-R » : Qui parle ? Quand/Où ? Croiser les sources ? Recul face à l’émotion ?',
-            trap: 'La viralité (likes, vues) mesure l’émotion, JAMAIS la vérité d’une information.',
-            cloze: { template: 'Les [0] des réseaux sociaux peuvent enfermer dans une [1] de filtres. Avant de partager, il faut toujours [2] plusieurs sources indépendantes.', answers: ['algorithmes', 'bulle', 'croiser'] }
+            title: 'Vérifier une information : source, date, auteur et recoupement',
+            text: `<p>À l’ère des réseaux sociaux et de l’intelligence artificielle (images truquées, <em>deepfakes</em>), les <strong>infox (fake news)</strong> et les <strong>théories du complot</strong> circulent six fois plus vite que les vraies informations, car elles jouent sur la peur, la colère ou l’indignation.</p>
+<p>Pour exercer son <strong>esprit critique</strong> avant de croire ou de partager un contenu, un citoyen applique systématiquement <strong>4 réflexes de vérification (fact-checking)</strong> :</p>
+<ol class="fiche-ul">
+  <li><strong>Identifier la source et l’auteur :</strong> est-ce un média reconnu avec des journalistes, une institution officielle, un site satirique ou un compte anonyme ?</li>
+  <li><strong>Vérifier la date et le contexte :</strong> une vieille photo ou vidéo est souvent recyclée pour illustrer un événement récent.</li>
+  <li><strong>Recouper l’information :</strong> vérifier si au moins 2 ou 3 sources fiables et indépendantes confirment le même fait.</li>
+  <li><strong>Distinguer un fait d’une opinion :</strong> un fait est vérifiable et prouvé ; une opinion est un jugement personnel.</li>
+</ol>`,
+            keywords: ['Esprit critique', 'Infox fake news', 'Théories du complot', 'Vérifier source date contexte', 'Recouper l’information'],
+            memo: '4 réflexes anti-infox « S-D-R-F » : Source fiable ? Date/contexte ? Recouper avec d’autres médias ? Fait ou opinion ?',
+            trap: 'Une information très partagée (« virale ») sur TikTok ou Instagram n’est PAS une preuve de vérité !',
+            cloze: { template: 'Pour repérer une [0] (fake news), il faut exercer son esprit [1] : vérifier la source, la date et [2] l’information sur plusieurs médias fiables.', answers: ['infox', 'critique', 'recouper'] }
+          },
+          {
+            title: 'Algorithmes, bulles de filtres et citoyenneté numérique',
+            text: `<p>Sur les réseaux sociaux et les moteurs de recherche, des <strong>algorithmes</strong> analysent en permanence nos clics, nos likes et notre temps de visionnage afin de nous proposer des contenus similaires pour nous garder le plus longtemps possible sur l’application.</p>
+<p>Ce mécanisme crée une <strong>bulle de filtres</strong> (ou chambre d’écho) : l’utilisateur finit par ne voir que des opinions qui confirment ce qu’il pense déjà (<strong>biais de confirmation</strong>), ce qui réduit le débat démocratique et facilite l’enfermement dans des contenus extrêmes ou complotistes.</p>
+<p>Être un citoyen numérique responsable, c’est donc <strong>diversifier ses sources d’information</strong> (presse écrite, radio, médias publics), protéger ses données personnelles (<strong>RGPD</strong>) et ne jamais relayer une rumeur sans l’avoir vérifiée.</p>`,
+            keywords: ['Algorithmes', 'Bulle de filtres', 'Biais de confirmation', 'Diversifier ses sources', 'RGPD'],
+            memo: 'Algorithmes → Bulle de filtres (ne voir que ce qu’on aime déjà) → Solution : diversifier ses sources d’info !',
+            trap: 'Un réseau social n’est pas un journal : son algorithme cherche à capter notre attention (publicité), pas à vérifier la vérité des contenus.',
+            cloze: { template: 'En ne nous montrant que des contenus qui nous plaisent, les [0] des réseaux sociaux nous enferment dans une [1] de filtres.', answers: ['algorithmes', 'bulle'] }
           }
         ]
       }
@@ -1447,53 +1490,64 @@ const CHAPTERS = [
         minis: [
           {
             star: true,
-            title: 'Missions des armées et rôle du Président',
-            text: `<p>La <strong>Défense nationale</strong> a pour mission permanente de protéger l’intégrité du territoire français (métropole, Outre-mer et 2<sup>e</sup> ZEE mondiale), d’assurer la sécurité de la population et de défendre les intérêts vitaux de la France. Les armées françaises (Terre, Air et Espace, Marine nationale) agissent également hors des frontières lors d’opérations extérieures (<strong>OPEX</strong>) pour le maintien de la paix, la lutte contre le terrorisme ou l’aide humanitaire, dans le cadre de nos alliances internationales : <strong>ONU</strong>, <strong>OTAN</strong> et <strong>Union européenne (UE)</strong>.</p>
-<p>Selon la Constitution de 1958, le <strong>Président de la République</strong> est le <strong>chef des armées</strong> : il décide l’engagement des forces militaires et détient seul le pouvoir de déclencher la <strong>dissuasion nucléaire</strong>, garantie ultime de l’indépendance nationale.</p>
-<p>Aujourd’hui, les menaces ne sont plus seulement militaires. La France met donc en œuvre une <strong>défense globale</strong> qui associe :</p>
+            title: 'Les missions de la Défense nationale et le rôle du Président',
+            text: `<p>La <strong>Défense nationale</strong> assure en tout temps la protection du territoire français (métropole et DROM-COM), de la population et des intérêts vitaux de la Nation. C’est le <strong>Président de la République</strong> qui est le <strong>chef des armées</strong> (il décide notamment de l’engagement des forces et de l’usage éventuel de la <strong>dissuasion nucléaire</strong>).</p>
+<p>L’armée française est une <strong>armée professionnelle</strong> (depuis la suspension du service militaire obligatoire en 1997 par Jacques Chirac), composée de l’armée de Terre, de la Marine nationale, de l’Armée de l’air et de l’espace, ainsi que de la Gendarmerie. Elle remplit trois grandes missions :</p>
 <ul class="fiche-ul">
-  <li>Les forces armées professionnelles (défense militaire).</li>
-  <li>La <strong>sécurité civile</strong> (sapeurs-pompiers, Samu, protection civile face aux catastrophes) ainsi que le <strong>plan Vigipirate</strong> et l’<strong>opération Sentinelle</strong> (militaires patrouillant sur le territoire pour prévenir le terrorisme).</li>
-  <li>La <strong>cyberdéfense</strong>, devenue essentielle pour protéger les hôpitaux, réseaux électriques, banques et administrations contre les cyberattaques.</li>
+  <li><strong>Protéger le territoire national :</strong> surveillance maritime et aérienne, lutte contre le terrorisme (opération <strong>Sentinelle</strong>), lutte contre les cyberattaques et secours lors de catastrophes naturelles.</li>
+  <li><strong>Dissuader toute agression majeure :</strong> grâce à la force de dissuasion nucléaire (sous-marins et aviation).</li>
+  <li><strong>Maintenir la paix dans le monde :</strong> interventions lors d’opérations extérieures (<strong>OPEX</strong>), souvent sous mandat de l’<strong>ONU</strong> (Casques bleus), avec l’<strong>OTAN</strong> ou l’Union européenne.</li>
 </ul>`,
-            keywords: ['Chef des armées', 'Dissuasion nucléaire', 'Défense globale', 'ONU OTAN UE', 'Sécurité civile'],
-            memo: 'Défense globale = Militaire + Civile (secours/Vigipirate) + Cyber.',
-            trap: 'La Défense nationale inclut la protection quotidienne (Vigipirate, cyberattaques, catastrophes), pas seulement la guerre.',
-            cloze: { template: 'Le [0] de la République est le chef des armées. La défense repose notamment sur la [1] nucléaire et sur la sécurité [2] en cas de crise.', answers: ['Président', 'dissuasion', 'civile'] }
+            keywords: ['Défense nationale', 'Président chef des armées', 'Armée professionnelle', 'Dissuasion nucléaire', 'Opération Sentinelle', 'OPEX ONU OTAN'],
+            memo: 'Défense = Président chef des armées + 3 missions : Protéger (Sentinelle) + Dissuader (nucléaire) + Maintenir la paix (OPEX / ONU).',
+            trap: 'La Défense ne concerne pas que les militaires : c’est une « défense globale » qui mobilise aussi les civils (sécurité civile, pompiers, cybersécurité, vigilance citoyenne).',
+            cloze: { template: 'En France, le chef des armées est le [0] de la République. L’armée protège le territoire (opération [1]), assure la dissuasion [2] et participe au maintien de la paix (OPEX).', answers: ['Président', 'Sentinelle', 'nucléaire'] }
           },
           {
             star: true,
-            title: 'Le parcours de citoyenneté (de 14 à 18 ans)',
-            text: `<p>En <strong>1997</strong>, le président Jacques Chirac suspend le service militaire obligatoire (conscription) pour passer à une armée entièrement professionnelle. Afin de maintenir le lien indispensable entre la Nation, sa jeunesse et sa défense, l’État instaure à la place le <strong>parcours de citoyenneté</strong>, obligatoire pour tous les jeunes Français — filles comme garçons — entre 14 et 18 ans.</p>
-<p>Ce parcours se déroule en <strong>trois étapes obligatoires</strong> :</p>
+            title: 'Le parcours de citoyenneté : les 3 étapes obligatoires (14 à 18 ans)',
+            text: `<p>Depuis la suspension du service militaire obligatoire, tous les jeunes Français (filles et garçons) accomplissent un <strong>parcours de citoyenneté</strong> en <strong>3 étapes obligatoires</strong> pour découvrir leurs droits, leurs devoirs et les enjeux de la Défense :</p>
 <ol class="fiche-ul">
-  <li><strong>L’enseignement de défense :</strong> dispensé en cours d’EMC au collège (3<sup>e</sup>) puis au lycée (1<sup>re</sup>), il permet de comprendre les enjeux de la sécurité, des armées et de la paix.</li>
-  <li><strong>Le recensement en mairie à 16 ans :</strong> dans les trois mois suivant son 16<sup>e</sup> anniversaire, chaque jeune Français doit se faire recenser à sa mairie (ou en ligne). L’attestation remise est indispensable pour s’inscrire aux examens et permet l’inscription automatique sur les listes électorales à 18 ans.</li>
-  <li><strong>La JDC (Journée Défense et Citoyenneté) :</strong> effectuée vers 17-18 ans, elle présente les métiers de la défense, sensibilise au secourisme et teste la maîtrise de la lecture. Le <strong>certificat de participation</strong> remis en fin de journée est <strong>obligatoire</strong> pour passer le baccalauréat, le permis de conduire ou un concours public.</li>
+  <li><strong>L’enseignement de défense au collège et au lycée :</strong> intégré aux cours d’Histoire et d’EMC en classe de 3<sup>e</sup> et de 1<sup>re</sup>.</li>
+  <li><strong>Le recensement citoyen à 16 ans :</strong> obligatoire dans les 3 mois suivant le 16<sup>e</sup> anniversaire (en mairie ou en ligne). Il permet l’<strong>inscription automatique sur les listes électorales à 18 ans</strong>.</li>
+  <li><strong>La JDC (Journée Défense et Citoyenneté) vers 17 ans :</strong> une journée d’information sur la défense, les valeurs républicaines, les métiers des armées et un test de lecture. Le <strong>certificat de participation à la JDC</strong> est <strong>obligatoire</strong> pour s’inscrire aux examens publics (Baccalauréat, permis de conduire, concours).</li>
 </ol>`,
-            keywords: ['Fin service militaire 1997', 'Enseignement de défense', 'Recensement 16 ans', 'JDC', 'Certificat obligatoire'],
-            memo: 'Parcours en 3 étapes : Collège (EMC) → 16 ans (Mairie) → 17-18 ans (JDC).',
-            trap: 'Le recensement à 16 ans et la JDC sont OBLIGATOIRES pour les filles comme pour les garçons.',
-            cloze: { template: 'À [0] ans, chaque jeune doit se faire recenser en [1], puis effectuer la [2] dont le certificat est exigé pour le bac ou le permis.', answers: ['16', 'mairie', 'JDC'] }
+            keywords: ['Parcours de citoyenneté 3 étapes', 'Enseignement de défense', 'Recensement à 16 ans', 'JDC à 17 ans', 'Certificat obligatoire Bac et permis'],
+            memo: '3 étapes « E – R – J » : Enseignement de défense (collège/lycée) → Recensement (16 ans) → JDC (17 ans, obligatoire pour le Bac et le permis !).',
+            trap: 'Le recensement à 16 ans et la JDC concernent les FILLES comme les GARÇONS, et le certificat JDC est indispensable pour passer le permis de conduire et le Bac !',
+            cloze: { template: 'Les 3 étapes du parcours de citoyenneté sont : l’enseignement de défense, le [0] citoyen à 16 ans et la [1] vers 17 ans (obligatoire pour le Bac et le [2]).', answers: ['recensement', 'JDC', 'permis'] }
           }
         ]
       },
       {
-        title: '2. L’engagement citoyen au quotidien',
+        title: '2. L’engagement citoyen et la solidarité au quotidien',
         svg: null,
         minis: [
           {
-            title: 'Associations (loi 1901), bénévolat et syndicats',
-            text: `<p>Être citoyen ne se limite pas à glisser un bulletin dans l’urne les jours d’élection. Tout au long de la vie — et dès l’adolescence —, chacun peut <strong>s'engager autrement que par le vote</strong> pour défendre une cause, aider les autres ou améliorer la vie collective :</p>
+            star: true,
+            title: 'S’engager dès le collège et dans la cité (associations loi 1901, syndicats)',
+            text: `<p>La démocratie ne vit pas seulement le jour des élections : elle repose sur l’<strong>engagement citoyen</strong> quotidien, qui commence dès le collège et se poursuit toute la vie :</p>
 <ul class="fiche-ul">
-  <li><strong>Les cadres collectifs d’engagement :</strong> les citoyens peuvent créer ou rejoindre une <strong>association</strong> (garantie par la <strong>loi de 1901</strong>, à but non lucratif dans le sport, la culture ou l’humanitaire), adhérer à un <strong>syndicat</strong> (pour défendre les droits et salaires des travailleurs) ou militer dans un parti politique.</li>
-  <li><strong>L’engagement dès le collège et la jeunesse :</strong> au collège, les élèves peuvent devenir <strong>délégué de classe</strong>, siéger au <strong>CVC</strong> (Conseil de la Vie Collégienne) ou s’investir comme <strong>éco-délégué</strong> pour mener des projets concrets en faveur du <strong>développement durable</strong>. Hors du collège, ils peuvent se former aux premiers secours (<strong>PSC1</strong>), devenir jeunes sapeurs-pompiers, puis effectuer un <strong>Service civique</strong> (de 16 à 25 ans) ou rejoindre la <strong>réserve opérationnelle</strong> (armée, police, gendarmerie).</li>
-</ul>
-<p>Qu’il soit solidaire, associatif, citoyen ou écologique, cet engagement bénévole fait vivre au quotidien la valeur républicaine de <strong>fraternité</strong> et renforce la <strong>cohésion sociale</strong> de toute la société.</p>`,
-            keywords: ['Loi de 1901', 'Association', 'Bénévolat', 'Syndicat', 'Service civique'],
-            memo: 'Loi 1901 = Liberté d’association (à ne pas confondre avec 1905 = Laïcité).',
-            trap: 'Un mineur peut déjà s’engager (délégué, CVC, association, jeunes sapeurs-pompiers) avant 18 ans.',
-            cloze: { template: 'La liberté de créer une association est garantie par la loi de [0]. L’engagement bénévole fait vivre la valeur républicaine de [1].', answers: ['1901', 'fraternité'] }
+  <li><strong>Au collège :</strong> devenir <strong>délégué de classe</strong>, éco-délégué, membre du <strong>CVC</strong> (Conseil de la Vie Collégienne) ou ambassadeur contre le harcèlement scolaire.</li>
+  <li><strong>Dans la vie associative :</strong> la <strong>loi du 1er juillet 1901</strong> garantit la <strong>liberté d’association</strong> (but non lucratif : sport, culture, environnement, solidarité comme les Restos du Cœur ou la Croix-Rouge), animée par des millions de <strong>bénévoles</strong>.</li>
+  <li><strong>Dans la vie professionnelle et politique :</strong> adhérer à un <strong>syndicat</strong> (pour défendre les droits des travailleurs), à un <strong>parti politique</strong>, ou s’engager dans le <strong>Service Civique</strong> (jeunes de 16 à 25 ans) et la <strong>réserve citoyenne</strong>.</li>
+</ul>`,
+            keywords: ['Engagement dès le collège CVC délégué', 'Loi de 1901 associations', 'Bénévolat solidarité', 'Syndicats et partis politiques', 'Service Civique'],
+            memo: 'Engagement = Collège (délégué, CVC, éco-délégué) + Associations (loi 1901, but non lucratif) + Syndicats / Partis / Service Civique.',
+            trap: 'Une association loi 1901 est à BUT NON LUCRATIF : elle peut récolter des fonds pour agir, mais elle ne peut pas partager de bénéfices financiers entre ses membres.',
+            cloze: { template: 'La liberté de créer une association à but non lucratif est garantie par la loi de [0]. Au collège, un élève peut s’engager comme délégué ou membre du [1].', answers: ['1901', 'CVC'] }
+          },
+          {
+            title: 'La solidarité nationale et l’entraide face aux défis communs',
+            text: `<p>L’engagement citoyen prolonge la <strong>fraternité</strong> républicaine, qui s’exprime à deux niveaux complémentaires :</p>
+<ul class="fiche-ul">
+  <li><strong>La solidarité nationale (État-providence) :</strong> financée par les <strong>impôts</strong> et les <strong>cotisations sociales</strong>, elle garantit l’accès aux services publics (école gratuite, hôpital, justice) et la protection sociale via la <strong>Sécurité sociale</strong> (créée en 1945 : maladie, retraite, famille).</li>
+  <li><strong>La solidarité citoyenne et écologique :</strong> dons du sang, maraudes, aide aux devoirs, protection de l’environnement et participation aux débats locaux. S’engager, c’est passer du statut de simple spectateur à celui d’acteur responsable de la société.</li>
+</ul>`,
+            keywords: ['Fraternité', 'Solidarité nationale impôts cotisations', 'Sécurité sociale 1945', 'Services publics', 'Solidarité citoyenne'],
+            memo: 'Fraternité en actes = Solidarité nationale (impôts, Sécurité sociale, services publics) + Solidarité citoyenne (bénévolat, entraide).',
+            trap: 'Payer ses impôts n’est pas une punition : c’est un devoir civique inscrit dès la DDHC de 1789 qui finance les écoles, les hôpitaux, les routes et la défense de tous !',
+            cloze: { template: 'La solidarité nationale est financée par les [0] et les cotisations sociales, qui permettent notamment le fonctionnement de la [1] sociale créée en 1945.', answers: ['impôts', 'Sécurité'] }
           }
         ]
       }
